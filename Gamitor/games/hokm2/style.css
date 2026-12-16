@@ -1,0 +1,261 @@
+/* =========================================================
+   GAMITOR — HOKM 2 PLAYERS
+   Mobile-first visual system based on the approved Hokm4
+   mobile reference. Independent scope: .gm-hokm2 only.
+   Desktop rules are separate and intentionally conservative.
+   ========================================================= */
+.gm-hokm2{
+  --hk2-felt:#145b48;--hk2-felt-deep:#0b3c31;--hk2-gold:#e6c47b;
+  --hk2-ink:#f7f3e9;--hk2-muted:#b9cabb;--hk2-wood:#67472c;
+  width:100%;max-width:920px;margin:0 auto;padding:clamp(5px,1.5vw,16px);
+  color:var(--hk2-ink);font-family:inherit;box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y;
+}
+.gm-hokm2 *{box-sizing:border-box}
+.gm-hokm2 button,.gm-hokm2 input{font:inherit}
+.gm-hokm2 button{touch-action:manipulation}
+
+/* Menu and room lobby */
+.hk2-head{text-align:center;padding:9px 8px 15px}
+.hk2-kicker{font-size:10px;letter-spacing:2px;color:var(--hk2-gold);font-weight:900}
+.hk2-title{font-size:clamp(23px,5vw,34px);font-weight:950;margin:7px 0;color:#fff}
+.hk2-sub{font-size:13px;line-height:1.7;color:#c4d7cb;margin:5px auto;max-width:540px}
+.hk2-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hk2-choice{display:flex;align-items:center;gap:10px;min-width:0;text-align:right;border:1px solid #e1cb9733;border-radius:18px;padding:14px 12px;background:linear-gradient(145deg,#213f37,#142c28);color:#fff;cursor:pointer;box-shadow:0 8px 22px #0003;transition:transform .16s,border-color .16s}
+.hk2-choice:active{transform:scale(.985);border-color:var(--hk2-gold)}
+.hk2-choice-icon{font-size:27px;flex:0 0 auto}
+.hk2-choice-copy{display:grid;gap:4px;min-width:0;text-align:right}
+.hk2-choice-copy strong{font-size:14px}
+.hk2-choice-copy small{font-size:10px;line-height:1.5;color:#bdcec4}
+.hk2-choice-arrow{font-size:26px;color:var(--hk2-gold);margin-right:auto}
+.hk2-join{display:flex;gap:8px;max-width:520px;margin:14px auto 0}
+.hk2-code{min-width:0;flex:1;border:1px solid #ffffff26;border-radius:12px;background:#0b211d;color:#fff;padding:12px;font-size:16px;text-align:center;letter-spacing:2px}
+.hk2-btn{border:1px solid #ffffff24;border-radius:12px;padding:10px 14px;background:#233e35;color:#fff;font-weight:800;cursor:pointer;min-height:42px;transition:transform .15s,filter .15s}
+.hk2-btn:active{transform:scale(.98)}
+.hk2-btn:disabled{opacity:.42;cursor:not-allowed}
+.hk2-primary{background:linear-gradient(135deg,#b58a45,#80602d);border-color:#e9ce91;color:#fff}
+.hk2-quiet{background:#142c27;color:#d3e2d8}
+.hk2-rules{max-width:650px;margin:15px auto 0;padding:13px 15px;border:1px solid #ffffff1c;border-radius:15px;background:linear-gradient(145deg,#172f29,#10231f);text-align:right}
+.hk2-rules strong{font-size:12px;color:var(--hk2-gold)}
+.hk2-rules p{font-size:11px;line-height:1.8;color:#d2e0d7;margin:7px 0}
+.hk2-rules small{font-size:10px;line-height:1.7;color:#a9c0b2}
+.hk2-wait{max-width:560px;margin:10px auto;padding:20px;border:1px solid #ffffff1b;border-radius:22px;background:linear-gradient(145deg,#173b32,#0d2924);text-align:center;box-shadow:0 16px 36px #0004}
+.hk2-wait-icon{font-size:42px}
+.hk2-room-code{font-size:30px;font-weight:950;letter-spacing:5px;color:var(--hk2-gold);padding:12px}
+.hk2-wait-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.hk2-wait-seat{padding:12px;border-radius:13px;background:#071f1a8c;border:1px solid #ffffff18;display:grid;gap:4px}
+.hk2-wait-seat b{font-size:13px}.hk2-wait-seat small{font-size:10px;color:var(--hk2-muted)}
+.hk2-wait>.hk2-btn{width:100%;margin-top:8px}
+
+/* Game HUD */
+.hk2-topline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;margin:0 auto 8px;max-width:900px}
+.hk2-score{display:flex;align-items:center;gap:6px;background:#122c25;border:1px solid #ffffff1c;border-radius:12px;padding:7px 9px;white-space:nowrap}
+.hk2-score strong{font-size:18px;color:var(--hk2-gold);min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
+.hk2-score i{opacity:.45;font-style:normal}.hk2-score-label{font-size:10px;color:#c2d4ca}
+.hk2-turn-badge{text-align:center;padding:7px 9px;border-radius:999px;background:linear-gradient(135deg,#2b4b3f,#142e27);border:1px solid #e4c67d66;color:#f7e6b8;font-size:11px;font-weight:900;box-shadow:inset 0 1px 0 #ffffff14;min-width:0}
+.hk2-turn-badge.is-mine{background:linear-gradient(135deg,#73572c,#3d321e);border-color:#f1d58c;color:#fff2c7;box-shadow:0 0 0 2px #e8c87522,0 0 18px #e8c87533}
+.hk2-round{font-size:10px;color:#c2d4ca;white-space:nowrap;text-align:left}
+
+/* Two-seat table: player and opponent face each other, centered. */
+.hk2-table{
+  position:relative;isolation:isolate;width:100%;height:clamp(286px,41svh,354px);min-height:286px;max-height:354px;
+  border:6px solid var(--hk2-wood);border-radius:28px;
+  background:radial-gradient(ellipse at center,#1d7559 0%,var(--hk2-felt) 52%,var(--hk2-felt-deep) 100%);
+  box-shadow:inset 0 0 0 2px #d5b87955,inset 0 0 45px #001c15aa,0 12px 25px #0005;
+  padding:8px;overflow:hidden;
+}
+.hk2-table:before{content:"";position:absolute;inset:5px;border:1px solid #d8bd8050;border-radius:21px;pointer-events:none;z-index:-1}
+.hk2-trump{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 11px;border-radius:30px;background:#071f1bd9;border:1px solid #d6bd7b66;color:#f5e5b7;font-size:10px;white-space:nowrap;z-index:5}
+.hk2-seat{position:absolute;z-index:3;min-width:105px;max-width:58%;padding:5px 11px;border-radius:12px;background:#09271fdb;border:1px solid #ffffff25;text-align:center;display:grid;justify-items:center;gap:2px;box-shadow:0 4px 12px #00150f55}
+.hk2-seat-top{top:35px;left:50%;transform:translateX(-50%)}
+.hk2-seat-bottom{bottom:6px;left:50%;right:auto;transform:translateX(-50%)}
+.hk2-seat-name{font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hk2-seat-meta{font-size:9px;color:#c1d7c8}
+.hk2-seat.is-turn{border-color:#f4d68d;box-shadow:0 0 0 2px #f4d68d35,0 0 18px #f4d68d66}
+.hk2-back-fan{display:flex;justify-content:center;align-items:center;direction:ltr;height:20px;max-width:150px;overflow:visible}
+.hk2-card-back{display:grid;place-items:center;flex:0 0 15px;width:15px;height:21px;margin-left:-6px;border:1px solid #d7c18a;border-radius:4px;background:repeating-linear-gradient(45deg,#254b75 0 4px,#183957 4px 8px);box-shadow:0 2px 5px #0005;color:#e9d59e;font-size:8px}
+.hk2-card-back:first-child{margin-left:0}
+.hk2-stock{position:absolute;right:7px;top:50%;transform:translateY(-50%);z-index:4;display:grid;justify-items:center;gap:2px;padding:5px 6px;border-radius:9px;background:#06251edb;border:1px solid #e6c47b66;font-size:9px;color:#f6e8c2}
+.hk2-stock-card{display:grid;place-items:center;width:26px;height:38px;border:1px solid #d7c18a;border-radius:5px;background:repeating-linear-gradient(45deg,#254b75 0 5px,#183957 5px 10px);color:#f2d99c;font-size:15px}
+.hk2-stock small{font-variant-numeric:tabular-nums;color:#c3d8c9}
+.hk2-center{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:min(72%,360px);display:grid;justify-items:center;gap:5px;z-index:2}
+.hk2-trick{display:grid;grid-template-columns:repeat(2,49px);grid-template-rows:72px;gap:10px;justify-content:center;align-items:center}
+.hk2-trick-slot{display:grid;place-items:center;min-width:0;min-height:0}
+.hk2-empty-card{color:#ffffff45;font-size:25px}
+.hk2-trick-note,.hk2-last-winner,.hk2-round-result{font-size:9px;color:#f5e5b7;text-align:center;background:#06231bd9;padding:4px 8px;border-radius:20px;max-width:100%}
+.hk2-action{position:absolute;left:50%;top:64%;bottom:auto;transform:translateX(-50%);width:min(90%,390px);display:grid;justify-items:center;gap:5px;text-align:center;z-index:4}
+.hk2-action-title{font-size:10px;line-height:1.45;font-weight:900;color:#fff;text-shadow:0 1px 4px #002;max-width:100%}
+.hk2-suit-choices,.hk2-draw-choices{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;max-width:100%}
+.hk2-suit{min-width:52px;min-height:32px;padding:5px 8px;background:#09271f;border-color:#e3c47d88;font-size:11px}
+.hk2-suit.red{color:#ff9d9d}
+.hk2-peek-card{width:38px;height:55px;font-size:18px;box-shadow:0 5px 14px #0007}
+.hk2-last-draw{font-size:9px;color:#d6e5da;background:#09271fbd;padding:3px 7px;border-radius:20px}
+.hk2-result-banner{background:#102c23e8;border:1px solid #e6c47b;border-radius:12px;padding:7px 11px;font-weight:900;color:#f4d68d;font-size:11px}
+
+/* Player hand: one row, responsive fan, no horizontal scrolling. */
+.hk2-hand-wrap{margin:8px auto 0;padding:7px 7px 5px;border-radius:16px;background:linear-gradient(145deg,#162b26,#0c1e1a);border:1px solid #ffffff1a;max-width:900px}
+.hk2-hand-title{font-size:10px;color:#d5c08a;font-weight:900;margin-bottom:1px;text-align:center}
+.hk2-hand{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:0;width:100%;min-height:clamp(70px,19vw,94px);overflow:visible;padding:19px 5px 5px;direction:ltr;isolation:isolate}
+.hk2-hand .pc.hc{--hk2-card-w:clamp(25px,calc((100vw - 28px)/10),38px);position:relative;flex:0 0 var(--hk2-card-w);width:var(--hk2-card-w);height:calc(var(--hk2-card-w)*1.5);margin-left:calc(var(--hk2-card-w)*-.25);transform-origin:50% 100%;transform:translateY(var(--fan-lift,0px)) rotate(var(--fan-angle,0deg));transition:transform .2s ease,box-shadow .16s ease,filter .16s ease;box-shadow:0 5px 12px #0007,0 1px 2px #0004;cursor:pointer;z-index:1}
+.hk2-hand .pc.hc:first-child{margin-left:0}
+.hk2-hand .pc.hc.ok{z-index:3}
+.hk2-hand .pc.hc.no{filter:saturate(.7);opacity:.48;cursor:not-allowed}
+.hk2-hand .pc.hc:disabled{cursor:default}
+.hk2-hand .pc.hc.is-selected{z-index:50!important;transform:translateY(-20px) rotate(0deg)!important;filter:brightness(1.05);box-shadow:0 13px 24px #0008,0 0 0 2px #e6c47b}
+.hk2-hand .pc.hc.is-discard-selected{z-index:45!important;transform:translateY(-15px) rotate(0deg)!important;box-shadow:0 0 0 2px #e6c47b,0 9px 18px #0008}
+.hk2-hand .pc.hc:focus-visible{outline:2px solid #f5d98e;outline-offset:2px}
+.hk2-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px auto 0;color:#b8cbbf;font-size:10px;max-width:900px}
+.hk2-footer .hk2-btn{min-height:34px;padding:6px 10px;font-size:10px}
+
+/* Classic French-suited card face — same language as approved Hokm4. */
+.gm-hokm2 .pc{position:relative;display:block;overflow:hidden;isolation:isolate;border:1px solid #d7d2c5;border-radius:7px;background:linear-gradient(145deg,#fff 0%,#fffefa 72%,#f0eee7 100%);color:#171717;box-shadow:0 3px 8px #0005,inset 0 0 0 1px #fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;flex:0 0 auto}
+.gm-hokm2 .pc.r{color:#c51f32}
+.gm-hokm2 .pc-index{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5px;width:18%;height:29%;line-height:.88;text-align:center;font-family:Georgia,"Times New Roman",serif}
+.gm-hokm2 .pc-index-tl{top:4%;left:5%}.gm-hokm2 .pc-index-br{right:5%;bottom:4%;transform:rotate(180deg)}
+.gm-hokm2 .pc-index-rank{font-size:clamp(9px,2.2vw,12px);font-weight:900;font-style:normal}.gm-hokm2 .pc-index-suit{font-size:clamp(8px,1.9vw,10px);font-style:normal;line-height:1}
+.gm-hokm2 .pc-face{position:absolute;inset:20% 13%;display:block}
+.gm-hokm2 .pc-ace-pip{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(30px,7vw,48px);line-height:1;text-shadow:0 1px 0 #0001}
+.gm-hokm2 .pc-pip{position:absolute;transform:translate(-50%,-50%);font-family:"Times New Roman",serif;font-size:clamp(11px,2.6vw,18px);line-height:1}
+.gm-hokm2 .pc-pip.is-lower{transform:translate(-50%,-50%) rotate(180deg)}
+.gm-hokm2 .pc-court{position:absolute;inset:0;border:1px solid currentColor;border-radius:3px;background:repeating-linear-gradient(45deg,#f7f0df 0 4px,#fff 4px 8px);overflow:hidden}
+.gm-hokm2 .pc-court-frame{position:absolute;inset:3px;border:1px solid currentColor;opacity:.55}
+.gm-hokm2 .pc-court-head{position:absolute;left:39%;top:20%;width:22%;height:19%;border:1.5px solid #33251f;border-radius:45% 45% 42% 42%;background:linear-gradient(90deg,#e7bd8b,#f6d6ad 48%,#bd865d);z-index:2}
+.gm-hokm2 .pc-court-head:before{content:"";position:absolute;left:-20%;top:-30%;width:140%;height:38%;background:#382c25;border-radius:70% 70% 15% 15%}
+.gm-hokm2 .pc-court-crown{position:absolute;left:34%;top:8%;width:32%;height:15%;background:linear-gradient(90deg,#9b712d,#f0d27b,#9b712d);clip-path:polygon(0 100%,8% 0,35% 55%,50% 0,68% 55%,92% 0,100% 100%);z-index:3}
+.gm-hokm2 .pc-court-body{position:absolute;left:23%;top:37%;width:54%;height:54%;border:1px solid #44302a;border-radius:45% 45% 8% 8%;background:linear-gradient(90deg,#173d70 0 30%,#f2d18a 30% 48%,#a51f32 48% 72%,#173d70 72%)}
+.gm-hokm2 .pc-court-body:before,.gm-hokm2 .pc-court-body:after{content:"";position:absolute;top:15%;width:24%;height:70%;border:1px solid #b48b42;background:#e8d6a9}
+.gm-hokm2 .pc-court-body:before{left:-17%;transform:rotate(18deg)}.gm-hokm2 .pc-court-body:after{right:-17%;transform:rotate(-18deg)}
+.gm-hokm2 .pc-court-scepter{position:absolute;z-index:4;left:78%;top:28%;width:3px;height:66%;background:#a77a2d;transform:rotate(8deg)}
+.gm-hokm2 .pc-court-center{position:absolute;z-index:5;left:43%;top:54%;font-size:clamp(9px,1.7vw,13px);text-shadow:0 1px #fff}
+.gm-hokm2 .pc-court-k .pc-court-body{background:linear-gradient(90deg,#244d70 0 28%,#e5c16d 28% 48%,#a21e32 48% 72%,#244d70 72%)}
+.gm-hokm2 .pc-court-q .pc-court-body{background:linear-gradient(90deg,#7b2445 0 28%,#f1d28c 28% 48%,#315c45 48% 72%,#7b2445 72%)}
+.gm-hokm2 .pc-court-j .pc-court-body{background:linear-gradient(90deg,#315c45 0 28%,#e6c57c 28% 48%,#244d70 48% 72%,#315c45 72%)}
+.gm-hokm2 .hk2-trick .pc{width:47px;height:69px;font-size:19px;cursor:default;pointer-events:none;animation:hk2-card-land .32s cubic-bezier(.2,.8,.2,1) both}
+.gm-hokm2 .hk2-trick .pc.hk2-collect-to-bottom,.gm-hokm2 .hk2-trick .pc.hk2-collect-to-top,.gm-hokm2 .hk2-trick .pc.hk2-collect-to-center{animation:hk2-collect .54s cubic-bezier(.42,0,.78,.32) forwards!important;pointer-events:none}
+.gm-hokm2 .hk2-table-card.is-winner{box-shadow:0 0 0 2px #f2d58e,0 0 18px #f2d58e99,0 3px 8px #0005}
+.gm-hokm2 .hk2-peek-card{cursor:default}
+@keyframes hk2-card-land{from{opacity:0;transform:translateY(-12px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hk2-collect{to{opacity:0;transform:translate3d(0,var(--hk2-y,0px),0) scale(.22) rotate(12deg)}}
+
+/* Small phones */
+@media(max-width:380px){
+  .gm-hokm2{padding:4px}
+  .hk2-topline{grid-template-columns:auto minmax(0,1fr);gap:5px;margin-bottom:6px}
+  .hk2-round{grid-column:1/-1;text-align:center;font-size:9px;line-height:1}
+  .hk2-score{padding:6px 7px;gap:4px}.hk2-score-label{font-size:9px}.hk2-score strong{font-size:16px}
+  .hk2-turn-badge{font-size:10px;padding:6px 5px}
+  .hk2-table{height:clamp(278px,39svh,320px);min-height:278px;border-width:5px;border-radius:22px;padding:6px}
+  .hk2-seat{min-width:94px;padding:4px 8px}.hk2-seat-top{top:31px}.hk2-seat-bottom{bottom:5px}
+  .hk2-center{top:42%;width:75%}.hk2-trick{grid-template-columns:44px 44px;grid-template-rows:65px;gap:7px}
+  .gm-hokm2 .hk2-trick .pc{width:42px;height:62px;font-size:17px}
+  .hk2-action{top:63%;width:92%;gap:4px}.hk2-action-title{font-size:9px}
+  .hk2-suit{min-width:47px;min-height:29px;padding:4px 6px;font-size:10px}
+  .hk2-stock{right:4px;padding:4px}.hk2-stock-card{width:22px;height:33px}
+  .hk2-hand-wrap{margin-top:6px;padding:6px 4px 4px}.hk2-hand{min-height:68px;padding:17px 4px 4px}
+  .hk2-hand .pc.hc.is-selected{transform:translateY(-17px) rotate(0deg)!important}
+  .hk2-footer{font-size:9px;margin-top:5px}.hk2-footer .hk2-btn{min-height:30px;padding:5px 8px}
+}
+
+/* Wider mobile/tablet and desktop are a separate layout, not copied from
+   the unapproved Hokm4 desktop CSS. The two-seat geometry stays centered. */
+@media(min-width:621px){
+  .gm-hokm2{padding:14px}
+  .hk2-topline{margin-bottom:12px}
+  .hk2-table{height:clamp(340px,46vh,420px);max-height:420px;border-width:7px;border-radius:32px}
+  .hk2-seat-top{top:43px}.hk2-seat-bottom{bottom:10px}
+  .hk2-center{top:43%;width:min(60%,390px)}
+  .hk2-trick{grid-template-columns:58px 58px;grid-template-rows:84px;gap:14px}
+  .gm-hokm2 .hk2-trick .pc{width:54px;height:79px;font-size:21px}
+  .hk2-action{top:65%;width:min(70%,430px)}
+  .hk2-hand-wrap{margin-top:12px;padding:10px 10px 7px}
+  .hk2-hand{min-height:110px;padding:24px 10px 7px}
+  .hk2-hand .pc.hc{--hk2-card-w:clamp(43px,5.2vw,54px)}
+}
+@media(hover:hover) and (pointer:fine){
+  .hk2-choice:hover{transform:translateY(-2px);border-color:var(--hk2-gold)}
+  .hk2-hand .pc.hc.ok:hover:not(.is-selected){z-index:20;filter:brightness(1.03)}
+}
+@media(prefers-reduced-motion:reduce){.gm-hokm2 *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+
+/* =========================================================
+   HOKM2 VISUAL MATCH — table height + Hokm4 hand fan/card size
+   Scoped only to .gm-hokm2; no other game is affected.
+   ========================================================= */
+.gm-hokm2 .hk2-table{
+  height:clamp(390px,52vh,480px);
+  min-height:390px;
+  max-height:480px;
+}
+.gm-hokm2 .hk2-hand{
+  min-height:clamp(126px,24vw,180px);
+  padding:26px 8px 8px;
+  justify-content:center;
+  align-items:flex-end;
+  flex-wrap:nowrap;
+  overflow:visible;
+}
+.gm-hokm2 .hk2-hand .pc.hc{
+  --hk2-card-w:clamp(58px,9.6vw,74px);
+  flex:0 0 var(--hk2-card-w);
+  width:var(--hk2-card-w);
+  height:calc(var(--hk2-card-w)*1.5);
+  margin-left:calc(var(--hk2-card-w)*.5 - 57px);
+  flex-shrink:0;
+  transform-origin:50% 100%;
+}
+.gm-hokm2 .hk2-hand .pc.hc:first-child{margin-left:0}
+@media(max-width:620px){
+  .gm-hokm2 .hk2-table{
+    height:clamp(350px,52svh,430px);
+    min-height:350px;
+    max-height:430px;
+  }
+  .gm-hokm2 .hk2-hand{
+    top:-12px;
+    min-height:clamp(116px,31vw,154px);
+    padding:23px 6px 7px;
+  }
+  .gm-hokm2 .hk2-hand .pc.hc{
+    --hk2-card-w:clamp(47px,12.3vw,59px);
+    flex-basis:var(--hk2-card-w);
+    width:var(--hk2-card-w);
+    height:calc(var(--hk2-card-w)*1.5);
+    margin-left:calc(var(--hk2-card-w)*.5 - 45px);
+  }
+  .gm-hokm2 .hk2-hand .pc.hc:first-child{margin-left:0}
+}
+@media(max-width:380px){
+  .gm-hokm2 .hk2-table{
+    height:clamp(330px,49svh,390px);
+    min-height:330px;
+    max-height:390px;
+  }
+  .gm-hokm2 .hk2-hand{
+    top:-10px;
+    min-height:clamp(112px,32vw,140px);
+    padding-left:4px;
+    padding-right:4px;
+  }
+  .gm-hokm2 .hk2-hand .pc.hc{
+    --hk2-card-w:53px;
+    flex-basis:53px;
+    width:53px;
+    height:80px;
+    margin-left:-14px;
+  }
+  .gm-hokm2 .hk2-hand .pc.hc:first-child{margin-left:0}
+}
+
+
+/* USER REQUEST: double only the visual size of cards in the player's hand.
+   Keep the existing fan geometry, layout footprint, table and all other UI unchanged. */
+.gm-hokm2 .hk2-hand .pc.hc{
+  transform:translateY(var(--fan-lift,0px)) rotate(var(--fan-angle,0deg)) scale(2);
+}
+.gm-hokm2 .hk2-hand .pc.hc.is-selected{
+  transform:translateY(-20px) rotate(0deg) scale(2)!important;
+}
+.gm-hokm2 .hk2-hand .pc.hc.is-discard-selected{
+  transform:translateY(-15px) rotate(0deg) scale(2)!important;
+}

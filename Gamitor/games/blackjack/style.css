@@ -1,0 +1,75 @@
+/* Blackjack casino table — one dealer, one felt table, players opposite */
+.bj-lobby,.bj-room,.bj-game{width:100%;max-width:940px;margin:0 auto;display:grid;gap:14px;color:var(--text);box-sizing:border-box}
+.bj-lobby-head,.bj-room-head{text-align:center;padding:16px 12px;border-radius:20px;background:linear-gradient(145deg,#173d36,#102a2b);border:1px solid #3b8069}
+.bj-kicker{font-size:10px;letter-spacing:2px;color:#9bd8b7;font-weight:900}.bj-lobby-head h2,.bj-room-head h2{margin:7px 0;font-size:23px}.bj-lobby-head p,.bj-room-head p{margin:0;color:var(--mute);font-size:12px}
+.bj-table-list{display:grid;gap:10px}.bj-table-card{padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--panel);display:grid;gap:10px}.bj-table-top,.bj-table-top>div,.bj-table-meta,.bj-player-head,.bj-game-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.bj-table-icon{font-size:23px;margin-left:8px}.bj-status{font-size:10px;padding:5px 9px;border-radius:30px}.bj-status.open{background:#164b36;color:#9df0bd}.bj-status.busy{background:#543a20;color:#ffd18b}.bj-table-meta{font-size:12px;color:var(--mute)}.bj-table-names{font-size:11px;color:var(--mute);min-height:18px}.bj-type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.bj-type{display:grid;gap:5px;text-align:right;padding:12px;border-radius:15px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}.bj-type span{font-size:22px}.bj-type b{font-size:13px}.bj-type small{font-size:10px;color:var(--mute)}.bj-empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--mute);font-size:12px}
+.bj-game{max-width:1040px;gap:10px}.bj-game-top{padding:4px 3px}.bj-exit{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:10px}
+.bj-casino-table{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:20px 18px 22px;border:9px solid #57351f;border-radius:46% / 17%;background:radial-gradient(ellipse at 50% 43%,#247a50 0%,#17613e 52%,#10442f 100%);box-shadow:inset 0 0 0 3px #c49a58,inset 0 0 0 7px #653e25,0 15px 28px #0006;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.bj-casino-table:before{content:"GAMITOR  •  BLACKJACK";position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);font-size:clamp(13px,2.5vw,21px);font-weight:1000;letter-spacing:4px;color:#e4c98b22;white-space:nowrap;pointer-events:none}
+.bj-dealer-zone{position:relative;z-index:1;display:grid;justify-items:center;gap:7px}.bj-dealer-avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,#f1d5a2,#a66b3e);border:3px solid #f3d69b;box-shadow:0 4px 10px #0005}.bj-dealer-name{font-size:12px;font-weight:950;color:#fff4d7;text-shadow:0 1px 2px #0008}.bj-dealer{min-width:min(100%,300px);padding:8px 14px 11px;border:1px solid #e7c78a66;border-radius:16px;background:#092e22a8;box-shadow:0 5px 12px #0003;text-align:center}.bj-label{font-size:11px;color:#f2dcae;margin-bottom:7px}.bj-cards,.bj-hand{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.bj-card{width:43px;height:61px;border-radius:8px;background:linear-gradient(145deg,#fff,#e9edf0);color:#17202b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 7px #0005;border:1px solid #d8dce1}.bj-card b{font-size:17px}.bj-card span{font-size:17px}.bj-card.red{color:#c8323c}.bj-card.hidden-card{background:repeating-linear-gradient(45deg,#183e35,#183e35 5px,#27634e 5px,#27634e 10px);color:#fff;border:2px solid #e4c98b}
+.bj-table-rule{position:relative;z-index:1;align-self:center;color:#f1d9a3a8;font-size:10px;letter-spacing:1px;border-bottom:1px solid #e9d4a044;padding:0 22px 5px;text-align:center}
+.bj-player-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:8px}.bj-player{min-width:0;min-height:125px;padding:9px 5px 10px;border:1px solid #f1d5a255;border-radius:13px;background:linear-gradient(160deg,#0b3829eF,#092a20f2);color:#fff;text-align:center;box-shadow:0 5px 12px #0003}.bj-player.mine{border:2px solid #f4d27f;box-shadow:0 0 0 2px #f4d27f35,0 5px 14px #0005}.bj-player.empty{border:1px dashed #e8d19a66;background:#0a3928a0;color:#e8d7b1;display:grid;align-content:center;justify-items:center;gap:5px}.bj-player.empty .bj-empty-icon{font-size:23px;opacity:.8}.bj-player-head{display:grid;gap:3px;font-size:11px;margin-bottom:6px}.bj-player-head span{color:#e4d2a7;font-size:9px}.bj-player .bj-hand{gap:3px;margin-top:5px}.bj-player .bj-card{width:31px;height:45px;border-radius:5px}.bj-player .bj-card b,.bj-player .bj-card span{font-size:12px}.bj-hand small{display:block;width:100%;text-align:center;color:#e8d7b1;font-size:9px;margin-top:3px}.bj-player-turn{display:inline-block;padding:3px 7px;border-radius:20px;background:#e9c778;color:#382514;font-size:9px;font-weight:900;margin-bottom:5px}
+.bj-message{text-align:center;padding:10px 13px;border-radius:12px;background:linear-gradient(90deg,#153c31,#205b40,#153c31);border:1px solid #b38b4c55;color:#f3dfae;font-size:12px;font-weight:800}.bj-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:3px 0}.bj-actions .btn{flex:1;min-width:115px;max-width:190px;min-height:43px}.bj-actions .wide{flex-basis:100%;max-width:100%}
+.bj-waiting-table{min-height:340px}.bj-waiting-table .bj-player-row{margin-top:12px}.bj-room-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.bj-room-actions .btn{min-width:160px}
+@media(max-width:650px){.bj-casino-table{min-height:355px;padding:17px 9px 15px;border-width:7px;border-radius:35% / 12%;gap:13px}.bj-player-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.bj-player{min-height:112px;padding:7px 2px}.bj-player-head{font-size:9px}.bj-player .bj-card{width:25px;height:37px}.bj-player .bj-card b,.bj-player .bj-card span{font-size:10px}.bj-player .bj-hand{gap:2px}.bj-dealer{min-width:min(100%,260px)}.bj-card{width:39px;height:56px}}
+@media(max-width:390px){.bj-casino-table{min-height:330px;padding:14px 5px 12px;border-width:6px}.bj-player-row{gap:3px}.bj-player{min-height:105px;padding:6px 1px}.bj-player-head{font-size:8px}.bj-player-head span{font-size:8px}.bj-player .bj-card{width:21px;height:33px}.bj-player .bj-card b,.bj-player .bj-card span{font-size:9px}.bj-player .bj-hand small{font-size:8px}.bj-dealer-avatar{width:48px;height:48px;font-size:27px}}
+@media(prefers-reduced-motion:no-preference){.bj-player.mine{animation:bjTurnGlow 2s ease-in-out infinite alternate}@keyframes bjTurnGlow{from{box-shadow:0 0 0 1px #f4d27f33,0 5px 12px #0004}to{box-shadow:0 0 0 3px #f4d27f66,0 5px 15px #0005}}}
+
+/* Blackjack lobby and table must use the normal vertically scrollable game stage. */
+.bj-lobby{padding:4px 2px 18px;min-height:max-content;align-content:start;}
+.bj-next-countdown{flex:1 1 100%;text-align:center;padding:12px 14px;border:1px solid rgba(233,199,120,.3);border-radius:14px;background:linear-gradient(110deg,rgba(20,55,43,.95),rgba(43,76,49,.92));color:#f5dfad;font-weight:900;font-size:13px;}
+.bj-card{transition:transform .22s ease,box-shadow .22s ease,opacity .22s ease;}
+.bj-player-turn{animation:bjTurnPulse 1.5s ease-in-out infinite alternate;}
+@keyframes bjTurnPulse{from{box-shadow:0 0 0 0 rgba(233,199,120,0)}to{box-shadow:0 0 0 5px rgba(233,199,120,.18)}}
+@media(max-width:700px){body.blackjack-game-active #play{overflow:hidden;}body.blackjack-game-active #play>#stage{overflow-x:hidden;overflow-y:auto;min-height:0;height:0;justify-content:flex-start;overscroll-behavior:contain;scrollbar-width:thin;}body.blackjack-game-active .bj-lobby{padding-bottom:24px;}body.blackjack-game-active .bj-table-list{padding-bottom:4px;}}
+@media(prefers-reduced-motion:reduce){.bj-player-turn,.bj-player.mine{animation:none!important}.bj-card{transition:none!important}.bj-type,.gm-start-choice{transition:none!important}}
+
+/* Blackjack economy panel and visible in-hand balances */
+.bj-wallet-panel{display:grid;gap:10px;padding:13px;border:1px solid rgba(230,196,117,.28);border-radius:17px;background:linear-gradient(145deg,rgba(15,38,36,.96),rgba(20,48,39,.94));box-shadow:0 8px 22px rgba(0,0,0,.18);color:#f5e7c5}
+.bj-wallet-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bj-wallet-stats>div{display:grid;gap:3px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);min-width:0}
+.bj-wallet-stats small,.bj-wallet-stats em{font-size:10px;color:#c8d8c8;font-style:normal}
+.bj-wallet-stats strong{font-size:clamp(18px,4vw,25px);font-weight:1000;color:#ffe29a;font-variant-numeric:tabular-nums}
+.bj-wallet-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:#d6e5d5}
+.bj-daily-claim,.bj-chip-pack button{border:1px solid #e5c77f;background:linear-gradient(135deg,#f1d48c,#bd8d43);color:#342311;border-radius:10px;padding:8px 12px;font-weight:950;cursor:pointer;min-height:36px}
+.bj-daily-claim:disabled,.bj-chip-pack button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.3)}
+.bj-chip-shop{display:grid;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}
+.bj-chip-shop>b{font-size:13px;color:#ffe2a2}
+.bj-chip-pack-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px}
+.bj-chip-pack{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(0,0,0,.18);min-width:0}
+.bj-chip-pack>div{display:grid;gap:3px;min-width:0}
+.bj-chip-pack b{font-size:11px;color:#fff0c8}
+.bj-chip-pack strong{font-size:13px;color:#ffe29a}
+.bj-chip-pack small{font-size:9px;color:#c6d4c8}
+.bj-chip-pack button{padding:6px 10px;min-height:32px;font-size:11px;flex:0 0 auto}
+.bj-player-net{display:block;margin-top:5px;font-size:10px;font-weight:1000;color:#ffe29a}
+.bj-game .bj-wallet-panel{margin:0 0 2px}
+
+/* Real deal / draw / hole-card reveal animations. Existing cards keep stable keys,
+   so polling does not replay their deal animation on every state refresh. */
+@media(prefers-reduced-motion:no-preference){
+  .bj-card.bj-card-deal{animation:bjCardDeal .48s cubic-bezier(.18,.82,.25,1) both;animation-delay:calc(var(--deal-index,0) * 105ms);transform-origin:50% 50%;backface-visibility:hidden}
+  .bj-card.bj-card-reveal{animation:bjHoleReveal .68s cubic-bezier(.2,.8,.2,1) both;transform-style:preserve-3d}
+  .bj-card-deal.hidden-card{animation-name:bjCardBackDeal}
+  .bj-player .bj-card.bj-card-deal{animation-duration:.42s}
+  @keyframes bjCardDeal{0%{opacity:0;transform:translate(95px,-125px) rotate(18deg) scale(.78)}65%{opacity:1;transform:translate(-4px,3px) rotate(-3deg) scale(1.04)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+  @keyframes bjCardBackDeal{0%{opacity:0;transform:translate(85px,-115px) rotate(16deg) scale(.78)}70%{opacity:1;transform:translate(-3px,2px) rotate(-2deg) scale(1.04)}100%{opacity:1;transform:none}}
+  @keyframes bjHoleReveal{0%{transform:perspective(700px) rotateY(90deg);filter:brightness(.7)}45%{transform:perspective(700px) rotateY(-12deg);filter:brightness(1.1)}100%{transform:perspective(700px) rotateY(0);filter:brightness(1)}}
+}
+@media(max-width:480px){.bj-wallet-stats{gap:6px}.bj-wallet-stats>div{padding:8px}.bj-wallet-stats em{font-size:9px}.bj-chip-pack-list{grid-template-columns:1fr 1fr}.bj-chip-pack{align-items:flex-start;flex-direction:column}.bj-chip-pack button{width:100%}}
+.bj-main-topup{justify-self:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f4e6c7;border-radius:10px;padding:8px 13px;font-weight:850;cursor:pointer;min-height:36px}
+.bj-main-topup:active{transform:scale(.98)}
+
+/* Stage 5.1: compact casino wallet and restrained table minimum-bet label */
+.bj-wallet-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border:1px solid rgba(230,196,117,.24);border-radius:13px;background:linear-gradient(110deg,rgba(12,42,32,.96),rgba(22,57,42,.94));color:#f5e7c5;min-height:44px}
+.bj-wallet-caption{font-size:12px;font-weight:800;color:#e8d7ad}
+.bj-wallet-bar strong{font-size:clamp(17px,3.5vw,22px);font-weight:1000;color:#ffe29a;font-variant-numeric:tabular-nums;margin-inline-start:auto}
+.bj-wallet-bar .bj-daily-claim{min-height:32px;padding:6px 10px;font-size:10px;border-radius:9px}
+.bj-table-minbet{justify-self:end;display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;background:rgba(196,154,88,.10);border:1px solid rgba(196,154,88,.22);color:#cdbb96;font-size:10px;font-weight:750;letter-spacing:.1px}
+.bj-table-card .bj-table-meta{justify-content:flex-start}
+.bj-table-card .bj-table-minbet{margin-top:-3px}
+.bj-room-head p{color:#c8c0ad}
+
+/* Fixed blackjack table categories */
+.bj-category-grid{margin:12px 0 16px;grid-template-columns:repeat(3,minmax(0,1fr))}.bj-category{min-height:112px;align-content:center;border:1px solid #e1cb9733;border-radius:18px;background:linear-gradient(145deg,#213f37,#142c28);color:#fff;box-shadow:0 8px 22px #0003;transition:transform .16s,border-color .16s,filter .16s}.bj-category:active{transform:scale(.985);border-color:#e6c47b}.bj-category span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e6c47b1c;font-size:25px}.bj-category small{color:#bdcec4;line-height:1.5}.bj-category-head{display:grid;gap:8px;margin-bottom:8px}.bj-category-head h3{margin:2px 0;font-size:18px}.bj-category-head p{margin:0 0 4px;color:var(--mute);font-size:12px}.bj-table-list[hidden],.bj-category-grid[hidden]{display:none!important}
+@media(max-width:420px){.bj-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bj-category{min-height:104px;padding:10px}}

@@ -1,0 +1,3332 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<!-- GAMITOR RECOVERY STAGE 3: pasurMp global-scope hardening -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>گیمیتور</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--tri1:#1d3558;--tri2:#2b4a77;--felt:#0f3d33;--back1:#22406a;--back2:#2d5189;--bg:#0f1b2d;--card:#172a45;--ink:#f2f5fa;--mute:#8fa3bf;--c1:#ff7a59;--c2:#ffd166;--c3:#4cc9a6;--c4:#7aa2ff;--c5:#d6a2ff;--c6:#ff9fc2;--c7:#8ee0ef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);user-select:none;-webkit-user-select:none}
+h1{margin:0 0 4px;font-size:28px;font-weight:900}
+.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:22px;padding:18px 14px;text-align:right;color:#0f1b2d;font-family:inherit;cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.tile:active{transform:scale(.96)}
+.tile .e{font-size:44px;line-height:1}
+.tile b{font-size:20px;font-weight:900;display:block}
+.tile span{font-size:13px;opacity:.75}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.bar h2{flex:1;margin:0;font-size:22px;font-weight:900}
+.back{background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:8px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+.stat{background:var(--card);border-radius:12px;padding:6px 12px;font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
+.stat b{display:block;color:var(--ink);font-size:16px}
+#stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.msg{min-height:26px;font-size:16px;font-weight:700;text-align:center}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:10px 22px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,330px);direction:ltr}
+.cell{aspect-ratio:1;border:0;border-radius:16px;background:var(--card);font-size:44px;font-weight:900;font-family:inherit;color:var(--ink);cursor:pointer}
+.cell.X{color:var(--c1)}.cell.O{color:var(--c2)}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,330px)}
+.card{aspect-ratio:1;border:0;border-radius:16px;background:var(--card);cursor:pointer;font-size:38px;font-family:inherit;position:relative}
+.card span{opacity:0;transition:opacity .15s}
+.card.on span{opacity:1}
+.card.on{background:#22406a}
+.card.ok{background:var(--c3)}
+canvas{border-radius:16px;width:min(100%,330px);height:auto;touch-action:none;background:#0b1423}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-areas:". u ." "l d r";gap:8px;direction:ltr}
+.pad button{height:56px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.pad [data-d=U]{grid-area:u}.pad [data-d=L]{grid-area:l}.pad [data-d=D]{grid-area:d}.pad [data-d=R]{grid-area:r}
+.field{position:relative;width:min(100%,330px);aspect-ratio:1;background:var(--card);border-radius:16px;overflow:hidden}
+.dot{position:absolute;width:17%;aspect-ratio:1;border-radius:50%;border:0;background:var(--c4);cursor:pointer;box-shadow:0 0 0 6px rgba(122,162,255,.25)}
+.t48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,330px);direction:ltr;touch-action:none;background:#0b1423;padding:8px;border-radius:16px}
+.t{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#0f1b2d;background:var(--card)}
+.rps{display:flex;gap:12px}
+.pick{width:90px;height:90px;border:0;border-radius:20px;background:var(--card);font-size:44px;cursor:pointer}
+.pick:active{transform:scale(.94)}
+.inp{width:160px;padding:12px;border-radius:14px;border:2px solid var(--card);background:var(--bg);color:var(--ink);font-family:inherit;font-size:24px;text-align:center;direction:ltr}
+.wide{width:100%;margin:0 0 16px;padding:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{background:var(--card);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rows li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
+.rows .rk{width:28px;font-weight:900;color:var(--mute)}
+.rows .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .sc{font-weight:900}
+.empty{color:var(--mute);text-align:center;padding:24px}
+.tile.soon{opacity:.4;cursor:default;filter:saturate(.4)}
+.tile.soon:active{transform:none}
+.hand{display:flex;gap:6px;min-height:78px;align-items:center;direction:ltr}
+.pc{width:52px;height:74px;border-radius:8px;background:#f2f5fa;color:#0f1b2d;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:18px;line-height:1.2;text-align:center}
+.pc.r{color:#d64545}
+.pc.back{background:repeating-linear-gradient(45deg,var(--back1),var(--back1) 6px,var(--back2) 6px,var(--back2) 12px)}
+.row{display:flex;gap:10px}
+.btn:disabled{opacity:.4}
+.bd{display:grid;grid-template-columns:repeat(6,1fr) 20px repeat(6,1fr);gap:2px;width:min(100%,360px);direction:ltr;background:#0b1423;padding:6px;border-radius:14px}
+.pt{position:relative;height:140px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0;cursor:pointer}
+.pt.dn{justify-content:flex-end}
+.pt::before{content:'';position:absolute;inset:0;background:var(--tri1)}
+.pt.odd::before{background:var(--tri2)}
+.pt.up::before{clip-path:polygon(0 0,100% 0,50% 100%)}
+.pt.dn::before{clip-path:polygon(50% 0,0 100%,100% 100%)}
+.pt.bar{background:#13233b;border-radius:6px}.pt.bar::before{display:none}
+.pt.src{box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.pt.sel::before{background:var(--c2)!important}
+.pt.dst::before{background:var(--c3)!important}
+.ck{position:relative;z-index:1;width:min(100%,22px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#0f1b2d}
+.ck.w{background:#f2f5fa}.ck.k{background:#ff7a59}
+.dice{display:flex;gap:8px;min-height:38px}
+.die{width:38px;height:38px;border-radius:8px;background:#f2f5fa;color:#0f1b2d;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.join{display:flex;gap:8px;margin-bottom:16px}
+.join .inp{flex:1;width:auto;font-size:16px;padding:10px;text-transform:uppercase}
+.code{font-size:36px;font-weight:900;letter-spacing:6px;direction:ltr;background:var(--card);padding:10px 22px;border-radius:14px}
+.hk{font-size:13px;color:var(--mute);text-align:center}
+.felt{position:relative;width:min(100%,330px);height:250px;background:var(--felt);border-radius:20px;direction:ltr}
+.felt .nmx{position:absolute;font-size:12px;color:#cfe8df;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.felt .nmx.act{color:var(--c2);font-weight:700}
+.felt .sp{position:absolute}
+.hand.hk2{flex-wrap:wrap;justify-content:center;max-width:340px}
+.hc{width:44px;height:62px;font-size:15px;cursor:pointer}
+.hc.no{opacity:.35}.hc.ok{box-shadow:0 0 0 2px var(--c3)}
+.dim{opacity:.45}
+.trumps{display:flex;gap:8px}
+.trumps .btn{font-size:26px;padding:8px 16px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes dealIn{from{opacity:0;transform:translateY(-36px) rotate(-10deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes flipIn{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+@keyframes rollDice{0%{transform:rotate(0) scale(.6)}40%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@keyframes f0{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes f1{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes f2{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes f3{from{transform:translateX(-70px);opacity:0}to{transform:none;opacity:1}}
+.enter{animation:fadeUp .35s ease backwards}
+.tile{animation:fadeUp .4s ease backwards}
+.pop{animation:popIn .3s ease}
+.pc.deal{animation:dealIn .4s ease backwards}
+.pc.fly0{animation:f0 .3s ease-out}.pc.fly1{animation:f1 .3s ease-out}.pc.fly2{animation:f2 .3s ease-out}.pc.fly3{animation:f3 .3s ease-out}
+.die.roll{animation:rollDice .6s ease-out}
+.card.on{animation:flipIn .3s ease}
+.card.ok{animation:popIn .4s ease}
+.pt.dst::before,.pt.sel::before{animation:glow 1s infinite}
+.felt .nmx.act{animation:glow 1.2s infinite}
+.srch{animation:glow 1.4s infinite}
+.hc{transition:transform .15s}.hc.ok{transform:translateY(-6px)}
+.btn{transition:transform .1s}.btn:active{transform:scale(.95)}
+.dot{transition:left .15s ease,top .15s ease,transform .1s}.dot:active{transform:scale(.85)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+.pick.sel{box-shadow:0 0 0 3px var(--c3)}
+.card.still{animation:none!important}
+.card.opp{background:#6a3f5c}
+body[data-th=ocean]{--bg:#0b2540;--card:#12385e;--tri1:#14506f;--tri2:#1d7a96;--felt:#0c4f63}
+body[data-th=sunset]{--bg:#2a1a2e;--card:#43264a;--tri1:#6b2e4f;--tri2:#a8443f;--felt:#5b2a3c}
+body[data-th=neon]{--bg:#0a0a14;--card:#1a1033;--tri1:#2a0f5c;--tri2:#00a6a6;--felt:#16103a}
+body[data-th=royal]{--bg:#1b1330;--card:#2c1f50;--tri1:#4b2e83;--tri2:#7b52c7;--felt:#2b1d55}
+body[data-th=gold]{--bg:#1c1708;--card:#332a0e;--tri1:#6b5518;--tri2:#b8932f;--felt:#3a300f}
+body[data-cb=stripes]{--back1:#7a3b2e;--back2:#a65a45}
+body[data-cb=royal]{--back1:#4b2e83;--back2:#7b52c7}
+body[data-cb=gold]{--back1:#7c6420;--back2:#d9b24a}
+.sec{margin:20px 0 8px;font-weight:900;font-size:16px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:var(--card);border-radius:16px;padding:12px;text-align:center;font-size:14px}
+.item.on{outline:2px solid var(--c3)}
+.item .sw{display:flex;height:44px;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.item .sw i{flex:1}
+.item .btn{width:100%;margin-top:8px;padding:8px;font-size:14px}
+.gifts{display:flex;flex-direction:column;gap:8px}
+.gifts .btn{width:100%;padding:12px}
+.evt{background:linear-gradient(135deg,#2b1d55,#12385e);border-radius:16px;padding:14px;margin-bottom:16px;line-height:1.9}
+.dm{display:inline-flex;background:#f2f5fa;border-radius:6px;border:1px solid #9aa7bd;flex:none}
+.dm .half{width:22px;height:22px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:2px}
+.dm .half+.half{border-left:1px solid #9aa7bd}
+.dm.v{flex-direction:column}
+.dm.v .half+.half{border-left:0;border-top:1px solid #9aa7bd}
+.dm i{width:5px;height:5px;border-radius:50%;background:#0f1b2d;place-self:center}
+.dchain{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center;max-width:340px;min-height:60px;direction:ltr;background:var(--card);border-radius:14px;padding:8px}
+.dhand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:340px;min-height:56px;direction:ltr}
+.dhand .dm{cursor:pointer;transition:transform .15s}
+.dhand .dm.ok{box-shadow:0 0 0 2px var(--c3);transform:translateY(-4px)}
+.dhand .dm.no{opacity:.4}
+.dhand .dm.sel{box-shadow:0 0 0 3px var(--c2)}
+.pc.sel{box-shadow:0 0 0 3px var(--c2);transform:translateY(-6px)}
+.pc.hint{box-shadow:0 0 0 2px var(--c3)}
+.tbl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:340px;min-height:70px;background:#0f3d33;border-radius:14px;padding:8px;direction:ltr}
+.tbl .pc{cursor:pointer}
+.sum{width:100%;max-width:340px;font-size:13px;border-collapse:collapse}
+.sum td{padding:3px 6px;border-bottom:1px solid var(--card)}
+.sum td:not(:first-child){text-align:center}
+.lock{pointer-events:none}
+.flip{animation:flipIn .45s ease}
+.felt.tall{height:300px}
+.sb{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2}
+.sb.r0{bottom:4px;left:50%;transform:translateX(-50%)}
+.sb.r2{top:4px;left:50%;transform:translateX(-50%)}
+.sb.r1{right:6px;top:50%;transform:translateY(-50%)}
+.sb.r3{left:6px;top:50%;transform:translateY(-50%)}
+.sb .nmx2{font-size:12px;color:#cfe8df;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.sb.act .nmx2{color:var(--c2);font-weight:700;animation:glow 1.2s infinite}
+.fan{display:flex;direction:ltr}
+.fan .pc.sm{width:22px;height:32px;margin-left:-13px;font-size:0}
+.fan .pc.sm:first-child{margin-left:0}
+.fan.v{flex-direction:column}
+.fan.v .pc.sm{margin-left:0;margin-top:-22px;width:30px;height:22px}
+.fan.v .pc.sm:first-child{margin-top:0}
+.sp.s0{bottom:34px;left:50%;margin-left:-26px}
+.sp.s1{right:60px;top:50%;margin-top:-37px}
+.sp.s2{top:66px;left:50%;margin-left:-26px}
+.sp.s3{left:60px;top:50%;margin-top:-37px}
+.stk{position:absolute;text-align:center;font-size:11px;color:#cfe8df}
+.stk .pc.sm{margin:0 auto 2px}
+.pc.sm.static{width:22px;height:32px;font-size:0}
+.pl-row{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:340px}
+.pl{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mute)}
+.oppbox{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.hl{box-shadow:0 0 0 3px var(--c2),0 0 14px var(--c2)}
+.pop2{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:var(--c2);z-index:70;pointer-events:none;animation:popOut 1.3s ease forwards}
+@keyframes popOut{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.card.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shk2{animation:rpsb .8s}
+@keyframes rpsb{0%,100%{transform:translateY(0)}15%{transform:translateY(-14px) rotate(-8deg)}30%{transform:translateY(0)}45%{transform:translateY(-14px) rotate(8deg)}60%{transform:translateY(0)}75%{transform:translateY(-14px)}}
+.dm.bk{width:20px;height:40px;background:repeating-linear-gradient(45deg,var(--back1),var(--back1) 5px,var(--back2) 5px,var(--back2) 10px);margin-left:-10px;border-color:#0b1423}
+.dm.bk:first-child{margin-left:0}
+.gl{padding:2px 0}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tb .btn{padding:10px 4px;font-size:13px}
+.ann{background:linear-gradient(135deg,#3a2a08,#1b1304);border:1px solid #ffd166;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px;animation:fadeUp .5s ease backwards}
+.t1{color:#7fd6ff}.t2{color:#ffd166;text-shadow:0 0 8px rgba(255,209,102,.55)}
+.dot2{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4cc9a6;margin-left:6px}
+.dot2.off{background:#667}
+.lrow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.lrow .nm2{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .btn{padding:6px 14px;font-size:13px}
+.lrow.click{cursor:pointer}
+.sel2{background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:10px;font-family:inherit;font-size:15px;flex:1}
+.chatbox{display:flex;flex-direction:column;height:55vh;overflow-y:auto;padding:6px;background:#0b1423;border-radius:14px}
+.chatin{display:flex;gap:8px;margin-top:10px}
+.cm{align-self:flex-start;max-width:85%;margin:5px 0;padding:8px 12px;border-radius:14px;background:var(--card);font-size:14px;word-break:break-word;user-select:text;-webkit-user-select:text}
+.cm.me{align-self:flex-end;background:#1f4e79}
+.cm .cn{font-size:12px;font-weight:700;cursor:pointer;margin-bottom:2px}
+.cm.t1{box-shadow:inset 0 0 0 1px #4ab6f0}
+.cm.t2{background:linear-gradient(135deg,#3a2a08,#1b1304);box-shadow:inset 0 0 0 1px #ffd166,0 0 14px rgba(255,209,102,.3)}
+.cj{align-self:center;margin:8px 0;padding:6px 16px;border-radius:999px;font-size:13px;animation:cjin .9s ease}
+.cj.t1{background:linear-gradient(90deg,#1b6ca8,#4ab6f0);color:#fff}
+.cj.t2{background:linear-gradient(90deg,#8a5a00,#ffd166,#b8791a);color:#2a1a00;box-shadow:0 0 18px rgba(255,209,102,.75);font-weight:900;text-shadow:none}
+@keyframes cjin{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.avatar{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#fff;margin:0 auto 8px;background:linear-gradient(135deg,#4c6ef5,#7aa2ff)}
+.avatar.t1{box-shadow:0 0 0 3px #4ab6f0,0 0 14px #4ab6f0}
+.avatar.t2{box-shadow:0 0 0 3px #ffd166,0 0 22px #ffd166;animation:glow 2s infinite}
+.pcard{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;text-align:center;line-height:1.9}
+.kv{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;text-align:right}
+.kv span:first-child{color:var(--mute)}
+.adbar{margin-top:14px;border-radius:14px;overflow:hidden;cursor:pointer;position:relative}
+.adbar .bn{position:relative;display:flex;align-items:center;min-height:64px;padding:12px 16px;color:#fff;line-height:1.6}
+.adbar .bn .s{font-size:12px;opacity:.85}
+.adbar img{width:100%;display:block;max-height:100px;object-fit:cover}
+.adtag{position:absolute;top:4px;left:6px;font-size:10px;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px;color:#fff}
+.ent{position:fixed;left:0;right:0;top:16%;display:flex;justify-content:center;z-index:90;pointer-events:none}
+.ent-in{position:relative;padding:14px 30px;border-radius:20px;text-align:center;color:#fff;overflow:hidden;animation:entIn 2.6s cubic-bezier(.2,.8,.2,1) forwards}
+.ent.t1 .ent-in{background:linear-gradient(120deg,#1b6ca8,#4ab6f0,#1b6ca8);box-shadow:0 0 30px rgba(74,182,240,.7)}
+.ent.t2 .ent-in{background:linear-gradient(120deg,#8a5a00,#ffd166,#b8791a,#ffd166);box-shadow:0 0 44px rgba(255,209,102,.9);color:#2a1a00}
+.ent-in b{display:block;font-size:21px}
+.ent-in small{display:block;font-size:12px;opacity:.85}
+.ent-ic{display:block;font-size:36px;animation:crown 1.1s ease infinite}
+.ent-in::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:shine 1.3s .5s ease}
+@keyframes entIn{0%{transform:translateY(-150px) scale(.6);opacity:0}16%{transform:translateY(0) scale(1.1);opacity:1}26%{transform:scale(1)}80%{transform:scale(1);opacity:1}100%{transform:translateY(-34px) scale(.94);opacity:0}}
+@keyframes crown{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-6px) rotate(7deg)}}
+@keyframes shine{to{transform:translateX(120%)}}
+.spk{position:fixed;font-size:18px;pointer-events:none;z-index:91;opacity:0;animation:spk 1.7s ease-out forwards}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(200deg)}}
+.admt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.admt button{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:7px 10px;font-family:inherit;font-size:12px;cursor:pointer}
+.admt button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.acts .btn{padding:6px 10px;font-size:12px}
+.fld{display:flex;gap:6px;margin:6px 0;align-items:center}
+.fld .inp{flex:1;width:auto;font-size:14px;padding:8px;text-align:right;direction:rtl}
+.fld label{font-size:12px;color:var(--mute);min-width:70px;text-align:right}
+/* ===== نسخه‌ی زیباتر، با ورق‌های بزرگ‌تر ===== */
+:root{--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.1)}
+html{background:var(--bg)}
+body{max-width:520px;margin:0 auto;background:radial-gradient(900px 520px at 90% -8%,rgba(122,92,255,.3),transparent 60%),radial-gradient(800px 480px at -14% 20%,rgba(34,197,170,.22),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(255,122,89,.18),transparent 60%),var(--bg);background-attachment:fixed}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.logo{font-size:25px;font-weight:900;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#fff,#ffd166 55%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;cursor:pointer;backdrop-filter:blur(8px)}
+.chip .av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(135deg,#4c6ef5,#7aa2ff);color:#fff;font-size:15px}
+.chip .av.t1{box-shadow:0 0 0 2px #4ab6f0}.chip .av.t2{box-shadow:0 0 0 2px #ffd166,0 0 10px #ffd166}
+.chip b{display:block;font-size:13px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip small{display:block;font-size:11px;color:var(--mute);line-height:1.2}
+.sub{margin:0 0 14px}
+.adtop{margin-bottom:12px;border-radius:14px;overflow:hidden;cursor:pointer;position:relative}
+.adtop .bn{position:relative;display:flex;align-items:center;min-height:44px;padding:8px 14px;color:#fff;font-size:13px;line-height:1.5}
+.adtop .bn .s{font-size:11px;opacity:.85}
+.adtop img{width:100%;display:block;max-height:64px;object-fit:cover}
+.adtop.ph{border:1px dashed var(--line);color:var(--mute);text-align:center;padding:10px;font-size:12px;cursor:default}
+.grid{gap:14px}
+.tile{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:168px;padding:18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.tile::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.36),rgba(255,255,255,0) 46%,rgba(0,0,0,.22))}
+.tile::after{content:'';position:absolute;width:140px;height:140px;border-radius:50%;left:-40px;bottom:-46px;background:rgba(255,255,255,.2);z-index:-1}
+.tile .e{font-size:56px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));transform:rotate(-8deg);transition:transform .25s}
+.tile:active .e{transform:rotate(6deg) scale(1.12)}
+.tile b{font-size:21px}
+.tile span{font-size:12.5px;opacity:.85;line-height:1.5}
+.tabs button{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(6px)}
+.tabs button.on{background:linear-gradient(90deg,#ffd166,#ff7a59);color:#2a1a00;border-color:transparent;box-shadow:0 4px 14px rgba(255,122,89,.4)}
+.tb .btn{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 4px;font-size:13px;backdrop-filter:blur(8px)}
+.btn{background:linear-gradient(180deg,#ffffff,#dbe3f1);box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.btn.wide{background:linear-gradient(90deg,rgba(255,209,102,.2),rgba(255,122,89,.2));color:var(--ink);border:1px solid rgba(255,209,102,.35);box-shadow:none}
+.btn:disabled{box-shadow:none}
+.bar{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:8px 10px;backdrop-filter:blur(8px)}
+.back{background:rgba(255,255,255,.1)}
+.stat{background:rgba(255,255,255,.08)}
+.lrow,.item,.pcard,.ann,.evt{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.evt{background:linear-gradient(135deg,rgba(122,92,255,.35),rgba(34,150,190,.3))}
+.sec{display:flex;align-items:center;gap:8px}
+.sec::before{content:'';width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--c2),var(--c1))}
+#play{display:flex;flex-direction:column;min-height:calc(100vh - 48px)}
+#play #stage{flex:1;justify-content:center}
+.pc{width:60px;height:86px;border-radius:10px;font-size:21px;background:linear-gradient(160deg,#ffffff,#e6ecf6);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.08)}
+.pc.back{background:repeating-linear-gradient(45deg,var(--back1),var(--back1) 6px,var(--back2) 6px,var(--back2) 12px);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 0 0 3px #f2f5fa}
+.hc{width:56px;height:82px;font-size:20px}
+.hc.ok{box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 0 2px var(--c3)}
+.hand{min-height:90px;gap:6px}
+.hand.hk2{max-width:430px}
+.fan .pc.sm{width:32px;height:46px;margin-left:-19px;font-size:0}
+.fan.v .pc.sm{width:46px;height:32px;margin-left:0;margin-top:-24px}
+.fan.v .pc.sm:first-child{margin-top:0}
+.pc.sm.static{width:30px;height:44px;font-size:0}
+.felt{width:min(100%,430px);height:290px;border:6px solid #5a3b1e;border-radius:28px;box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.4)}
+.felt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.14),transparent 65%)}
+.felt.tall{height:400px}
+.sp.s0{bottom:44px;left:50%;margin-left:-30px}
+.sp.s1{right:74px;top:50%;margin-top:-43px}
+.sp.s2{top:84px;left:50%;margin-left:-30px}
+.sp.s3{left:74px;top:50%;margin-top:-43px}
+.sb .nmx2{font-size:13px;max-width:110px}
+.tbl{max-width:430px;min-height:104px;background:radial-gradient(ellipse at center,#1f6b55,#0c3b31 75%);border:5px solid #5a3b1e;border-radius:20px;box-shadow:inset 0 0 30px rgba(0,0,0,.4)}
+.pl-row,.sum{max-width:430px}
+.dchain,.dhand{max-width:430px}
+.dm .half{width:28px;height:28px}
+.dm i{width:6px;height:6px}
+.dm.bk{width:24px;height:48px;margin-left:-12px}
+.xo,.mem,.t48{width:min(100%,380px)}
+.card{font-size:46px}
+canvas,.field{width:min(100%,380px)}
+.bd{width:min(100%,430px)}
+.pt{height:176px}
+.ck{width:min(100%,28px);font-size:12px}
+.pick{width:96px;height:96px;font-size:48px}
+.avatar{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== بهبود نهایی چیدمان، کارت‌ها و جایگاه تبلیغات ===== */
+.adtop.reserve{display:block!important;visibility:visible;min-height:44px;margin:0 0 12px;border-radius:13px;background:linear-gradient(100deg,rgba(255,255,255,.025),rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px dashed rgba(255,255,255,.09)}
+.adtop.reserve:empty{min-height:44px}
+.adtop.ph{min-height:44px;display:flex;align-items:center;justify-content:center}
+#home,#play,#lobby,#chat,#profile,#admin,#shop,#wallet,#lb{width:100%;max-width:560px;margin-inline:auto}
+#play{min-height:calc(100dvh - 40px);padding-bottom:8px}
+#play #stage{width:100%;max-width:100%;margin-inline:auto;align-items:center;justify-content:center;gap:16px;padding:10px 0 18px}
+#play #stage>*{max-width:100%;}
+#play .bar{width:100%;}
+#play .adtop{width:100%;}
+#stage .hand,#stage .hand.hk2,#stage .dhand,#stage .dchain,#stage .tbl{margin-inline:auto;justify-content:center}
+#stage .hand.hk2{width:100%;max-width:500px;flex-wrap:wrap;row-gap:8px}
+#stage .pc{width:66px;height:96px;border-radius:11px;font-size:23px}
+#stage .pc.back{background-size:14px 14px}
+#stage .hc{width:62px;height:90px;font-size:22px;border-radius:10px}
+#stage .xo,#stage .mem,#stage .t48{width:min(100%,410px)}
+#stage canvas,#stage .field{width:min(100%,410px)}
+#stage .felt{width:min(100%,460px)}
+#stage .bd{width:min(100%,460px)}
+#stage .tbl,#stage .dchain,#stage .dhand{max-width:min(100%,460px)}
+#stage .pick{width:clamp(88px,24vw,108px);height:clamp(88px,24vw,108px)}
+.grid{max-width:560px;margin-inline:auto;gap:15px}
+.tile{min-height:174px;border:1px solid rgba(255,255,255,.13);box-shadow:0 12px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.34);transition:transform .18s,filter .18s,box-shadow .18s}
+.tile:hover{filter:brightness(1.07);box-shadow:0 16px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.42)}
+.top{padding:7px 2px 3px}
+#home>.sub{margin-bottom:16px}
+#home>.tb,#home>.join,#home>.tabs{max-width:560px;margin-inline:auto}
+#home>.tb{margin-bottom:12px}
+#home>#ann:empty,#home>#evt:empty{display:none}
+#admBody .lrow{border-radius:15px;padding:11px 12px;box-shadow:0 5px 15px rgba(0,0,0,.12)}
+#admBody .sec{margin-top:22px;margin-bottom:10px}
+#admBody .fld{flex-wrap:wrap;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:9px}
+@media(max-width:380px){
+  body{padding-left:11px;padding-right:11px}
+  .grid{gap:10px}
+  .tile{min-height:154px;padding:14px 12px}
+  .tile .e{font-size:48px}
+  #stage .pc{width:59px;height:86px;font-size:21px}
+  #stage .hc{width:55px;height:80px;font-size:19px}
+  #play .bar{gap:6px;padding:7px}
+  #play .bar h2{font-size:17px}
+}
+
+
+@media(max-width:700px){
+/* ===== اصلاح چیدمان حکم در موبایل ===== */
+html{height:100%;}
+body.card-game-active{
+  height:var(--app-height,100dvh);
+  min-height:0;
+  overflow:hidden;
+  padding: max(env(safe-area-inset-top,0px),4px) 10px max(env(safe-area-inset-bottom,0px),4px);
+}
+body.card-game-active #play{
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  padding:0;
+  gap:clamp(3px, .7vh, 8px);
+  overflow:hidden;
+}
+body.card-game-active #play>.adtop{flex:0 0 auto;max-height:48px;overflow:hidden;margin:0;}
+body.card-game-active #play>.bar{flex:0 0 auto;min-height:48px;margin:0;padding:5px 7px;gap:6px;}
+body.card-game-active #play>.bar h2{font-size:clamp(15px,4vw,19px);}
+body.card-game-active #play>.hk{flex:0 0 auto;max-height:28px;overflow:hidden;font-size:11px;}
+body.card-game-active #play>#stage{
+  flex:1 1 0;
+  min-height:0;
+  height:0;
+  padding:2px 0;
+  gap:clamp(3px,.7vh,8px);
+  justify-content:space-evenly;
+  overflow:hidden;
+}
+body.card-game-active #play>.adbar{flex:0 0 auto;max-height:48px;overflow:hidden;margin:0;}
+/* The broad #stage .pc rule was overriding the compact .pc.sm fan cards. */
+body.card-game-active #stage .fan .pc.sm{
+  flex:0 0 auto;
+  width:clamp(18px,5vw,24px);
+  height:clamp(27px,7vw,36px);
+  min-width:0;
+  border-radius:5px;
+  margin-left:clamp(-14px,-3vw,-10px);
+  font-size:0;
+}
+body.card-game-active #stage .fan .pc.sm:first-child{margin-left:0;}
+body.card-game-active #stage .fan.v .pc.sm{
+  width:clamp(25px,7vw,34px);
+  height:clamp(34px,9vw,46px);
+  margin-left:0;
+  margin-top:clamp(-36px,-7vw,-25px);
+}
+body.card-game-active #stage .fan.v .pc.sm:first-child{margin-top:0;}
+body.card-game-active #stage .felt{
+  flex:0 1 auto;
+  width:min(100%,460px);
+  height:clamp(190px,34vh,285px);
+  min-height:0;
+  max-height:100%;
+}
+body.card-game-active #stage .felt.tall{height:clamp(205px,38vh,300px);}
+body.card-game-active #stage .sp.s0{bottom:32px;margin-left:-24px;}
+body.card-game-active #stage .sp.s2{top:54px;margin-left:-24px;}
+body.card-game-active #stage .sp.s1{right:clamp(42px,12vw,66px);margin-top:-34px;}
+body.card-game-active #stage .sp.s3{left:clamp(42px,12vw,66px);margin-top:-34px;}
+body.card-game-active #stage .sp .pc{width:clamp(42px,12vw,54px);height:clamp(62px,17vw,78px);font-size:clamp(16px,4.5vw,20px);}
+body.card-game-active #stage .hc{
+  width:clamp(34px,9.8vw,44px);
+  height:clamp(50px,14vw,64px);
+  flex:0 0 auto;
+  font-size:clamp(15px,4.2vw,19px);
+  border-radius:8px;
+}
+body.card-game-active #stage .hand.hk2{
+  flex:0 0 auto;
+  width:100%;
+  max-width:100%;
+  min-height:0;
+  max-height:clamp(108px,25%,146px);
+  overflow:hidden;
+  gap:3px;
+  flex-wrap:wrap;
+  align-items:center;
+  align-content:center;
+}
+body.card-game-active #stage #info{font-size:clamp(10px,2.9vw,13px);line-height:1.4;}
+body.card-game-active #stage .msg{font-size:clamp(12px,3.5vw,15px);line-height:1.4;min-height:0;}
+body.card-game-active #stage .trumps,
+body.card-game-active #stage #act{flex:0 0 auto;max-width:100%;flex-wrap:wrap;justify-content:center;gap:5px;}
+body.card-game-active #stage .trumps .btn,
+body.card-game-active #stage #act .btn{padding:7px 10px;font-size:13px;}
+body.card-game-active #stage>.hk:last-child{font-size:10px;line-height:1.3;}
+@media(max-height:700px){
+  body.card-game-active #play>.bar{min-height:42px;}
+  body.card-game-active #stage .felt{height:clamp(160px,29vh,220px);}
+  body.card-game-active #stage .felt.tall{height:clamp(175px,32vh,240px);}
+  body.card-game-active #stage .hc{width:clamp(33px,9.3vw,39px);height:clamp(48px,13.5vw,57px);}
+}
+@media(max-width:380px){
+  body.card-game-active{padding-left:7px;padding-right:7px;}
+  body.card-game-active #stage .hc{width:clamp(34px,10.3vw,41px);height:clamp(50px,15vw,61px);font-size:15px;}
+  body.card-game-active #stage .felt.tall{height:clamp(190px,35vh,270px);}
+}
+
+}
+
+/* ===== چیدمان یکپارچه بازی‌ها در موبایل ===== */
+@media(max-width:700px){
+  body.game-screen-active{
+    height:var(--app-height,100dvh);
+    min-height:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    padding: max(env(safe-area-inset-top,0px),4px) 8px max(env(safe-area-inset-bottom,0px),4px);
+  }
+  body.game-screen-active #play{
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    max-height:100%;
+    width:100%;
+    max-width:560px;
+    margin-inline:auto;
+    padding:0;
+    gap:clamp(3px,.65vh,7px);
+    overflow:hidden;
+  }
+  body.game-screen-active #play>.adtop,
+  body.game-screen-active #play>.adbar{
+    flex:0 0 auto;
+    max-height:clamp(30px,6vh,48px);
+    overflow:hidden;
+    margin:0;
+  }
+  body.game-screen-active #play>.bar{
+    flex:0 0 auto;
+    min-height:42px;
+    margin:0;
+    padding:4px 6px;
+    gap:6px;
+  }
+  body.game-screen-active #play>.bar h2{font-size:clamp(14px,4vw,18px);}
+  body.game-screen-active #play>.hk#onl{
+    flex:0 0 auto;
+    min-height:0;
+    max-height:26px;
+    overflow:hidden;
+    font-size:10px;
+    line-height:1.3;
+  }
+  body.game-screen-active #play>#stage{
+    flex:1 1 0;
+    min-height:0;
+    height:0;
+    width:100%;
+    padding:2px 0 4px;
+    gap:clamp(4px,.8vh,8px);
+    justify-content:flex-start;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:none;
+  }
+  body.game-screen-active #play>#stage::-webkit-scrollbar{display:none;}
+  body.card-game-active #play>#stage{
+    overflow:hidden;
+    justify-content:center;
+    gap:clamp(3px,.55vh,6px);
+  }
+  /* One compact overlapping row: the 11/13-card hand must never wrap below itself. */
+  body.card-game-active #stage .hand.hk2{
+    display:flex;
+    flex:0 0 auto;
+    flex-wrap:nowrap!important;
+    align-items:center;
+    align-content:center;
+    justify-content:center;
+    width:100%;
+    max-width:100%;
+    min-height:0;
+    max-height:none;
+    height:clamp(50px,9vh,66px);
+    overflow:visible;
+    gap:0;
+    padding:0 2px;
+    direction:ltr;
+  }
+  body.card-game-active #stage .hand.hk2 .hc{
+    flex:0 1 auto;
+    width:clamp(30px,10vw,42px);
+    min-width:0;
+    height:clamp(45px,14vw,60px);
+    margin-left:clamp(-14px,-3.2vw,-8px);
+    border-radius:7px;
+    font-size:clamp(12px,3.7vw,16px);
+  }
+  body.card-game-active #stage .hand.hk2 .hc:first-child{margin-left:0;}
+  /* Domino hand scrolls horizontally inside the game area, never the whole page. */
+  body.card-game-active #stage .dhand{
+    flex:0 0 auto;
+    flex-wrap:nowrap;
+    width:100%;
+    max-width:100%;
+    min-height:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    justify-content:flex-start;
+    padding:4px 2px 8px;
+    scrollbar-width:none;
+  }
+  body.card-game-active #stage .dhand::-webkit-scrollbar{display:none;}
+  body.card-game-active #stage .dchain{
+    width:100%;
+    max-width:100%;
+    max-height:24vh;
+    overflow:auto;
+    scrollbar-width:none;
+  }
+  body.card-game-active #stage .felt{
+    flex:0 1 auto;
+    width:min(100%,460px);
+    height:clamp(170px,34vh,270px);
+    min-height:0;
+    max-height:100%;
+  }
+  body.card-game-active #stage .felt.tall{height:clamp(185px,37vh,290px);}
+  body.card-game-active #stage .sp.s0{bottom:clamp(26px,5vh,38px);margin-left:-22px;}
+  body.card-game-active #stage .sp.s2{top:clamp(42px,7vh,58px);margin-left:-22px;}
+  body.card-game-active #stage .sp.s1{right:clamp(36px,11vw,58px);margin-top:-30px;}
+  body.card-game-active #stage .sp.s3{left:clamp(36px,11vw,58px);margin-top:-30px;}
+  body.card-game-active #stage .sp .pc{width:clamp(38px,11vw,50px);height:clamp(55px,15vw,70px);font-size:clamp(14px,4vw,18px);}
+  body.card-game-active #stage .hc{width:clamp(30px,8.5vw,40px);height:clamp(44px,12vw,56px);font-size:clamp(12px,3.5vw,15px);}
+  body.card-game-active #stage #info{font-size:clamp(10px,2.8vw,12px);line-height:1.3;}
+  body.card-game-active #stage .msg{font-size:clamp(11px,3.3vw,14px);line-height:1.35;min-height:0;}
+  body.card-game-active #stage .trumps,
+  body.card-game-active #stage #act{flex:0 0 auto;max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px;}
+  body.card-game-active #stage .trumps .btn,
+  body.card-game-active #stage #act .btn{padding:6px 8px;font-size:12px;}
+  body.card-game-active #stage>.hk:last-child{font-size:9px;line-height:1.2;}
+}
+@media(max-width:700px) and (max-height:700px){
+  body.game-screen-active #play>.bar{min-height:38px;}
+  body.card-game-active #stage .felt{height:clamp(145px,29vh,205px);}
+  body.card-game-active #stage .felt.tall{height:clamp(155px,31vh,220px);}
+  body.card-game-active #stage .hand.hk2{height:clamp(46px,8vh,56px);}
+  body.card-game-active #stage .hand.hk2 .hc{height:clamp(42px,12vw,52px);}
+}
+
+/* انتخاب کارت: کارت انتخاب‌شده از دست بیرون می‌آید و جلوتر می‌ایستد */
+body.card-game-active #stage .hand .hc{position:relative;transform:translateY(0) scale(1);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,filter .18s ease;cursor:pointer;}
+body.card-game-active #stage .hand .hc.sel{z-index:30!important;transform:translateY(-15px) scale(1.055);box-shadow:0 0 0 2px rgba(255,218,120,.98),0 9px 22px rgba(0,0,0,.42);filter:brightness(1.06);}
+body.card-game-active #stage .hand.hk2 .hc.sel{margin-left:clamp(-10px,-2vw,-5px);margin-right:clamp(2px,.7vw,5px);}
+body.card-game-active #stage #act{display:flex;align-items:center;gap:10px;padding:9px;margin:4px auto 2px;width:min(100%,390px);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(135deg,rgba(12,28,49,.92),rgba(28,53,77,.88));box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);}
+body.card-game-active #stage #act .btn{flex:1 1 0;min-height:43px;padding:9px 10px;border-radius:13px;color:#fff;font-size:13px;font-weight:850;letter-spacing:-.2px;border:1px solid rgba(255,255,255,.17);box-shadow:0 4px 10px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.15);transition:transform .14s ease,filter .14s ease,opacity .14s ease;}
+body.card-game-active #stage #act .btn:active{transform:translateY(1px) scale(.98);filter:brightness(1.12);}
+body.card-game-active #stage #act #cap{background:linear-gradient(135deg,#16a878,#087b68);}
+body.card-game-active #stage #act #put{background:linear-gradient(135deg,#397fe0,#2454ad);}
+body.card-game-active #stage #act .btn:disabled{opacity:.42;filter:saturate(.55);box-shadow:none;}
+@media(max-width:700px){body.card-game-active #stage .hand .hc.sel{transform:translateY(-13px) scale(1.045);}body.card-game-active #stage #act{gap:7px;padding:7px;border-radius:15px;}body.card-game-active #stage #act .btn{min-height:41px;font-size:12px;padding:8px 6px;}}
+
+/* ===== رابط جمع‌وجور و یکپارچه هنگام بازی ===== */
+#play{position:relative;}
+#play>.game-back{
+  position:absolute;z-index:50;top:2px;left:2px;
+  width:38px;height:38px;border:1px solid rgba(255,255,255,.2);
+  border-radius:13px;background:rgba(10,22,39,.72);color:#fff;
+  font:700 34px/30px Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.24);backdrop-filter:blur(8px);cursor:pointer;
+}
+#play>.game-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+body.game-screen-active #play>.bar{display:none!important;}
+body.game-screen-active #play>.hk#onl{margin-left:42px;min-height:0;}
+body.game-screen-active #play>#stage .game-hud{
+  width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:3px;padding:5px 10px 7px;margin:0 0 2px;box-sizing:border-box;
+  direction:ltr;text-align:left;line-height:1.35;
+}
+.game-hud .hud-score,.game-hud .hud-detail{
+  display:block;max-width:100%;direction:rtl;text-align:left;
+  border-radius:10px;padding:3px 9px;background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.08);font-weight:700;
+}
+.game-hud .hud-score{font-size:clamp(13px,3.5vw,16px);color:#fff;}
+.game-hud .hud-detail{font-size:clamp(11px,3vw,13px);color:#c5d5e9;font-weight:500;}
+@media(max-width:700px){
+  body.game-screen-active #play{gap:clamp(3px,.6vh,7px);}
+  body.game-screen-active #play>.adtop{margin-left:42px;width:calc(100% - 42px);}
+  body.game-screen-active #play>.adbar{margin-top:auto;}
+  body.game-screen-active #play>#stage .game-hud{padding:3px 7px 5px;gap:2px;}
+}
+
+
+
+/* ===== استاندارد مشترک رابط همه بازی‌های گیمیتور ===== */
+#play>.game-back{top:3px;left:3px;width:36px;height:36px;border-radius:12px;font-size:31px;line-height:1;}
+body.game-screen-active #play>.bar{display:none!important;}
+body.game-screen-active #play>.hk#onl{margin:0 0 0 42px;min-height:0;max-height:24px;overflow:hidden;font-size:10px;line-height:1.25;text-align:left;}
+.global-game-hud{
+  flex:0 0 auto;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:3px 8px 5px;
+  direction:ltr;text-align:left;line-height:1.3;
+}
+.global-game-hud .hud-score,.global-game-hud .hud-detail{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;width:max-content;
+  padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.09);direction:rtl;text-align:right;font-weight:700;
+}
+.global-game-hud .hud-score{font-size:clamp(12px,3.4vw,15px);color:#fff;}
+.global-game-hud .hud-detail{font-size:clamp(10px,3vw,12px);color:#c5d5e9;font-weight:500;}
+body.game-screen-active #play>#stage .game-hud{
+  width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:3px;padding:3px 8px 5px;margin:0;box-sizing:border-box;
+  direction:ltr;text-align:left;line-height:1.3;flex:0 0 auto;
+}
+body.game-screen-active #play>#stage .game-hud .hud-score,
+body.game-screen-active #play>#stage .game-hud .hud-detail{
+  display:block;width:max-content;max-width:100%;box-sizing:border-box;
+  border-radius:10px;padding:3px 10px;background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.09);direction:rtl;text-align:right;font-weight:700;
+}
+body.game-screen-active #play>#stage .game-hud .hud-score{font-size:clamp(12px,3.4vw,15px);color:#fff;}
+body.game-screen-active #play>#stage .game-hud .hud-detail{font-size:clamp(10px,3vw,12px);color:#c5d5e9;font-weight:500;}
+body.game-screen-active #play>#stage .game-hud:not(:has(.hud-score)):not(:has(.hud-detail)){width:max-content;max-width:100%;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.09);color:#c5d5e9;font-size:clamp(10px,3vw,13px);font-weight:600;direction:rtl;text-align:right;}
+body.game-screen-active #play>#stage #sc.game-hud,
+body.game-screen-active #play>#stage #inf.game-hud,
+body.game-screen-active #play>#stage #dl.game-hud{font-size:clamp(11px,3vw,13px);text-align:left;}
+@media(max-width:700px){
+  body.game-screen-active #play{min-height:0;height:100%;overflow:hidden;}
+  body.game-screen-active #play>#stage{min-height:0;overscroll-behavior:contain;}
+  body.game-screen-active #play>.adtop,body.game-screen-active #play>.adbar{max-height:clamp(26px,5.5vh,42px);}
+  body.game-screen-active #play>#stage .msg{flex:0 0 auto;min-height:0;line-height:1.35;font-size:clamp(12px,3.4vw,15px);}
+  body.card-game-active #play>#stage{justify-content:space-evenly;gap:clamp(2px,.45vh,5px);}
+  body.card-game-active #play>#stage .felt{min-height:0;max-height:clamp(145px,35vh,270px);height:clamp(145px,35vh,270px);flex:0 1 auto;}
+  body.card-game-active #play>#stage .felt.tall{height:clamp(160px,38vh,285px);max-height:38vh;}
+  body.card-game-active #play>#stage .hand.hk2{flex:0 0 auto;min-height:0;}
+  body.card-game-active #play>#stage .dhand{min-height:0;max-height:18vh;}
+  body.card-game-active #play>#stage .dchain{max-height:22vh;overflow:auto;}
+  body.game-screen-active #play>#stage .game-hud{padding:2px 6px 3px;gap:2px;}
+  .global-game-hud{padding:2px 6px 3px;gap:2px;}
+}
+@media(max-height:620px) and (max-width:700px){
+  body.game-screen-active #play>.adtop,body.game-screen-active #play>.adbar{max-height:28px;}
+  body.card-game-active #play>#stage .felt{height:clamp(125px,27vh,175px);max-height:27vh;}
+  body.card-game-active #play>#stage .felt.tall{height:clamp(135px,29vh,190px);max-height:29vh;}
+  body.card-game-active #play>#stage .hc{height:clamp(40px,10vw,49px);}
+}
+
+
+
+/* HUD دو ستونه مشترک؛ اطلاعات بازی دو ردیف و روبه‌روی هم */
+body.game-screen-active #play>#stage .game-hud#info,
+body.game-screen-active #play>#stage .game-hud#sc,
+body.game-screen-active #play>#stage .game-hud#inf,
+body.game-screen-active #play>#stage .game-hud#dl{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-auto-flow:row;align-items:center;justify-items:stretch;gap:4px 8px;
+  width:100%;max-width:760px;margin:0 auto;padding:3px 8px 5px;box-sizing:border-box;
+  direction:ltr;text-align:initial;flex:0 0 auto;
+}
+body.game-screen-active #play>#stage .game-hud#info>span,
+body.game-screen-active #play>#stage .game-hud#sc>*,
+body.game-screen-active #play>#stage .game-hud#inf>*,
+body.game-screen-active #play>#stage .game-hud#dl>*{
+  display:flex;align-items:center;min-width:0;max-width:100%;min-height:24px;
+  padding:3px 9px;border-radius:10px;box-sizing:border-box;
+  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.09);
+  direction:rtl;line-height:1.25;white-space:normal;overflow-wrap:anywhere;
+}
+body.game-screen-active #play>#stage .game-hud#info>.hud-score,
+body.game-screen-active #play>#stage .game-hud#info>.hud-detail{justify-content:flex-start;text-align:right;color:#f5f8ff;font-weight:750;font-size:clamp(11px,3.1vw,14px);}
+body.game-screen-active #play>#stage .game-hud#info>.hud-turn,
+body.game-screen-active #play>#stage .game-hud#info>.hud-winner{justify-content:flex-end;text-align:right;color:#e3edf9;font-weight:700;font-size:clamp(10px,2.9vw,13px);}
+body.game-screen-active #play>#stage .game-hud#sc,
+body.game-screen-active #play>#stage .game-hud#inf,
+body.game-screen-active #play>#stage .game-hud#dl{font-size:clamp(10px,2.9vw,13px);color:#e3edf9;}
+@media(max-width:700px){
+ body.game-screen-active #play>#stage .game-hud#info,
+ body.game-screen-active #play>#stage .game-hud#sc,
+ body.game-screen-active #play>#stage .game-hud#inf,
+ body.game-screen-active #play>#stage .game-hud#dl{gap:3px 6px;padding:2px 5px 4px;}
+ body.game-screen-active #play>#stage .game-hud#info>span{min-height:22px;padding:2px 7px;}
+}
+
+
+/* شلم: فقط دو نشانگر امتیاز جاری در دو گوشه پایین میز */
+#stage .game-hud#info{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;}
+#stage .game-hud#info .hud-score{width:auto;font-size:12px;font-weight:800;}
+#stage .game-hud#info .hud-detail{font-size:12px;}
+.sh-live-score{position:absolute;z-index:5;bottom:7px;width:clamp(76px,23%,104px);min-height:36px;padding:4px 6px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(8,24,27,.88);color:#eaf6f1;box-shadow:0 2px 8px #0005;pointer-events:none;direction:rtl;}
+.sh-live-score.mine{left:8px;border-color:rgba(88,210,155,.55);}
+.sh-live-score.enemy{right:8px;border-color:rgba(255,190,120,.48);}
+.sh-live-score .team{font-size:9px;line-height:1.2;opacity:.85;white-space:nowrap;}
+.sh-live-score strong{font-size:clamp(17px,4.5vw,22px);line-height:1.05;font-weight:950;font-variant-numeric:tabular-nums;}
+@media(max-width:380px){.sh-live-score{bottom:5px;width:74px;min-height:32px;padding:3px 4px}.sh-live-score .team{font-size:8px}.sh-live-score strong{font-size:17px}}
+
+
+/* پاسور ۱۱تایی: کارت‌های دست بازیکن خواناتر و کارت پشتِ دسته‌های گرفته‌شده کوچک‌تر */
+body.card-game-active #stage #hd .hc{
+  width:clamp(39px,11.8vw,49px);
+  height:clamp(57px,16.2vw,70px);
+  flex:0 1 auto;
+  min-width:0;
+  margin-left:clamp(-19px,-4.2vw,-12px);
+  border-radius:8px;
+  font-size:clamp(15px,4.4vw,19px);
+}
+body.card-game-active #stage #hd .hc:first-child{margin-left:0;}
+body.card-game-active #stage #pm .pc.sm.static,
+body.card-game-active #stage #po .pc.sm.static{
+  width:clamp(21px,6.2vw,27px);
+  height:clamp(31px,8.8vw,39px);
+  min-width:0;
+  font-size:0;
+  border-radius:5px;
+}
+
+
+
+/* ===== XO viewport lock: fit the complete game without page/board scrolling ===== */
+html.xo-game-active,
+html.xo-game-active body{
+  width:100%;height:100%;min-height:0;overflow:hidden!important;
+  overscroll-behavior:none;touch-action:pan-x pan-y;
+}
+body.xo-game-active{
+  position:fixed;inset:0;z-index:1;
+  width:100%;max-width:none;height:var(--app-height,100dvh);min-height:0;
+  box-sizing:border-box;margin:0;overflow:hidden!important;
+  display:flex;flex-direction:column;
+  padding:max(env(safe-area-inset-top,0px),4px) 8px max(env(safe-area-inset-bottom,0px),4px);
+  overscroll-behavior:none;
+}
+body.xo-game-active #play{
+  display:flex;flex:1 1 auto;flex-direction:column;
+  width:100%;max-width:560px;height:100%;min-height:0;max-height:100%;
+  margin:0 auto;padding:0;gap:clamp(2px,.6vh,7px);
+  overflow:hidden;box-sizing:border-box;
+}
+body.xo-game-active #play>.adtop{
+  flex:0 0 auto;width:calc(100% - 42px);max-height:clamp(22px,5vh,38px);
+  margin:0 0 0 42px;overflow:hidden;
+}
+body.xo-game-active #play>.game-title{
+  flex:0 0 auto;margin:0;text-align:center;
+  font-size:clamp(15px,3.8vw,21px);line-height:1.25;
+}
+body.xo-game-active #play>.hk#onl{
+  flex:0 0 auto;min-height:0;max-height:22px;overflow:hidden;
+  margin:0 0 0 42px;font-size:10px;line-height:1.2;
+}
+body.xo-game-active #play>.global-game-hud{
+  flex:0 0 auto;max-height:clamp(42px,10vh,62px);overflow:hidden;
+  padding:2px 6px;gap:2px;
+}
+body.xo-game-active #play>#stage{
+  display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;height:auto;min-height:0;max-height:100%;
+  margin:0 auto;padding:2px 0;gap:clamp(5px,1.1vh,11px);
+  overflow:hidden!important;overscroll-behavior:none;scrollbar-width:none;
+  box-sizing:border-box;
+}
+body.xo-game-active #play>#stage::-webkit-scrollbar{display:none!important;width:0;height:0;}
+body.xo-game-active #play>#stage>*{flex:0 0 auto;max-width:100%;}
+body.xo-game-active #play>#stage .msg{
+  min-height:0;margin:0;padding:0 4px;line-height:1.3;
+  font-size:clamp(12px,3.5vw,16px);text-align:center;
+}
+body.xo-game-active #play>#stage .xo{
+  width:min(100%,330px,38vh,78vw);
+  max-width:100%;gap:clamp(4px,1.2vw,8px);
+  flex:0 1 auto;
+}
+body.xo-game-active #play>#stage .xo .cell{
+  min-width:0;min-height:0;width:100%;height:auto;aspect-ratio:1;
+  padding:0;border-radius:clamp(9px,2.5vw,16px);
+  font-size:clamp(25px,9vw,44px);line-height:1;
+}
+body.xo-game-active #play>#stage>.btn{
+  flex:0 0 auto;min-height:38px;max-height:46px;
+  padding:8px 22px;font-size:clamp(13px,3.5vw,15px);line-height:1.2;
+}
+body.xo-game-active #play>.game-back{z-index:5;top:0;left:0;}
+@media(max-height:520px){
+  body.xo-game-active #play{gap:2px;}
+  body.xo-game-active #play>.game-title{font-size:14px;}
+  body.xo-game-active #play>.global-game-hud{max-height:38px;padding:1px 5px;}
+  body.xo-game-active #play>#stage{gap:3px;padding:0;}
+  body.xo-game-active #play>#stage .xo{width:min(100%,29vh,230px,68vw);gap:4px;}
+  body.xo-game-active #play>#stage .msg{font-size:12px;}
+  body.xo-game-active #play>#stage>.btn{min-height:32px;padding:5px 18px;}
+}
+@media(max-width:380px){
+  body.xo-game-active{padding-left:6px;padding-right:6px;}
+  body.xo-game-active #play>#stage .xo{width:min(100%,36vh,260px,82vw);}
+}
+
+
+/* RPS online presentation */
+/* Shared game chooser shell — same structure and spacing as Memory. */
+.gm-memory-shell{width:100%;max-width:460px;margin:8px auto 18px;padding:12px 10px 18px;color:#f3f6ff;box-sizing:border-box}
+.gm-memory-head{text-align:center;margin:5px 0 14px}
+.gm-memory-title{font-size:clamp(19px,5vw,25px);font-weight:900;letter-spacing:-.3px}
+.gm-memory-sub{font-size:12px;color:#aebbd2;margin-top:5px;line-height:1.6}
+.gm-memory-panel{background:linear-gradient(145deg,rgba(28,46,76,.96),rgba(14,25,44,.98));border:1px solid rgba(153,185,230,.16);border-radius:20px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.05);margin:10px 0}
+.gm-memory-actions{display:grid;gap:8px;margin-top:12px}.gm-memory-actions button{min-height:42px}
+
+.rps-online-shell{width:min(100%,460px);margin:8px auto;padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:radial-gradient(ellipse at 50% 0,rgba(124,105,255,.18),transparent 55%),linear-gradient(155deg,#17243b,#0d1628);box-shadow:0 16px 38px rgba(0,0,0,.24);color:#f5f7ff}
+.rps-online-head{text-align:center;font-size:19px;font-weight:950;margin-bottom:10px}.rps-online-sub{text-align:center;font-size:12px;color:#aab7cf;margin-bottom:14px}.rps-online-score{display:flex;justify-content:center;gap:9px;align-items:center;padding:10px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff09;font-size:13px;font-weight:850;margin-bottom:13px}.rps-online-score strong{font-size:20px;font-variant-numeric:tabular-nums}.rps-online-status{min-height:48px;display:grid;place-items:center;padding:10px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff12;text-align:center;font-weight:900;line-height:1.7;margin-bottom:13px}.rps-online-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.rps-online-pick{min-width:0;min-height:92px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(155deg,#2a3b59,#1a2941);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s}.rps-online-pick span{font-size:38px}.rps-online-pick b{font-size:12px}.rps-online-pick:active{transform:scale(.96)}.rps-online-pick:disabled{opacity:.5;cursor:default}.rps-online-pick.sel{border-color:#a5b4fc;background:linear-gradient(145deg,#403d78,#29345a);box-shadow:0 0 0 2px #a5b4fc30}.rps-online-result{font-size:clamp(32px,9vw,48px);text-align:center;min-height:62px;display:grid;place-items:center;margin:10px 0}.rps-online-again{display:block;margin:10px auto 0;min-width:150px}
+@media(max-width:360px){.rps-online-shell{padding:13px}.rps-online-pick{min-height:82px}.rps-online-pick span{font-size:34px}}
+
+
+
+
+</style>
+</head>
+<body>
+
+<section id="home">
+  <div class="adtop hide" id="adtopHome"></div>
+  <div class="top"><div class="logo">🎮 گیمیتور</div><div class="chip" id="uchip"></div></div>
+  <p class="sub">یه بازی انتخاب کن و شروع کن</p>
+  <div class="tb"><button class="btn" id="lobBtn">🏠 اتاق انتظار</button><button class="btn" id="chatBtn">💬 چت</button><button class="btn" id="shopBtn">🛍 فروشگاه</button></div>
+  <button class="btn wide hide" id="admBtn">⚙️ پنل مدیریت</button>
+  <div id="ann"></div>
+  <button class="btn wide" id="lbBtn">🏆 لیدربورد</button>
+  <div id="evt"></div>
+  <div class="join"><input id="jc" class="inp" placeholder="کد اتاق دوستت" maxlength="6"><button class="btn" id="jb">ورود</button></div>
+  <div class="tabs" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="shop" class="hide">
+  <div class="bar"><button class="back" id="shopBack">بازگشت</button><h2>🛍 فروشگاه</h2><div class="stat" id="coins">موجودی: ۰</div></div>
+  <div id="shopBody"></div>
+</section>
+
+<section id="wallet" class="hide">
+  <div class="bar"><button class="back" id="walletBack">بازگشت</button><h2>💳 شارژ حساب کاربری</h2><div class="stat" id="walletBalance">موجودی: ۰</div></div>
+  <div id="walletBody"></div>
+</section>
+
+<section id="lobby" class="hide">
+  <div class="adtop hide" id="adtopLobby"></div>
+  <div class="bar"><button class="back" id="lobBack">بازگشت</button><h2>🏠 اتاق انتظار</h2></div>
+  <div id="lobBody"></div>
+  <div class="adbar hide" id="adbar2"></div>
+</section>
+
+<section id="chat" class="hide">
+  <div class="bar"><button class="back" id="chatBack">بازگشت</button><h2>💬 چت</h2></div>
+  <div id="chatBody"></div>
+</section>
+
+<section id="profile" class="hide">
+  <div class="bar"><button class="back" id="profBack">بازگشت</button><h2>👤 پروفایل</h2></div>
+  <div id="profBody"></div>
+</section>
+
+<section id="admin" class="hide">
+  <div class="bar"><button class="back" id="admBack">بازگشت</button><h2>⚙️ مدیریت</h2></div>
+  <div class="admt" id="admTabs"></div>
+  <div id="admBody"></div>
+</section>
+
+<section id="lb" class="hide">
+  <div class="bar"><button class="back" id="lbBack">بازگشت</button><h2>🏆 لیدربورد</h2></div>
+  <div class="tabs" id="tabs"></div>
+  <ol class="rows" id="rows"></ol>
+</section>
+
+<section id="play" class="hide">
+  <button class="game-back" id="back" type="button" aria-label="بازگشت به صفحه اصلی" title="بازگشت">‹</button>
+  <div class="adtop hide" id="adtop"></div>
+  <h2 id="title" class="game-title"></h2>
+  <div class="hk" id="onl"></div>
+  <div id="globalHud" class="global-game-hud" aria-live="polite"></div>
+  <div id="stage"></div>
+  <span class="hide" id="score">0</span><span class="hide" id="best">-</span>
+</section>
+
+<script src="core/game-registry.js"></script>
+<script src="core/game-sdk.js"></script>
+<script src="core/game-host.js"></script>
+<script src="core/game-loader.js"></script>
+<script src="core/legacy-adapter.js"></script>
+<script src="core/game-bootstrap.js"></script>
+<script src="core/game-start-menu.js"></script>
+<script>
+const Core = window.GamitorCore;
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) {
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor('#0f1b2d'); tg.setBackgroundColor('#0f1b2d'); tg.disableVerticalSwipes(); } catch (e) {}
+}
+function syncAppViewport() {
+  const h = tg && Number(tg.viewportHeight) > 0 ? tg.viewportHeight : window.innerHeight;
+  document.documentElement.style.setProperty('--app-height', h + 'px');
+}
+syncAppViewport();
+window.addEventListener('resize', syncAppViewport, {passive:true});
+if (tg && typeof tg.onEvent === 'function') {
+  try { tg.onEvent('viewportChanged', syncAppViewport); } catch (e) {}
+}
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+if (tgUser) $('.sub').textContent = 'سلام ' + tgUser.first_name + '، یه بازی انتخاب کن';
+
+// ---------- افکت‌ها: لرزش، انیمیشین ورود صفحه، کاغذرنگی ----------
+const haptic = k => {
+  try {
+    const h = tg && tg.HapticFeedback;
+    if (!h) return;
+    if (k === 'win') h.notificationOccurred('success');
+    else if (k === 'lose') h.notificationOccurred('error');
+    else h.impactOccurred(k || 'light');
+  } catch (e) {}
+};
+function enter(el) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+function celebrate() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const box = document.createElement('div'), cols = ['#ff7a59', '#ffd166', '#4cc9a6', '#7aa2ff', '#d6a2ff', '#ff9fc2'];
+  box.className = 'confetti';
+  for (let i = 0; i < 36; i++) {
+    const p = document.createElement('i');
+    p.style.cssText = 'left:' + Math.random() * 100 + '%;background:' + cols[i % cols.length] + ';animation-duration:' + (1.6 + Math.random() * 1.6) + 's;animation-delay:' + Math.random() * .5 + 's';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 3500);
+}
+// w: 1 برد، -1 باخت، 0 مساوی، null در جریان. برای هر پایان فقط یک‌بار اجرا می‌شه
+function endFx(ctx, w) {
+  if (w === null || w === undefined) { ctx.fx = false; return; }
+  if (ctx.fx) return;
+  ctx.fx = true;
+  if (w === 1) { celebrate(); haptic('win'); } else if (w === -1) haptic('lose');
+}
+
+const API = 'https://games-api.bazinobet.workers.dev';
+// Read Telegram's signed initData at request time. Never use initDataUnsafe as an auth fallback.
+function getTelegramInitData() {
+  const webApp = window.Telegram && window.Telegram.WebApp;
+  const value = webApp && typeof webApp.initData === 'string' ? webApp.initData.trim() : '';
+  return value;
+}
+async function waitForTelegramInitData(timeoutMs) {
+  const deadline = Date.now() + Math.max(0, Number(timeoutMs) || 0);
+  let value = getTelegramInitData();
+  while (!value && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    value = getTelegramInitData();
+  }
+  return value;
+}
+async function api(path, body) {
+  const payload = body && typeof body === 'object' ? body : null;
+  if (!payload) return fetch(API + path).then(r => r.json());
+  // Telegram clients can finish WebApp initialization just after the page script starts.
+  const initData = await waitForTelegramInitData(1200);
+  if (!initData) {
+    const error = new Error('اطلاعات ورود تلگرام دریافت نشد. گیمیتور را از دکمهٔ مینی‌اپ داخل ربات باز کن و دوباره تلاش کن.');
+    error.code = 'TELEGRAM_INIT_DATA_MISSING';
+    throw error;
+  }
+  const response = await fetch(API + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.assign({}, payload, {initData}))});
+  const data = await response.json();
+  if (!response.ok && data && !data.error) data.error = 'خطای سرور (' + response.status + ')';
+  return data;
+}
+// رکوردهای ذخیره‌شده‌ی کاربر رو از سرور می‌گیره
+if (getTelegramInitData()) api('/me', {}).then(d => {
+  if (d && d.bests) Object.keys(d.bests).forEach(g => {
+    store.set('best_' + g, d.bests[g]);
+    if (g === 'g2048') document.dispatchEvent(new CustomEvent('gamitor:best-updated', {detail:{game:g, best:d.bests[g]}}));
+  });
+}).catch(() => {});
+
+/* ---------- لیست بازی‌ها: برای اضافه کردن بازی جدید یه ردیف به این لیست اضافه کن ---------- */
+const games = [
+  {id:'xo',    name:'دوز',   desc:'با ربات یا آنلاین بازی کن', emoji:'❌', color:'var(--c1)'},
+  {id:'mem',   name:'حافظه', desc:'جفت‌ها رو پیدا کن',       emoji:'🧠', color:'var(--c2)', low:true},
+  {id:'snake', name:'مار',   desc:'سیب بخور، بزرگ شو',       emoji:'🐍', color:'var(--c3)'},
+  {id:'tap',   name:'شکار',  desc:'۲۰ ثانیه فرصت داری',      emoji:'🎯', color:'var(--c4)', start:tap},
+  {id:'g2048', name:'۲۰۴۸',  desc:'عددها رو ادغام کن',       emoji:'🔢', color:'var(--c5)'},
+  {id:'rps',   name:'سنگ‌کاغذقیچی', desc:'با ربات یا دوستت رقابت کن', emoji:'✌️', color:'var(--c6)'},
+  {id:'guess', name:'حدس عدد', desc:'با کمترین حدس پیداش کن', emoji:'🔮', color:'var(--c7)', start:guess, low:true},
+  {id:'bj',    name:'۲۱',    desc:'میز چندنفره بلک‌جک',     emoji:'🃏', color:'var(--c2)'},
+  {id:'hokm',  name:'حکم ۴ نفره', desc:'تیمی، با دوست یا ربات', emoji:'♠️', color:'var(--c5)', noLb:true},
+  {id:'sholam',name:'شلم ۴ نفره',desc:'مزایده، حکم و بازی تیمی',emoji:'🃏',color:'var(--c4)',noLb:true},
+  {id:'pasur', name:'پاسور ۱۱ تایی', desc:'جمع ۱۱ و سور', emoji:'🂡', color:'var(--c6)', noLb:true},
+  {id:'hokm2',  name:'حکم دونفره', desc:'یک‌به‌یک با حاکم', emoji:'♥️', color:'var(--c5)', noLb:true},
+  {id:'nard',  name:'تخته نرد', desc:'با ربات بازی کن', emoji:'🎲', color:'var(--c7)', start:nard},
+  {id:'dom',   name:'دومینو', desc:'کشیدنی، ۲ نفره', emoji:'🁣', color:'var(--c7)', noLb:true}
+];
+const CAT = {xo:'multi', mem:'multi', guess:'multi', rps:'multi', bj:'multi', tap:'multi', hokm:'multi', sholam:'multi', hokm2:'multi', pasur:'multi', nard:'multi', dom:'multi', snake:'single', g2048:'single'};
+games.forEach(g => g.cat = CAT[g.id]);
+const cats = [{id:'all', name:'همه'}, {id:'multi', name:'👥 چندنفره'}, {id:'single', name:'🧍 تک‌نفره'}];
+let curCat = 'all';
+
+let cur, clean, curMode;
+let ME = null, CONFIG = {disabled: [], announce: '', maintenance: ''}, BANNERS = [], bnTimer = null;
+const bnSeen = new Set();
+
+function renderHome() {
+  const ann = $('#ann');
+  ann.innerHTML = '';
+  if (CONFIG.announce) { const a = document.createElement('div'); a.className = 'ann'; a.textContent = '📢 ' + CONFIG.announce; ann.appendChild(a); }
+  const tabs = $('#cats');
+  tabs.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.textContent = c.name;
+    if (c.id === curCat) b.className = 'on';
+    b.onclick = () => { curCat = c.id; renderHome(); };
+    tabs.appendChild(b);
+  });
+  const grid = $('#grid');
+  grid.innerHTML = '';
+  games.filter(g => (curCat === 'all' || g.cat === curCat) && !CONFIG.disabled.includes(g.id)).forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'tile' + (g.soon ? ' soon' : '');
+    b.style.background = g.color;
+    b.innerHTML = '<div class="e">' + g.emoji + '</div><div><b>' + g.name + '</b><span>' + g.desc + (g.mp ? '<br>👥 آنلاین' : g.cat === 'multi' && !g.soon ? '<br>آنلاین به‌زودی ⏳' : '') + '</span></div>';
+    b.style.animationDelay = i * 45 + 'ms';
+    if (!g.soon) b.onclick = () => { haptic('light'); launch(g); };
+    grid.appendChild(b);
+  });
+}
+// Initial render is performed after legacy and module registration below.
+
+function launchMemory(g, mode, roomView) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active');
+  document.body.classList.add('game-screen-active');
+  document.body.classList.remove('card-game-active');
+  syncAppViewport();
+  cur = g; curMode = roomView ? 'online' : mode;
+  hideAll(); $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name;
+  $('#score').textContent = roomView ? '-' : '0';
+  const best = store.get('best_mem');
+  $('#best').textContent = roomView || best == null ? '-' : best;
+  $('#globalHud').classList.add('hide');
+  $('#stage').innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), g.id, 'top');
+  if (tg) tg.BackButton.hide();
+  const stage = $('#stage'), token = {cancelled:false};
+  clean = () => {
+    token.cancelled = true;
+    Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] Memory unload:', error));
+  };
+  Core.GameLoader.load('memory', stage, {
+    room: roomView || undefined,
+    options: {mode: mode || null},
+    hostOptions: {store, haptic, celebrate, report, navigate: destination => { if (destination === 'home') home(); }}
+  }).catch(error => {
+    if (token.cancelled) return;
+    console.error('[Gamitor] Memory module failed to load:', error);
+    stage.innerHTML = '<div class="msg">بازی حافظه بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+  });
+}
+
+function launchXO(g, mode, roomView) {
+  if (clean) clean();
+  document.documentElement.classList.add('xo-game-active');
+  document.body.classList.add('xo-game-active');
+  document.body.classList.add('game-screen-active');
+  document.body.classList.remove('card-game-active');
+  syncAppViewport();
+  cur = g;
+  curMode = roomView ? 'online' : mode;
+  // A room can be opened directly from the global waiting-room screen.
+  // Hide every screen (especially #lobby), otherwise it remains above #play
+  // and makes the XO board look like an unresponsive page underneath it.
+  hideAll();
+  $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name;
+  $('#score').textContent = roomView ? '-' : '0';
+  const best = store.get('best_' + g.id);
+  $('#best').textContent = roomView || best == null ? '-' : best;
+  const hud = $('#globalHud');
+  hud.classList.toggle('hide', !!roomView || !mode);
+  hud.innerHTML = '<span class="hud-score">امتیاز <b id="ghScore">۰</b></span><span class="hud-detail">رکورد <b id="ghBest">' + (best == null ? '—' : best) + '</b></span>';
+  $('#stage').innerHTML = '';
+  $('#onl').textContent = '';
+  startBanner($('#adtop'), g.id, 'top');
+  if (tg) tg.BackButton.hide();
+
+  const stage = $('#stage');
+  const token = {cancelled: false};
+  clean = () => {
+    token.cancelled = true;
+    Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] XO unload:', error));
+  };
+
+  Core.GameLoader.load('xo', stage, {room: roomView || undefined, report, hostOptions: {store, haptic, celebrate, report}})
+    .then(instance => {
+      if (token.cancelled) return;
+      if (mode === 'bot' && !roomView && instance.gameResult && typeof instance.gameResult.startOffline === 'function') {
+        instance.gameResult.startOffline();
+        hud.classList.remove('hide');
+      }
+    })
+    .catch(error => {
+      if (token.cancelled) return;
+      console.error('[Gamitor] XO module failed to load:', error);
+      stage.innerHTML = '<div class="msg">بازی دوز بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+    });
+}
+
+function launchSnake(g) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active', 'card-game-active');
+  document.body.classList.add('game-screen-active');
+  syncAppViewport();
+  cur = g; curMode = 'single';
+  hideAll(); $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name;
+  const best = store.get('best_snake');
+  $('#score').textContent = '0'; $('#best').textContent = best == null ? '-' : best;
+  const hud = $('#globalHud');
+  hud.classList.remove('hide');
+  hud.innerHTML = '<span class="hud-score">امتیاز <b id="ghScore">۰</b></span><span class="hud-detail">رکورد <b id="ghBest">' + (best == null ? '—' : best) + '</b></span>';
+  $('#stage').innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), g.id, 'top');
+  if (tg) tg.BackButton.hide();
+  const stage = $('#stage'), token = {cancelled:false, loaded:false};
+  const loadSnake = () => {
+    if (token.cancelled || token.loaded) return;
+    token.loaded = true; stage.replaceChildren();
+    Core.GameLoader.load('snake', stage, {report, hostOptions:{store, haptic, celebrate, report}})
+      .catch(error => {
+        if (token.cancelled) return;
+        console.error('[Gamitor] Snake module failed to load:', error);
+        stage.innerHTML = '<div class="msg">بازی مار بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+      });
+  };
+  clean = () => {
+    token.cancelled = true;
+    if (token.loaded) Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] Snake unload:', error));
+    else stage.replaceChildren();
+  };
+  stage.replaceChildren(Core.GameStartMenu.create(document, {
+    kicker:'GAMITOR • ARCADE', title:'مار', subtitle:'آماده‌ای رکوردت رو بشکنی؟', heading:'شروع بازی',
+    choices:[{icon:'🐍',title:'شروع بازی',description:'با لمس صفحه مار رو هدایت کن و سیب‌ها رو جمع کن.',onClick:loadSnake}],
+    actions:[{label:'بازگشت به صفحه اصلی',onClick:home}]
+  }).element);
+}
+
+function launch2048(g) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active', 'card-game-active');
+  document.body.classList.add('game-screen-active');
+  syncAppViewport();
+  cur = g; curMode = 'single';
+  hideAll(); $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name;
+  const best = store.get('best_g2048');
+  $('#score').textContent = '0'; $('#best').textContent = best == null ? '-' : best;
+  const hud = $('#globalHud');
+  hud.classList.remove('hide');
+  hud.innerHTML = '<span class="hud-score">امتیاز <b id="ghScore">۰</b></span><span class="hud-detail">رکورد <b id="ghBest">' + (best == null ? '—' : best) + '</b></span>';
+  $('#stage').innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), g.id, 'top');
+  if (tg) tg.BackButton.hide();
+  const stage = $('#stage'), token = {cancelled:false, loaded:false};
+  const load2048 = () => {
+    if (token.cancelled || token.loaded) return;
+    token.loaded = true; stage.replaceChildren();
+    Core.GameLoader.load('g2048', stage, {report, hostOptions:{store, haptic, celebrate, report}})
+      .catch(error => {
+        if (token.cancelled) return;
+        console.error('[Gamitor] 2048 module failed to load:', error);
+        stage.innerHTML = '<div class="msg">بازی ۲۰۴۸ بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+      });
+  };
+  clean = () => {
+    token.cancelled = true;
+    if (token.loaded) Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] 2048 unload:', error));
+    else stage.replaceChildren();
+  };
+  stage.replaceChildren(Core.GameStartMenu.create(document, {
+    kicker:'GAMITOR • PUZZLE', title:'۲۰۴۸', subtitle:'کاشی‌های هم‌عدد رو ادغام کن و به ۲۰۴۸ برس.', heading:'آماده شروعی؟',
+    choices:[{icon:'🔢',title:'ادامه یا شروع بازی',description:'بازی ذخیره‌شده‌ات ادامه پیدا می‌کنه؛ اگر ذخیره‌ای نباشه از اول شروع می‌شه.',onClick:load2048}],
+    actions:[{label:'بازگشت به صفحه اصلی',onClick:home}]
+  }).element);
+}
+
+function launchRps(g, mode) {
+  if (mode !== 'bot') {
+    if (clean) clean();
+    document.documentElement.classList.remove('xo-game-active');
+    document.body.classList.remove('xo-game-active', 'card-game-active');
+    document.body.classList.add('game-screen-active');
+    syncAppViewport(); cur = g; curMode = null;
+    hideAll(); $('#play').classList.remove('hide'); enter($('#play'));
+    $('#title').textContent = g.name; $('#score').textContent = '0';
+    const best = store.get('best_rps'); $('#best').textContent = best == null ? '-' : best;
+    $('#globalHud').classList.add('hide'); $('#stage').innerHTML = ''; $('#onl').textContent = '';
+    startBanner($('#adtop'), g.id, 'top'); if (tg) tg.BackButton.hide();
+    const stage = $('#stage');
+    const choices = [
+      {icon:'🎲',title:'حریف تصادفی',description:'بازی آنلاین با یک بازیکن دیگر',onClick:() => quickRoom(g)},
+      {icon:'👥',title:'بازی با دوست',description:'ساخت اتاق و دعوت با کد',onClick:() => createRoom(g)},
+      {icon:'🧠',title:'بازی تک‌نفره',description:'تمرین و ثبت رکورد شخصی',onClick:() => launchRps(g, 'bot')}
+    ];
+    const menu = Core.GameStartMenu.create(document,{
+      kicker:'GAMITOR • QUICK DUEL',title:'سنگ، کاغذ، قیچی',
+      subtitle:'با ربات تمرین کن یا یک حریف واقعی پیدا کن.',
+      heading:'روش بازی رو انتخاب کن',choices,
+      actions:[{label:'بازگشت به صفحه اصلی',onClick:home}]
+    });
+    stage.replaceChildren(menu.element);
+    clean = () => { menu.destroy(); stage.replaceChildren(); };
+    return;
+  }
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active', 'card-game-active');
+  document.body.classList.add('game-screen-active'); syncAppViewport();
+  cur = g; curMode = 'bot';
+  hideAll(); $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name;
+  const best = store.get('best_rps'); $('#score').textContent = '0'; $('#best').textContent = best == null ? '-' : best;
+  $('#globalHud').classList.remove('hide');
+  $('#globalHud').innerHTML = '<span class="hud-score">برد پیاپی <b id="ghScore">۰</b></span><span class="hud-detail">رکورد <b id="ghBest">' + (best == null ? '—' : best) + '</b></span>'; $('#score').textContent = ''; $('#best').textContent = '';
+  $('#stage').innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), g.id, 'top'); if (tg) tg.BackButton.hide();
+  const stage = $('#stage'), token = {cancelled:false};
+  clean = () => { token.cancelled = true; Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] RPS unload:', error)); };
+  Core.GameLoader.load('rps', stage, {report, hostOptions:{store, haptic, celebrate, report}}).catch(error => {
+    if (token.cancelled) return;
+    console.error('[Gamitor] RPS module failed to load:', error);
+    stage.innerHTML = '<div class="msg">بازی سنگ‌کاغذقیچی بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+  });
+}
+
+/* Hokm is a dedicated GameLoader module; legacy multiplayer renderer is retired. */
+function launchHokmModule(g, roomView) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active');
+  document.body.classList.add('game-screen-active', 'card-game-active');
+  syncAppViewport();
+  cur = g; curMode = 'online';
+  hideAll();
+  $('#home').classList.add('hide');
+  $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = 'حکم چهار نفره';
+  $('#score').textContent = '-'; $('#best').textContent = '-';
+  $('#globalHud').classList.add('hide');
+  const stage = $('#stage'); stage.innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), 'hokm', 'top');
+  if (tg) tg.BackButton.hide();
+  const token = {cancelled:false};
+  clean = () => {
+    token.cancelled = true;
+    Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] Hokm unload:', error));
+  };
+  Core.GameLoader.load('hokm', stage, {
+    room: roomView || undefined,
+    hostOptions: {store, haptic, celebrate, report, navigate: destination => { if (destination === 'home') home(); }}
+  }).catch(error => {
+    if (token.cancelled) return;
+    console.error('[Gamitor] Hokm module failed to load:', error);
+    stage.innerHTML = '<div class="msg">بازی حکم بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+  });
+}
+
+/* Hokm 2P is loaded as an isolated GameLoader module. */
+function launchHokm2Module(g, roomView) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active');
+  document.body.classList.add('game-screen-active', 'card-game-active');
+  syncAppViewport();
+  cur = g; curMode = 'online';
+  hideAll();
+  $('#home').classList.add('hide');
+  $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = 'حکم دونفره';
+  $('#score').textContent = '-'; $('#best').textContent = '-';
+  $('#globalHud').classList.add('hide');
+  const stage = $('#stage'); stage.innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), 'hokm2', 'top');
+  if (tg) tg.BackButton.hide();
+  const token = {cancelled:false};
+  clean = () => {
+    token.cancelled = true;
+    Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] Hokm2 unload:', error));
+  };
+  Core.GameLoader.load('hokm2', stage, {
+    room: roomView || undefined,
+    hostOptions: {store, haptic, celebrate, report, navigate: destination => { if (destination === 'home') home(); }}
+  }).catch(error => {
+    if (token.cancelled) return;
+    console.error('[Gamitor] Hokm2 module failed to load:', error);
+    stage.innerHTML = '<div class="msg">بازی حکم دونفره بارگذاری نشد. فایل games/hokm2/index.js را بررسی کن.</div>';
+  });
+}
+
+function launch(g, mode) {
+  if (g && g.id === 'hokm') return launchHokmModule(g, null);
+  if (g && g.id === 'hokm2') return launchHokm2Module(g, null);
+  if (g && g.id === 'bj') return launchBlackjackModule(g, null);
+  if (g && g.id === 'mem') return launchMemory(g, mode, null);
+  if (g && g.id === 'xo') return launchXO(g, mode, null);
+  if (g && g.id === 'snake') return launchSnake(g);
+  if (g && g.id === 'g2048') return launch2048(g);
+  if (g && g.id === 'rps') return launchRps(g, mode);
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active');
+  if (clean) clean();
+  document.body.classList.add('game-screen-active');
+  document.body.classList.toggle('card-game-active', ['hokm', 'sholam', 'hokm2', 'pasur', 'dom'].includes(g.id));
+  syncAppViewport();
+  cur = g;
+  $('#home').classList.add('hide');
+  $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name;
+  $('#score').textContent = '0';
+  const b = store.get('best_' + g.id);
+  $('#best').textContent = b == null ? '-' : b;
+  const gh = $('#globalHud');
+  gh.classList.remove('hide');
+  gh.innerHTML = '<span class="hud-score">امتیاز <b id="ghScore">۰</b></span><span class="hud-detail">رکورد <b id="ghBest">' + (b == null ? '—' : b) + '</b></span>';
+  $('#stage').innerHTML = '';
+  curMode = mode;
+  startBanner($('#adtop'), g.id, 'top'); $('#onl').textContent = '';
+  if (g.mp && !mode) { gh.classList.add('hide'); clean = chooser(g); }
+  else clean = g.start($('#stage'), report);
+  if (tg) tg.BackButton.hide();
+}
+
+function home() {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active', 'card-game-active', 'game-screen-active');
+  clean = null;
+  hideAll(); stopBanners();
+  $('#home').classList.remove('hide'); enter($('#home'));
+  $('#globalHud').classList.add('hide');
+  renderEvent(); startBanner($('#adtopHome'), 'home', 'top'); renderChip();
+  if (tg) tg.BackButton.hide();
+}
+
+function report(score, final) {
+  $('#score').textContent = score;
+  const gs = $('#ghScore'); if (gs) gs.textContent = String(score).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+  if (!final) return;
+  const g = cur, k = 'best_' + g.id, b = store.get(k);
+  // 2048 و RPS: ارسال هر نتیجهٔ نهایی ضروری است؛ مقایسه با رکورد محلی نباید
+  // مانع ثبت رکوردی شود که از رکورد سرور بهتر است.
+  if (g.id === 'g2048' || g.id === 'rps') {
+    if (b == null || score > b) store.set(k, score);
+    if (getTelegramInitData()) api('/score', {game: g.id, score}).then(d => {
+      if (d && d.bests && d.bests[g.id] != null) {
+        store.set(k, d.bests[g.id]);
+        document.dispatchEvent(new CustomEvent('gamitor:best-updated', {detail:{game:g.id, best:d.bests[g.id]}}));
+        if (cur === g) {
+          $('#best').textContent = d.bests[g.id];
+          const currentBest = $('#ghBest'); if (currentBest) currentBest.textContent = String(d.bests[g.id]);
+        }
+      }
+    }).catch(() => {});
+  } else if (b == null || (g.low ? score < b : score > b)) {
+    store.set(k, score);
+    if (getTelegramInitData()) api('/score', {game: g.id, score}).then(d => {
+      if (d && d.bests && d.bests[g.id] != null) {
+        store.set(k, d.bests[g.id]);
+        if (cur === g) $('#best').textContent = d.bests[g.id];
+      }
+    }).catch(() => {});
+  }
+  $('#best').textContent = store.get(k);
+  const gb = $('#ghBest'); if (gb) gb.textContent = String(store.get(k));
+}
+
+/* ---------- لیدربورد ---------- */
+function openLb(first) {
+  if (clean) clean();
+  clean = null;
+  $('#home').classList.add('hide');
+  $('#lb').classList.remove('hide'); enter($('#lb'));
+  if (tg) tg.BackButton.show();
+  const tabs = $('#tabs');
+  tabs.innerHTML = '';
+  games.filter(g => !g.soon && !g.noLb).forEach((g, i) => {
+    const b = document.createElement('button');
+    b.textContent = g.emoji + ' ' + g.name;
+    b.onclick = () => loadLb(g, b);
+    tabs.appendChild(b);
+    if (i === 0 && first !== 'event') loadLb(g, b);
+  });
+  const wk = document.createElement('button');
+  wk.textContent = '🏅 بردهای هفته'; wk.onclick = () => loadWins('week', wk); tabs.appendChild(wk);
+  if (SH && SH.event) {
+    const ev = document.createElement('button');
+    ev.textContent = '🏆 تورنمنت'; ev.onclick = () => loadWins('event', ev); tabs.appendChild(ev);
+    if (first === 'event') loadWins('event', ev);
+  }
+}
+function loadWins(scope, btn) {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('on'));
+  btn.classList.add('on');
+  const rows = $('#rows');
+  rows.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+  api('/winboard?scope=' + scope).then(d => {
+    rows.innerHTML = '';
+    if (!d.rows || !d.rows.length) { rows.innerHTML = '<div class="empty">هنوز بردی ثبت نشده. بازی آنلاین با آدم واقعی بکن!</div>'; return; }
+    d.rows.forEach((r, i) => {
+      const li = document.createElement('li');
+      const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name || 'ناشناس';
+      const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = r.n + ' برد';
+      li.append(rk, nm, sc);
+      rows.appendChild(li);
+    });
+  }).catch(() => { rows.innerHTML = '<div class="empty">اتصال برقرار نشد. دوباره امتحان کن.</div>'; });
+}
+function loadLb(g, btn) {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('on'));
+  btn.classList.add('on');
+  const rows = $('#rows');
+  rows.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+  api('/leaderboard?game=' + g.id).then(d => {
+    rows.innerHTML = '';
+    if (!d.rows || !d.rows.length) { rows.innerHTML = '<div class="empty">هنوز کسی رکورد نزده. اولین نفر باش!</div>'; return; }
+    d.rows.forEach((r, i) => {
+      const li = document.createElement('li');
+      const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = i < 3 ? ['🥇','🥈','🥉'][i] : (i + 1);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name || 'ناشناس';
+      const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = r.best;
+      li.append(rk, nm, sc);
+      rows.appendChild(li);
+    });
+  }).catch(() => { rows.innerHTML = '<div class="empty">اتصال برقرار نشد. دوباره امتحان کن.</div>'; });
+}
+
+$('#back').onclick = home;
+$('#lbBtn').onclick = openLb;
+$('#lbBack').onclick = home;
+if (tg) tg.BackButton.onClick(() => { if (!$('#wallet').classList.contains('hide')) openProfile(); else home(); });
+
+function restartBtn(st, label) {
+  const r = document.createElement('button');
+  r.className = 'btn'; r.textContent = label || 'دور جدید';
+  r.onclick = () => launch(cur, 'bot');
+  st.appendChild(r);
+}
+
+/* ---------- دوز: پیاده‌سازی مستقل در games/xo/index.js ---------- */
+
+/* ---------- مار: پیاده‌سازی مستقل در games/snake/index.js ---------- */
+
+/* ---------- شکار ---------- */
+function tap(st, rep) {
+  let sc = 0, left = 20, run = false, iv = null;
+  st.innerHTML = '<div class="msg" id="m">روی دایره بزن تا شروع بشه</div><div class="field"><button class="dot" id="d"></button></div>';
+  restartBtn(st, 'دوباره');
+  const m = st.querySelector('#m'), dot = st.querySelector('#d');
+  function move() { dot.style.left = Math.random() * 83 + '%'; dot.style.top = Math.random() * 83 + '%'; }
+  dot.onclick = () => {
+    if (!run) {
+      run = true; m.textContent = '⏱ ' + left + ' ثانیه';
+      iv = setInterval(() => {
+        left--; m.textContent = '⏱ ' + left + ' ثانیه';
+        if (left <= 0) {
+          clearInterval(iv); dot.classList.add('hide');
+          m.textContent = 'تموم شد! ' + sc + ' تا زدی 🎯'; rep(sc, true);
+        }
+      }, 1000);
+    }
+    if (sc >= 160) return;
+    sc++; rep(sc); move();
+  };
+  move();
+  return () => clearInterval(iv);
+}
+
+/* ---------- سنگ‌کاغذقیچی: پیاده‌سازی مستقل در games/rps/index.js ---------- */
+
+/* ---------- حدس عدد ---------- */
+function guess(st, rep) {
+  const n = Math.random() * 100 + 1 | 0;
+  let t = 0;
+  st.innerHTML = '<div class="msg" id="m">یه عدد بین ۱ تا ۱۰۰ حدس بزن</div><input id="i" class="inp" type="number" inputmode="numeric" min="1" max="100"><button class="btn" id="ok">حدس بزن</button>';
+  restartBtn(st, 'دوباره');
+  const m = st.querySelector('#m'), i = st.querySelector('#i'), ok = st.querySelector('#ok');
+  ok.onclick = () => {
+    const v = +i.value;
+    if (!v || v < 1 || v > 100) { m.textContent = 'یه عدد بین ۱ تا ۱۰۰ بنویس'; return; }
+    t++; rep(t); i.value = '';
+    if (v === n) { m.textContent = 'درست بود! با ' + t + ' حدس 🎉'; rep(t, true); ok.disabled = true; }
+    else m.textContent = v < n ? 'بزرگ‌تر ⬆️' : 'کوچیک‌تر ⬇️';
+  };
+  return () => {};
+}
+
+
+/* ---------- تخته نرد ---------- */
+/* engine start */
+// خانه‌ها ۰ تا ۲۳. عدد مثبت = مهره‌ی تو (به سمت ۰ می‌ره)، منفی = مهره‌ی ربات (به سمت ۲۳)
+function nMoves(st, s, d) {
+  const sd = s === 1 ? 0 : 1, res = [], P = st.p;
+  const ok = t => P[t] * s > -2;
+  if (st.bar[sd] > 0) {
+    const t = s === 1 ? 24 - d : d - 1;
+    if (ok(t)) res.push({f: 'bar', t, d});
+    return res;
+  }
+  const home = s === 1 ? P.every((v, i) => !(v > 0 && i > 5)) : P.every((v, i) => !(v < 0 && i < 18));
+  for (let i = 0; i < 24; i++) {
+    if (P[i] * s <= 0) continue;
+    const t = i - s * d;
+    if (t >= 0 && t < 24) { if (ok(t)) res.push({f: i, t, d}); }
+    else if (home) {
+      const exact = s === 1 ? t === -1 : t === 24;
+      const behind = s === 1 ? P.some((v, j) => v > 0 && j > i) : P.some((v, j) => v < 0 && j < i);
+      if (exact || !behind) res.push({f: i, t: 'off', d});
+    }
+  }
+  return res;
+}
+function nApply(st, s, m) {
+  const n = {p: st.p.slice(), bar: st.bar.slice(), off: st.off.slice()}, sd = s === 1 ? 0 : 1;
+  if (m.f === 'bar') n.bar[sd]--; else n.p[m.f] -= s;
+  if (m.t === 'off') n.off[sd]++;
+  else { if (n.p[m.t] === -s) { n.p[m.t] = 0; n.bar[1 - sd]++; } n.p[m.t] += s; }
+  return n;
+}
+// همه‌ی حرکت‌های کامل ممکن با رعایت قانون «تا جایی که می‌شه بازی کن»
+function nGen(st, s, dice) {
+  const out = [];
+  (function go(cur, left, seq) {
+    let any = false;
+    for (const d of new Set(left)) {
+      for (const m of nMoves(cur, s, d)) {
+        any = true;
+        const rest = left.slice(); rest.splice(rest.indexOf(d), 1);
+        go(nApply(cur, s, m), rest, seq.concat([m]));
+      }
+    }
+    if (!any) out.push({m: seq, st: cur});
+  })(st, dice, []);
+  const mx = Math.max(...out.map(o => o.m.length));
+  let r = out.filter(o => o.m.length === mx);
+  if (mx === 1 && dice.length === 2 && dice[0] !== dice[1]) {
+    const big = Math.max(...dice), b = r.filter(o => o.m[0].d === big);
+    if (b.length) r = b;
+  }
+  return r;
+}
+function nEval(st) {
+  let pb = st.bar[1] * 25, ph = st.bar[0] * 25, sc = 0;
+  st.p.forEach((v, i) => {
+    if (v < 0) { pb += -v * (24 - i); sc += v === -1 ? -10 : 6; }
+    if (v > 0) ph += v * (i + 1);
+  });
+  return sc + (ph - pb) + 40 * st.bar[0] - 40 * st.bar[1] + 100 * (st.off[1] - st.off[0]);
+}
+function nStart() {
+  const p = Array(24).fill(0);
+  p[23] = 2; p[12] = 5; p[7] = 3; p[5] = 5;
+  p[0] = -2; p[11] = -5; p[16] = -3; p[18] = -5;
+  return {p, bar: [0, 0], off: [0, 0]};
+}
+/* engine end */
+
+function nBoard(g, b, srcs, sel, dsts, tap) {
+  g.innerHTML = '';
+    const order = [12,13,14,15,16,17,'bt',18,19,20,21,22,23, 11,10,9,8,7,6,'bb',5,4,3,2,1,0];
+    order.forEach((x, k) => {
+      const key = x === 'bb' ? 'bar' : x, isBar = x === 'bt' || x === 'bb';
+      let n, who;
+      if (x === 'bt') { n = b.bar[1]; who = -1; }
+      else if (x === 'bb') { n = b.bar[0]; who = 1; }
+      else { n = Math.abs(b.p[x]); who = Math.sign(b.p[x]); }
+      const c = document.createElement('div');
+      c.className = 'pt ' + (k < 13 ? 'up' : 'dn') + (!isBar && x % 2 ? ' odd' : '') + (isBar ? ' bar' : '') +
+        (srcs.includes(key) ? ' src' : '') + (sel === key ? ' sel' : '') + (dsts.includes(key) ? ' dst' : '');
+      for (let i = 0; i < Math.min(n, 5); i++) {
+        const ck = document.createElement('div');
+        ck.className = 'ck ' + (who === 1 ? 'w' : 'k');
+        if (n > 5 && i === 4) ck.textContent = n;
+        c.appendChild(ck);
+      }
+      c.dataset.p = x === 'bt' ? 'obar' : String(key);
+      if (x !== 'bt') c.onclick = () => tap(key);
+      g.appendChild(c);
+    });
+}
+
+function nard(st, rep) {
+  let b = nStart(), turn = Math.random() < .5 ? 1 : -1, dice = [], sel = null, firsts = [], over = false, alive = true;
+  let wins = store.get('nard_wins') || 0, rolled = false;
+  st.innerHTML = '<div class="msg" id="m"></div><div class="dice" id="dc"></div><div class="bd" id="bd"></div><div class="game-hud" id="inf"></div><button class="btn hide" id="off">🏁 خارج کن</button>';
+  restartBtn(st, 'بازی جدید');
+  const q = sel2 => st.querySelector(sel2);
+  const say = t => { q('#m').textContent = t; };
+  const later = (fn, ms) => setTimeout(() => { if (alive) fn(); }, ms);
+  rep(wins);
+
+  function draw() {
+    const g = q('#bd');
+    g.innerHTML = '';
+    const dsts = sel != null ? firsts.filter(m => m.f === sel).map(m => m.t) : [];
+    const srcs = firsts.map(m => m.f);
+    nBoard(g, b, srcs, sel, dsts, tap);
+    q('#dc').innerHTML = dice.map(d => '<div class="die' + (rolled ? ' roll' : '') + '">' + d + '</div>').join(''); rolled = false;
+    q('#inf').textContent = 'خارج‌شده: تو ' + b.off[0] + ' | ربات ' + b.off[1];
+    q('#off').classList.toggle('hide', !dsts.includes('off'));
+  }
+  function refresh() {
+    const seen = new Map();
+    if (turn === 1 && !over) nGen(b, 1, dice).forEach(o => { const m = o.m[0]; if (m) seen.set(m.f + '>' + m.t + '>' + m.d, m); });
+    firsts = [...seen.values()];
+    draw();
+  }
+  function roll() {
+    const x = Math.random() * 6 + 1 | 0, y = Math.random() * 6 + 1 | 0;
+    dice = x === y ? [x, x, x, x] : [x, y];
+  }
+  function begin() {
+    roll(); rolled = true;
+    sel = turn === 1 && b.bar[0] > 0 ? 'bar' : null;
+    refresh();
+    if (turn === 1) {
+      if (!firsts.length) { say('حرکتی نداری، نوبت ربات'); later(next, 1400); }
+      else say('نوبت توئه 🎲');
+    } else { say('ربات داره بازی می‌کنه...'); later(bot, 1000); }
+  }
+  function next() {
+    if (b.off[0] === 15 || b.off[1] === 15) {
+      over = true; refresh();
+      if (b.off[0] === 15) { wins++; store.set('nard_wins', wins); say('بردی! 🎉'); rep(wins, true); celebrate(); haptic('win'); }
+      else say('ربات برد 😅');
+      return;
+    }
+    turn = -turn; begin();
+  }
+  function doMove(m) {
+    b = nApply(b, 1, m);
+    setTimeout(() => nGlide(q('#bd'), [{f: m.f, t: m.t, mine: true}]), 0);
+    dice.splice(dice.indexOf(m.d), 1);
+    sel = b.bar[0] > 0 ? 'bar' : null;
+    if (b.off[0] === 15 || !dice.length) { draw(); return next(); }
+    refresh();
+    if (!firsts.length) { say('حرکت دیگه‌ای نداری'); later(next, 1000); }
+  }
+  function tap(x) {
+    if (turn !== 1 || over) return;
+    if (sel != null) { const m = firsts.find(m => m.f === sel && m.t === x); if (m) return doMove(m); }
+    sel = firsts.some(m => m.f === x) ? x : null;
+    draw();
+  }
+  q('#off').onclick = () => {
+    const m = firsts.find(m => m.f === sel && m.t === 'off');
+    if (m && turn === 1) doMove(m);
+  };
+  function bot() {
+    let best = null, bs = -1e9;
+    nGen(b, -1, dice).forEach(o => { const v = nEval(o.st); if (v > bs) { bs = v; best = o; } });
+    if (!best.m.length) { say('ربات حرکتی نداره'); return later(next, 1300); }
+    let k = 0;
+    (function step() {
+      if (k < best.m.length) { const mv = best.m[k++]; b = nApply(b, -1, mv); draw(); nGlide(q('#bd'), [{f: mv.f, t: mv.t, mine: false}]); later(step, 750); }
+      else next();
+    })();
+  }
+  begin();
+  return () => { alive = false; };
+}
+
+/* ---------- بازی آنلاین با دوست ---------- */
+const APP_LINK = 'https://t.me/Gamitor_bot'; // لینک بات (مینی‌اپ اصلی بات باید در BotFather فعال باشه)
+const AD_BLOCK_ID = ''; // شناسه‌ی بلوک تبلیغ از partner.adsgram.ai (خالی = تبلیغ خاموش) // لینک مینی‌اپ، مثلاً https://t.me/اسم_بات/اسم_اپ
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast = m => (tg && tg.showAlert) ? tg.showAlert(m) : alert(m);
+function apiErr(d) {
+  const e = d && d.error;
+  toast(e === 'unauthorized' ? 'بازی آنلاین فقط داخل تلگرام کار می‌کنه (و توکن بات باید توی Cloudflare ذخیره شده باشه)'
+    : e === 'server error' ? 'خطای سرور. مطمئن شو جدول rooms رو توی D1 ساختی.'
+    : e || 'اتصال برقرار نشد، دوباره امتحان کن');
+}
+// جواب سرور باید کد اتاق داشته باشه، وگرنه Worker هنوز آپدیت نشده
+function gotRoom(v) {
+  if (v && v.code) return openRoom(v);
+  apiErr(v && v.error ? v : (v && v.ok ? {error: 'سرور هنوز آپدیت نشده. فایل worker.js رو توی Cloudflare جایگزین کن و Deploy بزن.'} : null));
+}
+function createRoom(g, bots) { api('/room/create', {game: g.id, bots: !!bots}).then(gotRoom).catch(() => apiErr()); }
+function quickRoom(g) { api('/room/quick', {game: g.id}).then(gotRoom).catch(() => apiErr()); }
+function joinRoom(code) { api('/room/join', {code}).then(gotRoom).catch(() => apiErr()); }
+
+function chooser(g) {
+  const stage = $('#stage');
+  const menu = Core.GameStartMenu.create(document, {
+    kicker: 'GAMITOR • GAME LOBBY',
+    title: g.name,
+    subtitle: 'روش بازی رو انتخاب کن و وارد مسابقه شو.',
+    heading: 'چطوری بازی کنیم؟',
+    choices: [
+      {icon:'🎲', title:'حریف تصادفی', description:'ورود به صف بازی آنلاین', onClick:() => quickRoom(g)},
+      {icon:'👥', title:'بازی با دوست', description:'ساخت اتاق و ارسال کد دعوت', onClick:() => createRoom(g)},
+      {icon:'🤖', title:'تمرین با ربات', description:'بازی تمرینی؛ بدون انتظار برای حریف', onClick:() => g.mp.bots ? createRoom(g, true) : launch(g, 'bot')}
+    ],
+    actions: [{label:'بازگشت به صفحه اصلی', onClick:home}]
+  });
+  stage.replaceChildren(menu.element);
+  return () => { menu.destroy(); stage.replaceChildren(); };
+}
+
+function invite(code) {
+  if (APP_LINK) {
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(APP_LINK + '?startapp=' + code) + '&text=' + encodeURIComponent('بیا با هم بازی کنیم! 🎮');
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+  } else {
+    try { navigator.clipboard.writeText(code); } catch (e) {}
+    toast('کد اتاق: ' + code + '\nاین کد رو برای دوستت بفرست تا توی «ورود با کد» بزنه.');
+  }
+}
+
+function fillBtn(st, v, fill) {
+  if (v.max === 4) { const h = document.createElement('div'); h.className = 'msg'; h.style.cssText = 'font-size:13px;color:var(--mute)'; h.textContent = 'هم‌تیمی‌ها: نفر ۱ با ۳ و نفر ۲ با ۴ (به ترتیب ورود)'; st.appendChild(h); }
+  if (v.max > 2 && v.you === 0) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = '▶ شروع با ربات برای جاهای خالی'; b.onclick = fill; st.appendChild(b); }
+}
+function lobby(st, v, fill) {
+  if (v.code[0] === 'Q') {
+    st.innerHTML = '<div class="msg srch">🔎 در حال پیدا کردن حریف...</div><div class="msg" style="font-size:13px;color:var(--mute)">به‌محض اینکه یکی وصل بشه بازی شروع می‌شه. تا اون موقع صفحه رو باز نگه دار.</div><button class="btn" id="cx">لغو</button>';
+    st.querySelector('#cx').onclick = home;
+    fillBtn(st, v, fill);
+    return;
+  }
+  st.innerHTML = '<div class="msg">منتظر دوستت...</div><div class="code">' + esc(v.code) + '</div><button class="btn" id="inv">📨 دعوت دوست</button>' +
+    '<div class="msg" style="font-size:13px;color:var(--mute)">بازیکنان: ' + v.players.map(esc).join('، ') + ' (' + v.players.length + '/' + v.max + ')</div>';
+  st.querySelector('#inv').onclick = () => invite(v.code);
+  fillBtn(st, v, fill);
+}
+
+/* Blackjack is an independent GameLoader module. */
+function launchBlackjackModule(g, roomView) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active');
+  document.body.classList.add('game-screen-active', 'blackjack-game-active');
+  document.body.classList.remove('card-game-active');
+  syncAppViewport();
+  cur = g; curMode = roomView ? 'online' : 'online';
+  hideAll();
+  $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = '۲۱ | بلک‌جک';
+  $('#score').textContent = '-'; $('#best').textContent = '-';
+  $('#globalHud').classList.add('hide');
+  const stage = $('#stage'); stage.innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), 'bj', 'top');
+  if (tg) tg.BackButton.hide();
+  const token = {cancelled:false};
+  clean = () => {
+    token.cancelled = true;
+    Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] Blackjack unload:', error));
+  };
+  Core.GameLoader.load('bj', stage, {
+    room: roomView || undefined,
+    report,
+    hostOptions: {store, haptic, celebrate, report, navigate: destination => { if (destination === 'home') home(); else if (destination === 'wallet') openWallet(); }}
+  }).catch(error => {
+    if (token.cancelled) return;
+    console.error('[Gamitor] Blackjack module failed to load:', error);
+    stage.innerHTML = '<div class="msg">بلک‌جک بارگذاری نشد. صفحه را دوباره باز کن.</div>';
+  });
+}
+
+function openRoom(v) {
+  if (v && v.game === 'hokm') return launchHokmModule(games.find(x => x.id === 'hokm'), v);
+  if (v && v.game === 'hokm2') return launchHokm2Module(games.find(x => x.id === 'hokm2'), v);
+  if (v && v.game === 'bj') return launchBlackjackModule(games.find(x => x.id === 'bj'), v);
+  if (v && v.game === 'mem') {
+    const memoryGame = games.find(x => x.id === 'mem');
+    if (!memoryGame) return apiErr({error: 'بازی حافظه در فهرست پیدا نشد.'});
+    return launchMemory(memoryGame, 'online', v);
+  }
+  if (v && v.game === 'xo') {
+    const xoGame = games.find(x => x.id === 'xo');
+    if (!xoGame) return apiErr({error: 'بازی دوز در فهرست پیدا نشد.'});
+    return launchXO(xoGame, 'online', v);
+  }
+  if (clean) clean();
+  const g = games.find(x => x.id === v.game);
+  document.body.classList.add('game-screen-active');
+  document.body.classList.toggle('card-game-active', !!g && ['hokm', 'sholam', 'hokm2', 'pasur', 'dom'].includes(g.id));
+  syncAppViewport();
+  const st = $('#stage'), ctx = {};
+  cur = g; curMode = 'online';
+  hideAll(); $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = g.name; $('#score').textContent = '-'; $('#best').textContent = '-'; $('#onl').textContent = '';
+  $('#globalHud').classList.add('hide');
+  startBanner($('#adtop'), g.id, 'top');
+  if (tg) tg.BackButton.hide();
+  let alive = true, view = v, ver = v.v, playing = false;
+  // وضعیت آنلاین حریف‌ها
+  const setOnline = on => {
+    const o = $('#onl');
+    if (!o || !view.uids) return;
+    o.textContent = view.players.map((n, i) => (i === view.you || view.uids[i] < 0) ? '' : (on[i] ? '🟢 ' : '⚫ ') + n).filter(Boolean).join('     ');
+  };
+  // حرکت‌های ربات و حریف به‌صورت فریم‌های جدا و با مکث نشون داده می‌شن تا بفهمی چی شده؛ توی این مدت لمس قفله
+  function play(d) {
+    ver = d.v;
+    const fr = d.frames && d.frames.length > 1 ? d.frames : null;
+    if (!fr) { view = d; render(); return; }
+    playing = true; st.classList.add('lock');
+    let i = 0;
+    const step = () => {
+      if (!alive) return;
+      view = Object.assign({}, d, {state: fr[i].s});
+      render();
+      const hold = Math.max(650, fr[i].h || 0);
+      i++;
+      if (i < fr.length) setTimeout(step, hold);
+      else { playing = false; st.classList.remove('lock'); view = d; }
+    };
+    step();
+  }
+  const apply = d => { if (d.error) { apiErr(d); return; } play(d); };
+  const fill = () => api('/room/fill', {code: v.code}).then(apply).catch(() => apiErr());
+  const send = m => api('/room/move', {code: v.code, move: m}).then(apply).catch(() => apiErr());
+  const again = () => api('/room/reset', {code: v.code}).then(apply).catch(() => apiErr());
+  function render() {
+    if (view.status === 'waiting') lobby(st, view, fill);
+    else {
+      g.mp.render(st, view, send, again, ctx);
+      // ورود ویژه‌ی پریمیوم‌ها و VIP‌ها به بازی
+      if (!ctx.entered && view.tiers) {
+        ctx.entered = true;
+        view.tiers.forEach((t, i) => { if (t > 0) setTimeout(() => entrance(view.players[i].replace(/ [👑💎]$/u, ''), t), 400 + i * 2300); });
+      }
+    }
+    if (view.online) setOnline(view.online);
+  }
+  function poll() {
+    if (!alive) return;
+    api('/room/state', {code: v.code, v: ver}).then(d => { if (!alive || !d) return; if (d.online) setOnline(d.online); if (!playing && !d.same && !d.error) play(d); }).catch(() => {}).then(() => setTimeout(poll, 2000));
+  }
+  render(); poll();
+  clean = () => { alive = false; if (v && v.code) api('/room/leave', {code: v.code}).catch(() => {}); };
+}
+
+/* XO multiplayer rendering is owned by games/xo/index.js. */
+
+const nardMp = {render(st, v, send, again, ctx) {
+  const s = v.state, opp = esc(v.players[1 - v.you] || 'حریف');
+  st.innerHTML = '<div class="msg" id="m"></div><div class="dice" id="dc"></div><div class="bd" id="bd"></div><div class="game-hud" id="inf"></div><button class="btn hide" id="off">🏁 خارج کن</button><button class="btn hide" id="ag">بازی جدید</button>';
+  const q = x => st.querySelector(x), seen = new Map();
+  const rolled = s.dice.length > (ctx.dl || 0) || s.mine !== ctx.dm;
+  ctx.dl = s.dice.length; ctx.dm = s.mine;
+  if (s.mine && s.w === null) nGen(s, 1, s.dice).forEach(o => { const m = o.m[0]; if (m) seen.set(m.f + '>' + m.t + '>' + m.d, m); });
+  const firsts = [...seen.values()];
+  if (!firsts.some(m => m.f === ctx.sel)) ctx.sel = (s.bar[0] > 0 && firsts.length) ? 'bar' : null;
+  const note = s.passed === 1 ? 'تو حرکتی نداشتی. ' : s.passed === -1 ? 'حریف حرکتی نداشت. ' : '';
+  q('#m').innerHTML = note + (s.w !== null ? (s.w === 1 ? 'بردی! 🎉' : 'باختی 😅') : s.mine ? 'نوبت توئه 🎲' : 'نوبت ' + opp + '...');
+  q('#dc').innerHTML = s.dice.map(d => '<div class="die' + (rolled ? ' roll' : '') + '">' + d + '</div>').join('');
+  q('#inf').innerHTML = 'خارج‌شده: تو ' + s.off[0] + ' | ' + opp + ' ' + s.off[1];
+  const paint = () => {
+    const dsts = ctx.sel != null ? firsts.filter(m => m.f === ctx.sel).map(m => m.t) : [];
+    nBoard(q('#bd'), s, firsts.map(m => m.f), ctx.sel, dsts, tap);
+    q('#off').classList.toggle('hide', !dsts.includes('off'));
+  };
+  function tap(x) {
+    if (!s.mine || s.w !== null) return;
+    if (ctx.sel != null) { const m = firsts.find(m => m.f === ctx.sel && m.t === x); if (m) return send(m); }
+    ctx.sel = firsts.some(m => m.f === x) ? x : null;
+    paint();
+  }
+  q('#off').onclick = () => { const m = firsts.find(m => m.f === ctx.sel && m.t === 'off'); if (m) send(m); };
+  endFx(ctx, s.w);
+  if (s.w !== null) { q('#ag').classList.remove('hide'); q('#ag').onclick = again; }
+  paint();
+  if (ctx.lt !== s.lt) { ctx.lt = s.lt; ctx.ln = 0; }
+  const fresh = (s.lm || []).slice(ctx.ln || 0).map(x => Object.assign({mine: s.lmMine}, x));
+  ctx.ln = (s.lm || []).length;
+  nGlide(q('#bd'), fresh);
+}};
+
+
+/* ---------- ابزار انیمیشن: پرواز کارت‌ها، جمع شدن، پشت کارت حریف ---------- */
+const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+// el از جای src به جای واقعی خودش پرواز می‌کنه
+function flyIn(el, src, o) {
+  o = o || {};
+  if (!el || !src || !el.animate || reduceMotion()) return;
+  const a = el.getBoundingClientRect(), b = src.getBoundingClientRect();
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const rot = o.rot === undefined ? (dx < 0 ? -14 : 14) : o.rot;
+  let rest = 'none';
+  try { rest = getComputedStyle(el).transform || 'none'; } catch (e) {}      // تا آخر انیمیشن کارت یهو نپره
+  el.animate([{transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (o.from || .6) + ') rotate(' + rot + 'deg)', opacity: .5}, {transform: rest, opacity: 1}],
+    {duration: o.ms || 480, delay: o.delay || 0, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'backwards'});
+}
+// چون صفحه هر فریم دوباره ساخته می‌شه، از کارت‌ها یه کپی نگه می‌داریم تا بعداً بتونیم جمعشون کنیم
+function ghosts(els) {
+  return els.map(e => { const r = e.getBoundingClientRect(); return {n: e.cloneNode(true), r: {left: r.left, top: r.top, width: r.width, height: r.height}}; });
+}
+function sweepTo(gs, dst, o) {
+  o = o || {};
+  if (!gs || !dst || reduceMotion()) return;
+  const b = dst.getBoundingClientRect();
+  gs.forEach((g, i) => {
+    const n = g.n;
+    n.style.cssText += ';position:fixed;left:' + g.r.left + 'px;top:' + g.r.top + 'px;width:' + g.r.width + 'px;height:' + g.r.height + 'px;margin:0;z-index:60;pointer-events:none';
+    document.body.appendChild(n);
+    const dx = b.left + b.width / 2 - (g.r.left + g.r.width / 2), dy = b.top + b.height / 2 - (g.r.top + g.r.height / 2);
+    if (!n.animate) { n.remove(); return; }
+    const an = n.animate([{transform: 'none', opacity: 1}, {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.45) rotate(' + (i % 2 ? 12 : -12) + 'deg)', opacity: 0}],
+      {duration: o.ms || 650, delay: i * 60, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards'});
+    an.onfinish = () => n.remove();
+  });
+}
+// دسته‌ای از پشت کارت‌های حریف
+function backs(n, vertical) {
+  const f = document.createElement('div');
+  f.className = 'fan' + (vertical ? ' v' : '');
+  for (let i = 0; i < n; i++) { const c = document.createElement('div'); c.className = 'pc back sm'; f.appendChild(c); }
+  return f;
+}
+function popText(t) {
+  if (reduceMotion()) return;
+  const d = document.createElement('div');
+  d.className = 'pop2'; d.textContent = t;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1400);
+}
+// حرکت مهره‌های تخته نرد از خونه‌ی مبدأ به مقصد
+function nGlide(root, moves, t0) {
+  (moves || []).forEach((m, i) => {
+    if (m.t === 'off') return;
+    const from = root.querySelector('[data-p="' + (m.f === 'bar' ? (m.mine ? 'bar' : 'obar') : m.f) + '"]'), to = root.querySelector('[data-p="' + m.t + '"]');
+    if (!from || !to) return;
+    const cks = to.querySelectorAll('.ck');
+    if (!cks.length) return;
+    const el = to.classList.contains('up') ? cks[cks.length - 1] : cks[0];
+    flyIn(el, from, {ms: 450, delay: (t0 || 0) + i * 520, rot: 0, from: .9});
+  });
+}
+function trickWin(trick, trump) {
+  const lead = hs(trick[0].c), pw = t => hs(t.c) === trump ? 100 + hr(t.c) : hs(t.c) === lead ? hr(t.c) : 0;
+  let b = trick[0];
+  trick.forEach(t => { if (pw(t) > pw(b)) b = t; });
+  return b.seat;
+}
+
+/* ---------- حکم (رندر آنلاین) ---------- */
+const HS = ['♠', '♥', '♦', '♣'], HRK = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};
+const hs = c => c / 13 | 0, hr = c => c % 13 + 2;
+// خال‌های قرمز با یک خال مشکی از هم جدا می‌شوند: ♠، ♦، ♣، ♥
+const suitOrder = [0, 2, 3, 1];
+const sortHandCards = cards => cards.slice().sort((a, b) => suitOrder.indexOf(hs(a)) - suitOrder.indexOf(hs(b)) || hr(b) - hr(a));
+function hCard(c, cls) {
+  const d = document.createElement('div');
+  d.className = 'pc' + (hs(c) === 1 || hs(c) === 2 ? ' r' : '') + (cls ? ' ' + cls : '');
+  d.innerHTML = (HRK[hr(c)] || hr(c)) + '<br>' + HS[hs(c)];
+  return d;
+}
+const hokmMp = {bots: true, render(st, v, send, again, ctx) {
+  const s = v.state, me = v.you, N = v.players.map(esc), mt = me % 2;
+  const rel = x => (x - me + 4) % 4;
+  st.innerHTML = '<div class="hk" id="info"></div><div class="msg" id="m"></div><div class="felt tall" id="ft"></div><div class="trumps hide" id="tr"></div><div class="hand hk2" id="hd"></div><button class="btn hide" id="ag">بازی جدید</button><div class="hk">اگه ۴۰ ثانیه بازی نکنی، ربات به‌جات بازی می‌کنه</div>';
+  const q = x => st.querySelector(x), ft = q('#ft');
+  q('#info').className = 'game-hud';
+  const turnLabel = s.phase === 'over' ? 'پایان بازی' : s.phase === 'trump' ? (s.hakem === me ? 'انتخاب حکم با تو' : 'انتخاب حکم با ' + N[s.hakem]) : s.turn === me ? 'نوبت تو 🎴' : 'نوبت ' + N[s.turn];
+  const previousWinner = s.trick.length === 4 ? trickWin(s.trick, s.trump) : (s.last ? s.last.w : null);
+  q('#info').innerHTML = '<span class="hud-score">امتیاز تیم تو: ' + s.score[mt] + ' ـ حریف: ' + s.score[1 - mt] + '</span>' +
+    '<span class="hud-turn">' + turnLabel + '</span>' +
+    '<span class="hud-detail">دست‌ها: ' + s.tricks[mt] + ' ـ ' + s.tricks[1 - mt] + ' | حکم: <b class="' + (s.trump !== null && ctx.tr !== s.trump ? 'pop' : '') + '">' + (s.trump === null ? '؟' : HS[s.trump]) + '</b></span>' +
+    '<span class="hud-winner">' + (previousWinner === null || previousWinner === undefined ? 'برنده دست قبل: —' : 'برنده دست قبل: ' + N[previousWinner]) + '</span>';
+  ctx.tr = s.trump;
+  let msg = '';
+  if (s.res && s.phase === 'trump') msg = (s.res.team === mt ? 'تیم ما دست قبل رو برد' : 'حریف دست قبل رو برد') + (s.res.kot ? ' (کوت!)' : '') + ' +' + s.res.pts + ' — ';
+  if (s.phase === 'over') msg = s.w === 1 ? 'تیم ما برد! 🎉' : 'تیم حریف برد 😅';
+  else if (s.phase === 'trump') msg += s.hakem === me ? 'تو حاکمی 👑 حکم رو انتخاب کن' : N[s.hakem] + ' داره حکم رو انتخاب می‌کنه...';
+  else if (s.trick.length === 4) msg += 'دست کامل شد...';
+  else msg += '';
+  q('#m').innerHTML = msg; q('#m').classList.toggle('hide', !msg);
+  // دور میز: اسم هر نفر و پشت کارت‌هاش
+  const SB = [], fresh = ctx.rd !== s.round + s.phase;
+  for (let x = 0; x < 4; x++) {
+    const r = rel(x), box = document.createElement('div');
+    box.className = 'sb r' + r + (s.turn === x && s.phase !== 'over' ? ' act' : '');
+    const nm = document.createElement('div');
+    nm.className = 'nmx2';
+    nm.textContent = (x === s.hakem ? '👑 ' : '') + (x === me ? 'تو' : v.players[x]) + (x % 2 === mt && x !== me ? ' 🤝' : '');
+    box.appendChild(nm);
+    const cnt = s.phase === 'trump' ? 5 : s.counts[x];
+    if (r !== 0 && cnt) box.appendChild(backs(cnt, r % 2 === 1));
+    ft.appendChild(box); SB[r] = box;
+  }
+  // کارت‌های وسط میز
+  const prevTk = ctx.tk || new Set(), cardEls = [];
+  const win = s.trick.length === 4 ? trickWin(s.trick, s.trump) : -1;
+  s.trick.forEach(t => {
+    const sp = document.createElement('div'), e = hCard(t.c, t.seat === win ? 'hl' : '');
+    sp.className = 'sp s' + rel(t.seat);
+    sp.appendChild(e); ft.appendChild(sp);
+    cardEls.push([e, t.seat, !prevTk.has(t.c)]);
+  });
+  // انتخاب حکم
+  if (s.phase === 'trump' && s.hakem === me) {
+    const tr = q('#tr'); tr.classList.remove('hide');
+    HS.forEach((sy, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = sy; if (i === 1 || i === 2) b.style.color = '#d64545'; b.onclick = () => send({trump: i}); tr.appendChild(b); });
+  }
+  // دست من
+  const hand = sortHandCards(s.hand);
+  const myTurn = s.phase === 'play' && s.turn === me;
+  if (myTurn && !ctx.mt) haptic('light');
+  ctx.mt = myTurn;
+  let legal = hand;
+  if (myTurn && s.trick.length) { const lead = hs(s.trick[0].c), same = hand.filter(c => hs(c) === lead); if (same.length) legal = same; }
+  hand.forEach((c, i) => {
+    const d = hCard(c, 'hc' + (myTurn ? (legal.includes(c) ? ' ok' : ' no') : ''));
+    if (myTurn && legal.includes(c)) d.onclick = () => { haptic('light'); send({c}); };
+    q('#hd').appendChild(d);
+    if (fresh) flyIn(d, ft, {delay: i * 70, ms: 450, rot: -8});
+  });
+  // انیمیشن‌ها
+  if (ctx.gh && s.trick.length < 4 && s.last) sweepTo(ctx.gh, SB[rel(s.last.w)]);        // دست تموم‌شده به سمت برنده جمع می‌شه
+  ctx.gh = s.trick.length === 4 ? ghosts(cardEls.map(c => c[0])) : null;
+  cardEls.forEach(([e, seat, isNew]) => { if (isNew) flyIn(e, seat === me ? q('#hd') : SB[rel(seat)], {ms: 520}); });
+  ctx.tk = new Set(s.trick.map(t => t.c));
+  if (fresh) SB.forEach(b => { if (b) b.querySelectorAll('.pc').forEach((e, i) => flyIn(e, ft, {delay: i * 45, ms: 420, rot: 0})); });
+  ctx.rd = s.round + s.phase;
+  endFx(ctx, s.w);
+  if (s.phase === 'over') { q('#ag').classList.remove('hide'); q('#ag').onclick = again; }
+}};
+
+
+/* ---------- شلم چهار نفره ---------- */
+const sholamMp={bots:true,render(st,v,send,again,ctx){
+  const s=v.state,me=v.you,mt=me%2,N=v.players.map(esc),rel=x=>(x-me+4)%4;
+  st.innerHTML='<div class="game-hud" id="info"></div><div class="msg" id="m"></div><div class="felt tall" id="ft"></div><div class="row" id="actions"></div><div class="hand hk2" id="hd"></div><button class="btn hide" id="ag">بازی جدید</button><div class="hk">شلم چهار نفره · دو تیم دونفره</div>';
+  const q=x=>st.querySelector(x),ft=q('#ft'),act=q('#actions'),hand=sortHandCards(s.hand);
+  const turnLabel=s.phase==='over'?'پایان بازی':s.trick.length===4?'پایان دست':s.phase==='trump'?(s.turn===me?'انتخاب حکم با تو':'انتخاب حکم با '+N[s.turn]):s.turn===me?'نوبت تو 🎴':'نوبت '+N[s.turn];
+  const previousWinner=s.trick.length===4?hTrickWinnerClient(s.trick,s.trump):(s.last?s.last.w:null);
+  q('#info').innerHTML='<span class="hud-score">امتیاز کل بازی: <b>'+s.score[mt]+'</b> ـ حریف: <b>'+s.score[1-mt]+'</b></span>'+
+    '<span class="hud-turn">'+turnLabel+'</span>'+
+    '<span class="hud-detail">دست‌ها: '+s.tricks[mt]+' ـ '+s.tricks[1-mt]+' | حکم: <b>'+ (s.trump===null?'؟':HS[s.trump])+'</b></span>'+
+    '<span class="hud-winner">'+(previousWinner===null||previousWinner===undefined?'برنده دست قبل: —':'برنده دست قبل: '+N[previousWinner])+'</span>';
+  ctx.livePts=s.points.slice();
+  let msg='';
+  if(s.phase==='auction')msg=s.turn===me?'مزایده: پیشنهاد فعلی '+(s.highBid<100?'۱۰۰':s.highBid+5)+' یا پاس بده':'در انتظار پیشنهاد '+N[s.turn]+' · بالاترین پیشنهاد: '+(s.highBid<100?'—':s.highBid);
+  if(s.phase==='discard')msg=s.turn===me?'چهار کارت برای کنار گذاشتن انتخاب کن':'برنده مزایده در حال انتخاب چهار کارت است';
+  if(s.phase==='trump')msg=s.turn===me?'حکم را انتخاب کن':'در انتظار انتخاب حکم توسط '+N[s.turn];
+  if(s.phase==='play')msg=s.trick.length===4?'دست کامل شد...':s.turn===me?'نوبت توئه؛ کارت بازی کن':'نوبت '+N[s.turn];
+  if(s.phase==='over')msg=s.w===1?'تیم تو برنده شد! 🎉':'تیم حریف برنده شد';
+  if(s.res&&s.phase==='auction')msg='دور قبل: '+(s.res.made?'قرارداد انجام شد':'قرارداد شکست خورد')+' · پیشنهاد '+s.res.bid+' · امتیاز تیم‌ها '+s.res.points.join(' - ');
+  q('#m').textContent=msg;q('#m').classList.toggle('hide',!msg);
+  const SB=[],fresh=ctx.rd!==s.round+s.phase;
+  for(let x=0;x<4;x++){
+    const r=rel(x),box=document.createElement('div');
+    box.className='sb r'+r+(s.turn===x&&s.phase!=='over'?' act':'');
+    const nm=document.createElement('div');nm.className='nmx2';
+    nm.textContent=(x===s.dealer?'🃏 ':'')+(x===me?'تو':v.players[x])+(x%2===mt&&x!==me?' 🤝':'');
+    box.appendChild(nm);
+    const cnt=s.phase==='trump'?12:s.counts[x];
+    if(r!==0&&cnt)box.appendChild(backs(cnt,r%2===1));
+    ft.appendChild(box);SB[r]=box;
+  }
+  const myScore=document.createElement('div');myScore.className='sh-live-score mine';myScore.innerHTML='<span class="team">امتیاز جاری تیم تو</span><strong>'+s.points[mt]+'</strong>';ft.appendChild(myScore);
+  const oppScore=document.createElement('div');oppScore.className='sh-live-score enemy';oppScore.innerHTML='<span class="team">امتیاز جاری حریف</span><strong>'+s.points[1-mt]+'</strong>';ft.appendChild(oppScore);
+  const prevTk=ctx.tk||new Set(),cardEls=[];
+  const win=s.trick.length===4?hTrickWinnerClient(s.trick,s.trump):-1;
+  s.trick.forEach(t=>{
+    const sp=document.createElement('div'),e=hCard(t.c,t.seat===win?'hl':'');
+    sp.className='sp s'+rel(t.seat);sp.appendChild(e);ft.appendChild(sp);
+    cardEls.push([e,t.seat,!prevTk.has(t.c)]);
+  });
+  if(s.phase==='auction'&&s.turn===me){
+    if(s.highBid<165){const b=document.createElement('button');b.className='btn';b.textContent=(s.highBid<100?'پیشنهاد ۱۰۰':'پیشنهاد '+(s.highBid+5));b.onclick=()=>send({bid:s.highBid<100?100:s.highBid+5});act.appendChild(b);}
+    const p=document.createElement('button');p.className='btn';p.textContent='پاس';p.onclick=()=>send({pass:true});act.appendChild(p);
+  }
+  if(s.phase==='trump'&&s.turn===me){
+    HS.forEach((sy,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=sy;if(i===1||i===2)b.style.color='#d64545';b.onclick=()=>send({trump:i});act.appendChild(b);});
+  }
+  const selected=new Set(ctx.discard||[]),myTurn=s.turn===me&&s.phase==='play';
+  if(myTurn&&!ctx.mt)haptic('light');ctx.mt=myTurn;
+  const legal=myTurn?shLegalClient(hand,s.trick):[];
+  hand.forEach((c,i)=>{
+    const d=hCard(c,'hc'+(s.phase==='discard'&&s.turn===me?(selected.has(c)?' ok':''):myTurn?(legal.includes(c)?' ok':' no'):''));
+    if(s.phase==='discard'&&s.turn===me){
+      d.onclick=()=>{const a=new Set(ctx.discard||[]);if(a.has(c))a.delete(c);else if(a.size<4)a.add(c);ctx.discard=[...a];d.classList.toggle('ok',a.has(c));const db=q('#discardConfirm');if(db){db.textContent='کنار گذاشتن چهار کارت ('+a.size+'/4)';db.disabled=a.size!==4;}};
+    }else if(myTurn&&legal.includes(c))d.onclick=()=>{haptic('light');send({c});};
+    q('#hd').appendChild(d);
+    if(fresh)flyIn(d,ft,{delay:i*65,ms:460,rot:-8});
+  });
+  if(s.phase==='discard'&&s.turn===me){
+    const b=document.createElement('button');b.id='discardConfirm';b.className='btn';b.textContent='کنار گذاشتن چهار کارت ('+selected.size+'/4)';b.disabled=selected.size!==4;
+    b.onclick=()=>{const a=ctx.discard.slice();ctx.discard=[];send({discard:a});};act.appendChild(b);
+  }else if(s.phase!=='discard')ctx.discard=[];
+  if(ctx.gh&&s.trick.length<4&&s.last)sweepTo(ctx.gh,SB[rel(s.last.w)]);
+  ctx.gh=s.trick.length===4?ghosts(cardEls.map(c=>c[0])):null;
+  cardEls.forEach(([e,seat,isNew])=>{if(isNew)flyIn(e,seat===me?q('#hd'):SB[rel(seat)],{ms:520});});
+  if(fresh)SB.forEach(b=>{if(b)b.querySelectorAll('.pc').forEach((e,i)=>flyIn(e,ft,{delay:i*45,ms:420,rot:0}));});
+  ctx.tk=new Set(s.trick.map(t=>t.c));ctx.rd=s.round+s.phase;
+  endFx(ctx,s.w);
+  if(s.phase==='over'){q('#ag').classList.remove('hide');q('#ag').onclick=again;}
+}};
+function hTrickWinnerClient(trick,trump){
+  const lead=hs(trick[0].c),power=t=>hs(t.c)===trump?100+hr(t.c):hs(t.c)===lead?hr(t.c):0;
+  let best=trick[0];trick.forEach(t=>{if(power(t)>power(best))best=t;});return best.seat;
+}
+function shLegalClient(hand,trick){if(!trick.length)return hand;const suit=hs(trick[0].c),same=hand.filter(c=>hs(c)===suit);return same.length?same:hand;}
+
+/* ---------- سنگ‌کاغذقیچی (آنلاین) ---------- */
+const rpsMp = {render(st, v, send, again, ctx) {
+  const s = v.state, opp = esc(v.players[1 - v.you] || 'حریف'), E = ['✊', '✋', '✌️'], N = ['سنگ', 'کاغذ', 'قیچی'];
+  st.innerHTML = '<section class="rps-online-shell"><div class="rps-online-head">سنگ، کاغذ، قیچی</div><div class="rps-online-sub">رقابت آنلاین با ' + opp + '</div><div class="rps-online-score"><span>دست ' + s.round + '</span><strong>' + s.score[0] + ' - ' + s.score[1] + '</strong><span>اول به ۳ برد</span></div><div class="rps-online-status" id="m"></div><div class="rps-online-picks" id="g"></div><div class="rps-online-result" id="r" aria-live="polite"></div><button class="btn hide rps-online-again" id="ag">بازی جدید</button></section>';
+  const q = x => st.querySelector(x), mine = s.mine;
+  q('#m').textContent = s.w !== null ? (s.w === 1 ? 'بردی! 🎉' : 'این دست رو حریف برد') : mine !== null ? 'انتخابت ثبت شد؛ منتظر ' + opp + '...' : 'حرکتت رو انتخاب کن';
+  E.forEach((e, i) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'rps-online-pick' + (mine === i ? ' sel' : ''); b.disabled = s.w !== null || mine !== null;
+    const icon = document.createElement('span'); icon.textContent = e;
+    const label = document.createElement('b'); label.textContent = N[i]; b.append(icon, label);
+    b.onclick = () => { if (s.w === null && s.mine === null) { haptic('light'); send({p: i}); } };
+    q('#g').appendChild(b);
+  });
+  if (s.last) {
+    const final = E[s.last.me] + '  ' + E[s.last.opp] + '  ' + (s.last.r === 1 ? '✅' : s.last.r === -1 ? '❌' : '🤝'), r = q('#r'), k = s.round + ':' + s.last.me + s.last.opp;
+    if (ctx.rk !== k && !reduceMotion()) {
+      r.textContent = '✊  ✊'; r.classList.add('shk2'); haptic('medium');
+      setTimeout(() => { r.classList.remove('shk2'); r.textContent = final; r.classList.add('pop'); haptic(s.last.r === 1 ? 'win' : s.last.r === -1 ? 'lose' : 'light'); }, 820);
+    } else r.textContent = final;
+    ctx.rk = k;
+  }
+  endFx(ctx, s.w);
+  if (s.w !== null) { q('#ag').classList.remove('hide'); q('#ag').onclick = again; }
+}};
+
+/* ---------- حدس عدد (آنلاین) ---------- */
+const guessMp = {render(st, v, send, again, ctx) {
+  const s = v.state, me = v.you, opp = esc(v.players[1 - me] || 'حریف');
+  st.innerHTML = '<div class="msg" id="m"></div><input id="i" class="inp" type="number" inputmode="numeric" min="1" max="100"><button class="btn" id="ok">حدس بزن</button><div class="msg" id="l" style="font-size:14px;line-height:1.9"></div><button class="btn hide" id="ag">بازی جدید</button>';
+  const q = x => st.querySelector(x), myTurn = s.w === null && s.turn === me;
+  q('#m').innerHTML = s.w !== null ? (s.w === me ? 'درست حدس زدی! 🎉 عدد ' + s.n : 'حریف پیدا کرد 😅 عدد ' + s.n) : myTurn ? 'نوبت توئه، یه عدد بین ۱ تا ۱۰۰' : 'نوبت ' + opp + '...';
+  q('#l').innerHTML = s.g.slice(-8).reverse().map((x, i) => '<div class="gl' + (i === 0 && s.g.length > (ctx.gn || 0) ? ' pop' : '') + '">' + (x.s === me ? 'تو' : opp) + ': ' + x.v + (x.h === 0 ? ' ✅' : x.h === 1 ? ' ⬆️ بزرگ‌تر' : ' ⬇️ کوچیک‌تر') + '</div>').join('');
+  ctx.gn = s.g.length;
+  q('#ok').disabled = q('#i').disabled = !myTurn;
+  q('#ok').onclick = () => { const n = +q('#i').value; if (myTurn && n >= 1 && n <= 100) { haptic('light'); send({v: n}); } };
+  endFx(ctx, s.w === null ? null : s.w === me ? 1 : -1);
+  if (s.w !== null) { q('#ag').classList.remove('hide'); q('#ag').onclick = again; }
+}};
+
+
+/* ---------- شکار (آنلاین) ---------- */
+const tapMp = {render(st, v, send, again, ctx) {
+  if (ctx.running) return; // وسط بازی صفحه دوباره ساخته نمی‌شه
+  const s = v.state, opp = esc(v.players[1 - v.you] || 'حریف');
+  st.innerHTML = '<div class="msg" id="m"></div><div class="field hide" id="f"><button class="dot" id="d"></button></div><button class="btn hide" id="go">▶ شروع (۲۰ ثانیه)</button><button class="btn hide" id="ag">بازی جدید</button>';
+  const q = x => st.querySelector(x);
+  if (s.w !== null) {
+    q('#m').innerHTML = 'تو ' + s.mine + ' - ' + s.opp + ' ' + opp + ' ← ' + (s.w === 1 ? 'بردی! 🎉' : s.w === -1 ? 'باختی 😅' : 'مساوی');
+    endFx(ctx, s.w);
+    q('#ag').classList.remove('hide'); q('#ag').onclick = again;
+    return;
+  }
+  endFx(ctx, null);
+  if (s.mine !== null) { q('#m').innerHTML = 'امتیازت: ' + s.mine + '. منتظر ' + opp + '...'; return; }
+  q('#m').innerHTML = 'هر دو ۲۰ ثانیه دایره رو می‌زنید، هر کس بیشتر زد برنده‌ست.' + (s.oppStarted ? '<br>' + opp + ' شروع کرده!' : '');
+  const go = q('#go'), dot = q('#d'), f = q('#f');
+  go.classList.remove('hide');
+  go.onclick = () => {
+    go.classList.add('hide'); f.classList.remove('hide');
+    ctx.running = true;
+    send({start: true});
+    let sc = 0, left = 20;
+    const mv = () => { dot.style.left = Math.random() * 83 + '%'; dot.style.top = Math.random() * 83 + '%'; };
+    const show = () => { q('#m').textContent = '⏱ ' + left + ' | ' + sc; };
+    mv(); show();
+    dot.onclick = () => { if (left > 0 && sc < 160) { sc++; haptic('light'); mv(); show(); } };
+    const iv = setInterval(() => {
+      if (!dot.isConnected) { clearInterval(iv); ctx.running = false; return; }
+      left--; show();
+      if (left <= 0) {
+        clearInterval(iv);
+        f.classList.add('hide'); q('#m').textContent = 'تموم شد! ' + sc;
+        setTimeout(() => { ctx.running = false; send({score: sc}); }, 800);
+      }
+    }, 1000);
+  };
+}};
+
+/* ---------- دومینو (آنلاین / با ربات) ---------- */
+const DM = [];
+for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) DM.push([a, b]);
+const PIPS = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+function domEl(a, b, vertical) {
+  const d = document.createElement('div');
+  d.className = 'dm' + (vertical ? ' v' : '');
+  [a, b].forEach(n => {
+    const h = document.createElement('div');
+    h.className = 'half';
+    for (let i = 0; i < 9; i++) h.appendChild(PIPS[n].includes(i) ? document.createElement('i') : document.createElement('span'));
+    d.appendChild(h);
+  });
+  return d;
+}
+const domMp = {bots: true, render(st, v, send, again, ctx) {
+  const s = v.state, me = v.you, opp = esc(v.players[1 - me] || 'حریف');
+  st.innerHTML = '<div class="msg" id="m"></div><div class="game-hud" id="inf"></div><div class="pl-row"><div class="oppbox" id="oc"></div><div class="pl" id="yd"><div class="pc back sm static"></div><span id="ydn"></span></div></div><div class="dchain" id="ch"></div><div class="dhand" id="hd"></div><div class="row hide" id="sd"><button class="btn" id="sl">⬅ سمت چپ</button><button class="btn" id="sr">سمت راست ➡</button></div><button class="btn hide" id="nx">دست بعدی</button><button class="btn hide" id="ag">بازی جدید</button>';
+  const q = x => st.querySelector(x), myTurn = s.phase === 'play' && s.turn === me;
+  q('#inf').textContent = 'دست ' + s.round + ' | امتیاز: تو ' + s.score[me] + ' - ' + s.score[1 - me] + ' ' + opp + ' (تا ' + s.target + ')';
+  q('#ydn').textContent = s.yard;
+  const oc = q('#oc');
+  oc.innerHTML = '<span>' + opp + ': ' + s.oppCount + ' مهره</span>';
+  const fan = document.createElement('div');
+  fan.className = 'fan';
+  for (let i = 0; i < s.oppCount; i++) { const b = document.createElement('div'); b.className = 'dm bk'; fan.appendChild(b); }
+  oc.appendChild(fan);
+  let m = s.phase === 'play' ? (myTurn ? 'نوبت توئه 🁣' : 'نوبت ' + opp + '...') : '';
+  if (s.note && s.phase === 'play') m = (s.note.s === me ? 'تو ' : opp + ' ') + (s.note.pass ? 'حرکتی نداشت و رد شد. ' : s.note.drew + ' مهره از انبار کشید. ') + m;
+  if (s.phase !== 'play') {
+    const r = s.res;
+    m = r.winner < 0 ? 'دست مساوی شد' : (r.winner === me ? 'این دست رو بردی! +' : opp + ' این دست رو برد +') + r.pts + (r.blocked ? ' (بن‌بست)' : '');
+    if (s.phase === 'over') m += ' — ' + (s.w === me ? 'تو برنده‌ی بازی شدی! 🎉' : opp + ' برنده‌ی بازی شد 😅');
+  }
+  q('#m').textContent = m;
+  // زنجیر وسط میز: مهره‌ی جدید از سمت کسی که بازی کرده میاد
+  const had = ctx.ch || new Set(), iMoved = s.hand.length < (ctx.hn === undefined ? 99 : ctx.hn), newEls = [];
+  s.chain.forEach(c => {
+    const e = domEl(c.a, c.b, c.a === c.b);
+    if (!had.has(c.id)) newEls.push(e);
+    q('#ch').appendChild(e);
+  });
+  if (!s.chain.length) q('#ch').textContent = 'اولین مهره رو بذار';
+  newEls.forEach(e => { e.classList.add('pop'); flyIn(e, iMoved ? q('#hd') : q('#oc'), {ms: 520, rot: 0}); });
+  ctx.ch = new Set(s.chain.map(c => c.id));
+  // دست من
+  const L = s.chain.length ? s.chain[0].a : null, R = s.chain.length ? s.chain[s.chain.length - 1].b : null;
+  const sides = id => {
+    const [a, b] = DM[id], o = [];
+    if (L === null) return ['R'];
+    if (a === L || b === L) o.push('L');
+    if (a === R || b === R) o.push('R');
+    return o;
+  };
+  const hand = s.hand.slice().sort((x, y) => DM[y][0] + DM[y][1] - DM[x][0] - DM[x][1]), prevHand = ctx.hs || new Set(), fresh = ctx.rd !== s.round;
+  hand.forEach((id, i) => {
+    const ok = myTurn && sides(id).length > 0, e = domEl(DM[id][0], DM[id][1], true);
+    e.classList.add(myTurn ? (ok ? 'ok' : 'no') : 'idle');
+    if (ctx.pick === id) e.classList.add('sel');
+    e.onclick = () => {
+      if (!ok) return;
+      haptic('light');
+      const o = sides(id);
+      if (o.length === 1) { ctx.pick = null; send({t: id, side: o[0]}); return; }
+      ctx.pick = id; q('#sd').classList.remove('hide');
+      q('#sl').onclick = () => { ctx.pick = null; send({t: id, side: 'L'}); };
+      q('#sr').onclick = () => { ctx.pick = null; send({t: id, side: 'R'}); };
+    };
+    q('#hd').appendChild(e);
+    if (fresh) flyIn(e, q('#yd'), {delay: i * 70, ms: 450, rot: -8});
+    else if (!prevHand.has(id)) flyIn(e, q('#yd'), {ms: 520});      // مهره‌ی کشیده‌شده از انبار
+  });
+  ctx.hs = new Set(s.hand); ctx.hn = s.hand.length; ctx.rd = s.round;
+  if (!(myTurn && ctx.pick !== null && ctx.pick !== undefined && s.hand.includes(ctx.pick))) ctx.pick = null;
+  if (s.phase !== 'play' && s.opp) {
+    oc.innerHTML = '<span>' + opp + ' این مهره‌ها رو داشت:</span>';
+    const row = document.createElement('div'); row.className = 'dhand';
+    s.opp.forEach(id => row.appendChild(domEl(DM[id][0], DM[id][1], true)));
+    oc.appendChild(row);
+  }
+  if (s.phase === 'result') { q('#nx').classList.remove('hide'); q('#nx').onclick = () => send({next: true}); }
+  if (myTurn && !ctx.mt) haptic('light');
+  ctx.mt = myTurn;
+  endFx(ctx, s.w === null ? null : s.w === me ? 1 : -1);
+  if (s.phase === 'over') { q('#ag').classList.remove('hide'); q('#ag').onclick = again; }
+}};
+
+/* ---------- پاسور ۱۱ تایی ---------- */
+const pr = c => c % 13 + 2, pvc = c => pr(c) === 14 ? 1 : (pr(c) <= 10 ? pr(c) : 0), pnum = c => pr(c) <= 10 || pr(c) === 14;
+function pTakesC(tb, c) {
+  const r = pr(c);
+  if (r === 11) { const t = tb.filter(x => pnum(x) || pr(x) === 11); return t.length ? [t] : []; }
+  if (r === 12 || r === 13) return tb.filter(x => pr(x) === r).map(x => [x]);
+  const num = tb.filter(pnum), need = 11 - pvc(c), out = [];
+  (function go(i, sum, pick) {
+    if (sum === need) { out.push(pick.slice()); return; }
+    if (sum > need) return;
+    for (let j = i; j < num.length; j++) { pick.push(num[j]); go(j + 1, sum + pvc(num[j]), pick); pick.pop(); }
+  })(0, 0, []);
+  return out;
+}
+window.pasurMp = {bots: true, render(st, v, send, again, ctx) {
+  const s = v.state, me = v.you, opp = esc(v.players[1 - me] || 'حریف'), ct = c => (HRK[hr(c)] || hr(c)) + HS[hs(c)];
+  st.innerHTML = '<div class="hk" id="info"></div><div class="msg" id="m"></div>' +
+    '<div class="pl-row"><div class="pl" id="po"><div class="pc back sm static"></div><span id="pon"></span></div><div class="oppbox" id="oc"></div><div class="pl" id="dk"><div class="pc back sm static"></div><span id="dkn"></span></div></div>' +
+    '<div class="tbl" id="tb"></div><div class="hk" id="lm"></div>' +
+    '<div class="pl-row"><div class="pl" id="pm"><div class="pc back sm static"></div><span id="pmn"></span></div></div>' +
+    '<div class="hand hk2" id="hd"></div><div class="row hide" id="act"><button class="btn" id="cap">✦ گرفتن کارت‌ها</button><button class="btn" id="put">↗ گذاشتن روی میز</button></div><div id="sm"></div><button class="btn hide" id="nx">دست بعدی</button><button class="btn hide" id="ag">بازی جدید</button>';
+  const q = x => st.querySelector(x), myTurn = s.phase === 'play' && s.turn === me;
+  const key = s.round + ':' + s.hand.length + ':' + s.table.length + ':' + s.turn;
+  if (ctx.pk !== key) { ctx.pk = key; ctx.hc = null; ctx.tk = []; }
+  q('#info').className = 'game-hud'; q('#info').innerHTML = '<span class="hud-score">امتیاز تو ' + s.score[me] + ' ـ ' + opp + ' ' + s.score[1 - me] + '</span><span class="hud-detail">دست ' + s.round + ' | سور ' + s.surs[0] + ' ـ ' + s.surs[1] + ' | تا ' + s.target + '</span>';
+  q('#pon').textContent = s.piles[1]; q('#pmn').textContent = s.piles[0]; q('#dkn').textContent = s.deck;
+  let m = s.phase === 'play' ? (s.turn === -1 ? 'ببین چی گرفته می‌شه...' : myTurn ? 'نوبت توئه 🎴' : 'نوبت ' + opp + '...') : '';
+  if (s.lastDeal && s.phase === 'play') m += ' (دست آخر: سور نداره)';
+  if (s.phase === 'over') m = s.w === me ? 'تو برنده‌ی بازی شدی! 🎉' : opp + ' برنده‌ی بازی شد 😅';
+  else if (s.phase === 'result') m = 'دست تموم شد، امتیازها:';
+  q('#m').innerHTML = m;
+  const oc = q('#oc');
+  oc.innerHTML = '<span>' + opp + '</span>';
+  oc.appendChild(backs(s.oppCount, false));
+  // میز
+  const hint = new Set(), opts = ctx.hc !== null && ctx.hc !== undefined ? pTakesC(s.table, ctx.hc) : [];
+  opts.forEach(o => o.forEach(x => hint.add(x)));
+  if (ctx.hc !== null && ctx.hc !== undefined && pr(ctx.hc) === 11 && opts.length && !ctx.tk.length) ctx.tk = opts[0].slice();
+  const prevTb = ctx.tb || new Set(), newEls = [];
+  s.table.forEach(c => {
+    const e = hCard(c, 'hc' + (ctx.tk.includes(c) ? ' sel' : hint.has(c) ? ' hint' : '') + (s.hl.includes(c) ? ' hl' : ''));
+    e.onclick = () => {
+      if (!myTurn || ctx.hc === null || ctx.hc === undefined || pr(ctx.hc) === 11) return;
+      haptic('light');
+      ctx.tk = ctx.tk.includes(c) ? ctx.tk.filter(x => x !== c) : (pr(ctx.hc) === 12 || pr(ctx.hc) === 13 ? [c] : ctx.tk.concat([c]));
+      window.pasurMp.render(st, v, send, again, ctx);
+    };
+    q('#tb').appendChild(e);
+    if (!prevTb.has(c)) newEls.push(e);
+  });
+  if (!s.table.length) q('#tb').innerHTML = '<span style="color:#cfe8df">میز خالیه</span>';
+  if (s.last) {
+    const who = s.last.seat === me ? 'تو' : opp;
+    q('#lm').innerHTML = who + ': ' + ct(s.last.c) + (s.last.take.length ? ' ← گرفت ' + s.last.take.map(ct).join(' ') + (s.last.sur ? ' — سور! ⭐' : '') : ' روی میز گذاشت');
+  }
+  // دست من
+  const hand = sortHandCards(s.hand);
+  const fresh = ctx.rd !== s.round, hn = ctx.hn || 0, dealt = fresh || s.hand.length > hn;
+  ctx.hn = s.hand.length;
+  hand.forEach((c, i) => {
+    const e = hCard(c, 'hc' + (myTurn ? ' ok' : '') + (ctx.hc === c ? ' sel' : ''));
+    if (myTurn) e.onclick = () => { haptic('light'); ctx.hc = ctx.hc === c ? null : c; ctx.tk = []; window.pasurMp.render(st, v, send, again, ctx); };
+    q('#hd').appendChild(e);
+    if (dealt) flyIn(e, q('#dk'), {delay: i * 70, ms: 450, rot: -8});
+  });
+  if (dealt) oc.querySelectorAll('.pc').forEach((e, i) => flyIn(e, q('#dk'), {delay: i * 60, ms: 420, rot: 0}));
+  // انیمیشن‌ها: کارت‌های گرفته‌شده به سمت پشته‌ی گیرنده جمع می‌شن
+  if (ctx.pg && !s.hl.length && s.last) {
+    sweepTo(ctx.pg, s.last.seat === me ? q('#pm') : q('#po'), {ms: 700});
+    if (s.last.sur) { popText('سور! ⭐'); haptic('win'); }
+  }
+  ctx.pg = s.hl.length ? ghosts([...q('#tb').querySelectorAll('.hl')]) : null;
+  newEls.forEach((e, i) => flyIn(e, fresh ? q('#dk') : (s.last && s.last.seat === me ? q('#hd') : q('#oc')), {delay: fresh ? i * 90 : 0, ms: 520}));
+  ctx.tb = new Set(s.table);
+  ctx.rd = s.round;
+  // دکمه‌ها
+  if (myTurn && ctx.hc !== null && ctx.hc !== undefined) {
+    q('#act').classList.remove('hide');
+    const key2 = a => a.slice().sort((x, y) => x - y).join(','), k = key2(ctx.tk);
+    q('#cap').disabled = !(ctx.tk.length && opts.some(o => key2(o) === k));
+    q('#cap').onclick = () => { const c = ctx.hc, t = ctx.tk.slice(); ctx.hc = null; ctx.tk = []; send({c, take: t}); };
+    q('#put').disabled = opts.length > 0;
+    q('#put').onclick = () => { if (opts.length) return; const c = ctx.hc; ctx.hc = null; ctx.tk = []; send({c, take: []}); };
+  }
+  // خلاصه‌ی امتیاز دست
+  if (s.res) {
+    const r = s.res.br, row = (n, a, b) => '<tr><td>' + n + '</td><td>' + a + '</td><td>' + b + '</td></tr>';
+    q('#sm').innerHTML = '<table class="sum">' + row('', 'تو', opp) + row('گشنیز (۷+ = ۷ امتیاز)', r[me].nClubs + ' → ' + r[me].clubs, r[1 - me].nClubs + ' → ' + r[1 - me].clubs) +
+      row('۱۰ خشت (۳)', r[me].tenD, r[1 - me].tenD) + row('۲ گشنیز (۲)', r[me].twoC, r[1 - me].twoC) + row('آس‌ها', r[me].aces, r[1 - me].aces) +
+      row('سرباز‌ها', r[me].jacks, r[1 - me].jacks) + row('سور (خنثی‌شده)', r[me].surs + ' → ' + r[me].sur, r[1 - me].surs + ' → ' + r[1 - me].sur) +
+      row('<b>جمع</b>', '<b>' + r[me].total + '</b>', '<b>' + r[1 - me].total + '</b>') + '</table>';
+  }
+  if (s.phase === 'result') { q('#nx').classList.remove('hide'); q('#nx').onclick = () => send({next: true}); }
+  if (myTurn && !ctx.mt) haptic('light');
+  ctx.mt = myTurn;
+  endFx(ctx, s.w === null ? null : s.w === me ? 1 : -1);
+  if (s.phase === 'over') { q('#ag').classList.remove('hide'); q('#ag').onclick = again; }
+}};
+
+games.find(g => g.id === 'nard').mp = nardMp;
+games.find(g => g.id === 'hokm').mp = true;
+games.find(g => g.id === 'sholam').mp = sholamMp;
+games.find(g => g.id === 'dom').mp = domMp;
+games.find(g => g.id === 'hokm2').mp = true;
+games.find(g => g.id === 'pasur').mp = window.pasurMp;
+games.find(g => g.id === 'rps').mp = rpsMp;
+games.find(g => g.id === 'guess').mp = guessMp;
+games.find(g => g.id === 'tap').mp = tapMp;
+
+// Register all remaining games through the legacy adapter. XO is deliberately excluded.
+Core.GameBootstrap.initializeLegacy(games.filter(g => g.id !== 'xo' && g.id !== 'mem' && g.id !== 'snake' && g.id !== 'g2048' && g.id !== 'rps' && g.id !== 'bj' && g.id !== 'hokm' && g.id !== 'hokm2'));
+games.find(g => g.id === 'mem').mp = true;
+Core.GameRegistry.register({
+  id: 'hokm',
+  name: 'حکم چهار نفره',
+  description: 'بازی تیمی چهار نفره با ربات و اتاق آنلاین',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'multi',
+  entry: 'games/hokm/index.js',
+  enabled: true,
+  capabilities: {multiplayer: true, bots: true, onlineRooms: true},
+  metadata: {styles: ['games/hokm/style.css']}
+});
+
+
+Core.GameRegistry.register({
+  id: 'hokm2',
+  name: 'حکم دونفره',
+  description: 'حکم یک‌به‌یک با حریف آنلاین یا ربات',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'multi',
+  entry: 'games/hokm2/index.js',
+  enabled: true,
+  capabilities: {multiplayer: true, bots: true, onlineRooms: true},
+  metadata: {styles: ['games/hokm2/style.css']}
+});
+
+Core.GameRegistry.register({
+  id: 'memory',
+  name: 'حافظه',
+  description: 'پیدا کردن جفت کارت‌ها؛ تک‌نفره و دونفره آنلاین',
+  emoji: '🧠',
+  category: 'multi',
+  version: '1.0.1',
+  type: 'module',
+  mode: 'both',
+  entry: 'games/memory/index.js',
+  enabled: true,
+  capabilities: {multiplayer: true, bots: false, onlineRooms: true},
+  metadata: {emoji: '🧠', color: 'var(--c2)', styles: []}
+});
+
+Core.GameRegistry.register({
+  id: 'snake',
+  name: 'مار',
+  description: 'بازی مار تک‌نفره با کنترل لمسی و سرعت قابل تنظیم',
+  emoji: '🐍',
+  category: 'single',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'single',
+  entry: 'games/snake/index.js',
+  enabled: true,
+  capabilities: {multiplayer: false, bots: false, onlineRooms: false},
+  metadata: {emoji: '🐍', color: 'var(--c3)', styles: []}
+});
+
+Core.GameRegistry.register({
+  id: 'g2048',
+  name: '۲۰۴۸',
+  description: 'بازی پازلی تک‌نفره با کنترل لمسی و ذخیره خودکار',
+  emoji: '🔢',
+  category: 'single',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'single',
+  entry: 'games/g2048/index.js',
+  enabled: true,
+  capabilities: {multiplayer: false, bots: false, onlineRooms: false},
+  metadata: {emoji: '🔢', color: 'var(--c5)', styles: []}
+});
+
+Core.GameRegistry.register({
+  id: 'rps',
+  name: 'سنگ‌کاغذقیچی',
+  description: 'بازی سریع و واکنش‌محور با ربات یا حریف آنلاین',
+  emoji: '✌️',
+  category: 'multi',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'both',
+  entry: 'games/rps/index.js',
+  enabled: true,
+  capabilities: {multiplayer: true, bots: true, onlineRooms: true},
+  metadata: {emoji: '✌️', color: 'var(--c6)', styles: []}
+});
+
+Core.GameRegistry.register({
+  id: 'xo',
+  name: 'دوز',
+  description: 'بازی دوز؛ تک‌نفره با ربات و دونفره آنلاین',
+  emoji: '❌',
+  category: 'multi',
+  version: '1.0.3',
+  type: 'module',
+  mode: 'both',
+  entry: 'games/xo/index.js',
+  enabled: true,
+  capabilities: {
+    multiplayer: true,
+    bots: false,
+    onlineRooms: true
+  },
+  metadata: {
+    emoji: '❌',
+    color: 'var(--c1)',
+    styles: []
+  }
+});
+
+// The home renderer uses this marker to show XO's online availability.
+games.find(g => g.id === 'xo').mp = true;
+renderHome();
+
+/* ---------- فروشگاه، سکه، پریمیوم، جایزه‌ها ---------- */
+let SH = null;
+const PREV = {th_default: ['#1d3558', '#2b4a77'], th_ocean: ['#14506f', '#1d7a96'], th_sunset: ['#6b2e4f', '#a8443f'], th_neon: ['#2a0f5c', '#00a6a6'],
+  th_royal: ['#4b2e83', '#7b52c7'], th_gold: ['#6b5518', '#b8932f'], cb_default: ['#22406a', '#2d5189'], cb_stripes: ['#7a3b2e', '#a65a45'],
+  cb_royal: ['#4b2e83', '#7b52c7'], cb_gold: ['#7c6420', '#d9b24a']};
+function applyLook() {
+  if (!SH) return;
+  document.body.dataset.th = SH.theme.slice(3);
+  document.body.dataset.cb = SH.back.slice(3);
+}
+function loadShop(cb) {
+  if (!getTelegramInitData()) { if (cb) cb(); return; }
+  api('/shop/state', {}).then(d => { if (d && !d.error && d.catalog) { SH = d; applyLook(); renderChip(); } if (cb) cb(); }).catch(() => { if (cb) cb(); });
+}
+function renderEvent() {
+  const box = $('#evt');
+  box.innerHTML = '';
+  const e = SH && SH.event;
+  if (!e || e.state === 'over') return;
+  const d = document.createElement('div');
+  d.className = 'evt';
+  d.innerHTML = '<b>🏆 ' + esc(e.title) + '</b><br>' + (e.sponsor ? 'حمایت‌شده توسط ' + esc(e.sponsor) + '<br>' : '') + (e.prize ? '🎁 جایزه: ' + esc(e.prize) + '<br>' : '') +
+    '<span style="font-size:12px;color:var(--mute)">' + esc(e.from) + ' تا ' + esc(e.to) + (e.state === 'soon' ? ' (به‌زودی)' : '') + '</span>';
+  const b = document.createElement('button');
+  b.className = 'btn'; b.style.marginTop = '8px'; b.textContent = 'جدول تورنمنت'; b.onclick = () => openLb('event');
+  d.appendChild(b);
+  box.appendChild(d);
+}
+function openShop() {
+  if (clean) clean();
+  clean = null;
+  $('#home').classList.add('hide'); $('#lb').classList.add('hide'); $('#play').classList.add('hide');
+  $('#shop').classList.remove('hide'); enter($('#shop'));
+  if (tg) tg.BackButton.show();
+  $('#shopBody').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+  loadShop(renderShop);
+}
+function renderShop() {
+  const body = $('#shopBody');
+  if (!SH) { body.innerHTML = '<div class="empty">فروشگاه فقط داخل تلگرام و با اتصال به سرور کار می‌کنه.</div>'; return; }
+  body.innerHTML = '';
+  $('#coins').textContent = 'موجودی: ' + Number(SH.coins).toLocaleString('fa-IR');
+  const add = (tag, cls, html, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; (parent || body).appendChild(e); return e; };
+  const after = d => { if (d && d.error) toast(d.error); else if (d && d.state) { SH = d.state; applyLook(); } renderShop(); };
+
+  add('div', 'sec', '🎁 جایزه‌ها');
+  const g = add('div', 'gifts');
+  const daily = add('button', 'btn', '🎁 جایزه‌ی روزانه (+' + SH.daily.amount.toLocaleString('fa-IR') + ' موجودی)', g);
+  daily.disabled = !SH.daily.ready;
+  if (!SH.daily.ready) daily.textContent = '🎁 جایزه‌ی امروز رو گرفتی';
+  daily.onclick = () => { haptic('medium'); api('/daily', {}).then(d => { if (!d.error) celebrate(); after(d); }).catch(() => apiErr()); };
+  if (AD_BLOCK_ID && SH.ads.left > 0) {
+    const ad = add('button', 'btn', '📺 تماشای تبلیغ (+' + SH.ads.reward.toLocaleString('fa-IR') + ' موجودی) — ' + SH.ads.left + ' بار مونده', g);
+    ad.onclick = showAd;
+  }
+  const inv = add('button', 'btn', '👥 دعوت دوستان (+' + SH.refReward.toLocaleString('fa-IR') + ' موجودی برای هر دو) — ' + SH.refs + ' دعوت تا الان', g);
+  inv.onclick = () => {
+    const link = APP_LINK + '?startapp=ref_' + SH.uid;
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('بیا با هم بازی کنیم و موجودی بگیر! 🎮');
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+  };
+
+  add('div', 'sec', '💎 پریمیوم و 👑 VIP');
+  const dt = t => new Date(t * 1000).toLocaleDateString('fa-IR');
+  if (SH.vip) add('div', 'item on', '👑 VIP فعاله تا ' + dt(SH.vipUntil) + '<br>همه‌ی امکانات پریمیوم + تاج 👑 + ورود ویژه + آیتم‌های اختصاصی');
+  else if (SH.premium) add('div', 'item on', '💎 پریمیوم فعاله تا ' + dt(SH.premiumUntil));
+  if (!SH.premium) {
+    const it = add('div', 'item', '💎 <b>پریمیوم</b><br>بدون تبلیغ • پیام خصوصی • نشان 💎 و ورود ویژه • جایزه‌ی روزانه ۲ برابر • تم و پشت‌کارت طلایی<br>ماهانه ' + SH.premiumStars + ' ⭐');
+    it.appendChild(Object.assign(document.createElement('button'), {className: 'btn', textContent: '⭐ اشتراک پریمیوم', onclick: () => buyItem('premium')}));
+  }
+  if (!SH.vip) {
+    const it = add('div', 'item', '👑 <b>VIP</b><br>همه‌ی امکانات پریمیوم + تاج 👑 با ورود طلایی • جایزه‌ی روزانه ۴ برابر • تم و پشت‌کارت اختصاصی VIP<br>ماهانه ' + SH.vipStars + ' ⭐');
+    it.appendChild(Object.assign(document.createElement('button'), {className: 'btn', textContent: '👑 اشتراک VIP', onclick: () => buyItem('vip')}));
+  }
+
+  [['theme', '🎨 تم‌ها'], ['back', '🃏 پشت کارت‌ها']].forEach(([kind, title]) => {
+    add('div', 'sec', title);
+    const grid = add('div', 'items');
+    SH.catalog.filter(c => c.kind === kind).forEach(c => {
+      const have = SH.owned.includes(c.id), eq = (kind === 'theme' ? SH.theme : SH.back) === c.id;
+      const card = add('div', 'item' + (eq ? ' on' : ''), '', grid);
+      const pv = PREV[c.id] || ['#333', '#555'];
+      card.innerHTML = '<div class="sw"><i style="background:' + pv[0] + '"></i><i style="background:' + pv[1] + '"></i></div><b>' + esc(c.name) + '</b>';
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      if (eq) { btn.textContent = '✓ فعاله'; btn.disabled = true; }
+      else if (have) { btn.textContent = 'فعال کن'; btn.onclick = () => api('/shop/equip', {item: c.id}).then(after).catch(() => apiErr()); }
+      else if (c.vip) { btn.textContent = '👑 فقط VIP'; btn.disabled = true; }
+      else if (c.premium) { btn.textContent = '💎 فقط پریمیوم'; btn.disabled = true; }
+      else if (c.coins) { btn.textContent = '🪙 ' + Number(c.coins).toLocaleString('fa-IR'); btn.onclick = () => buyItem(c.id); }
+      else { btn.textContent = '⭐ ' + c.stars; btn.onclick = () => buyItem(c.id); }
+      card.appendChild(btn);
+    });
+  });
+}
+function buyItem(id) {
+  haptic('light');
+  api('/shop/buy', {item: id}).then(d => {
+    if (d.error) return toast(d.error);
+    if (d.link) {
+      if (!(tg && tg.openInvoice)) return toast('پرداخت فقط داخل تلگرام ممکنه');
+      tg.openInvoice(d.link, st => {
+        if (st === 'paid') { haptic('win'); celebrate(); setTimeout(() => { loadShop(renderShop); loadMe(); }, 1500); setTimeout(() => { loadShop(renderShop); loadMe(); }, 5000); }
+      });
+    } else if (d.state) { SH = d.state; applyLook(); renderShop(); haptic('win'); }
+  }).catch(() => apiErr());
+}
+let adCtl = null;
+function showAd() {
+  if (!AD_BLOCK_ID || !window.Adsgram) return toast('تبلیغ الان در دسترس نیست');
+  adCtl = adCtl || window.Adsgram.init({blockId: AD_BLOCK_ID});
+  adCtl.show().then(() => api('/ad/reward', {}).then(d => { if (d.error) toast(d.error); else if (d.state) { SH = d.state; renderShop(); haptic('win'); } }))
+    .catch(() => toast('تبلیغ کامل نشد، جایزه‌ای داده نمی‌شه'));
+}
+$('#shopBtn').onclick = openShop;
+$('#shopBack').onclick = home;
+
+/* ---------- پروفایل، اتاق انتظار، چت، بنر، ورود ویژه، مدیریت ---------- */
+const bdg = t => t === 2 ? ' 👑' : t === 1 ? ' 💎' : '';
+const tcls = t => t === 2 ? 't2' : t === 1 ? 't1' : '';
+const gname = id => (games.find(g => g.id === id) || {name: id}).name;
+const SCREENS = ['home', 'play', 'lb', 'shop', 'wallet', 'lobby', 'chat', 'profile', 'admin'];
+function hideAll() { SCREENS.forEach(x => $('#' + x).classList.add('hide')); }
+function openScreen(id, stop) {
+  if (clean) clean();
+  clean = stop || null;
+  hideAll();
+  $('#' + id).classList.remove('hide'); enter($('#' + id));
+  if (tg) tg.BackButton.show();
+}
+function mk(tag, cls, html, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html) e.innerHTML = html;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function renderChip() {
+  const c = $('#uchip');
+  if (!c) return;
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  const name = ME ? ME.display : (u ? u.first_name : 'مهمان'), tier = ME ? ME.tier : 0, coins = SH ? SH.coins : (ME ? ME.coins : null);
+  c.innerHTML = '<div class="av ' + tcls(tier) + '"></div><div><b></b><small></small></div>';
+  c.querySelector('.av').textContent = initial(name);
+  c.querySelector('b').textContent = name + bdg(tier);
+  c.querySelector('small').textContent = coins === null ? '' : 'موجودی: ' + Number(coins).toLocaleString('fa-IR');
+  c.onclick = () => openProfile();
+}
+function loadMe(cb) {
+  if (!getTelegramInitData()) { if (cb) cb(); return; }
+  api('/profile/me', {}).then(d => { if (d && !d.error) { ME = d; $('#admBtn').classList.toggle('hide', !d.admin); renderChip(); } if (cb) cb(); }).catch(() => { if (cb) cb(); });
+}
+function loadConfig() { api('/config').then(d => { if (d && d.disabled) { CONFIG = d; renderHome(); } }).catch(() => {}); }
+function loadBanners() {
+  if (!getTelegramInitData()) return Promise.resolve([]);
+  return api('/banners', {}).then(d => {
+    BANNERS = (d && d.banners) || [];
+    if (!$('#home').classList.contains('hide')) startBanner($('#adtopHome'), 'home', 'top');
+    if (!$('#play').classList.contains('hide') && cur) startBanner($('#adtop'), cur.id, 'top');
+    if (!$('#lobby').classList.contains('hide')) startBanners('lobby', 'adtopLobby', 'adbar2');
+    return BANNERS;
+  }).catch(() => BANNERS);
+}
+
+/* بنر تبلیغاتی داخل بازی‌ها */
+const BN_BOXES = ['adtopHome', 'adtop', 'adbar', 'adtopLobby', 'adbar2'];
+function stopBanners() { BN_BOXES.forEach(id => { const b = $('#' + id); if (b && b._t) { clearInterval(b._t); b._t = null; } }); }
+function startBanner(box, gid, slot) {
+  if (box._t) { clearInterval(box._t); box._t = null; }
+  box.innerHTML = ''; box.classList.remove('ph', 'reserve'); box.classList.add('hide');
+  const list = BANNERS.filter(b => {
+    const g = String(b.games || '*').split(',').map(x => x.trim());
+    const sl = String(b.slot || 'both').split(',').map(x => x.trim());
+    return (g.includes('*') || g.includes(gid)) && (sl.includes('both') || sl.includes(slot));
+  });
+  if (!list.length) {
+    if (slot === 'top') {
+      box.classList.remove('hide'); box.classList.add('reserve');
+      if (ME && ME.admin) { box.classList.add('ph'); box.textContent = '📢 جایگاه آماده‌ی نمایش بنر یا متن تبلیغ'; }
+    }
+    return;
+  }
+  let i = 0;
+  const show = () => {
+    const b = list[i++ % list.length];
+    box.classList.remove('hide', 'reserve', 'ph'); box.innerHTML = '';
+    const el = mk('div', 'bn pop', '', box);
+    if (b.img) { const im = mk('img', '', '', el); im.src = b.img; im.alt = b.title || ''; el.style.padding = '0'; }
+    else { el.style.background = b.color || '#2b1d55'; const w = mk('div', '', '<b></b><div class="s"></div>', el); w.querySelector('b').textContent = b.title || ''; w.querySelector('.s').textContent = b.sub || ''; }
+    mk('span', 'adtag', 'تبلیغ', el);
+    el.onclick = () => { api('/banner/hit', {id: b.id, kind: 'click'}).catch(() => {}); if (b.link) { if (tg && tg.openLink) tg.openLink(b.link); else window.open(b.link, '_blank'); } };
+    if (!bnSeen.has(b.id)) { bnSeen.add(b.id); api('/banner/hit', {id: b.id, kind: 'view'}).catch(() => {}); }
+  };
+  show();
+  if (list.length > 1) box._t = setInterval(show, 12000);
+}
+function startBanners(gid, topId, bottomId) {
+  if (topId) startBanner($('#' + topId), gid, 'top');
+  if (bottomId) startBanner($('#' + bottomId), gid, 'bottom');
+}
+
+/* ورود ویژه‌ی پریمیوم و VIP */
+function entrance(name, tier) {
+  if (!tier || reduceMotion()) return;
+  const d = mk('div', 'ent t' + tier, '<div class="ent-in"><span class="ent-ic">' + (tier === 2 ? '👑' : '💎') + '</span><b></b><small>' + (tier === 2 ? 'VIP وارد شد' : 'پریمیوم وارد شد') + '</small></div>');
+  d.querySelector('b').textContent = name;
+  document.body.appendChild(d);
+  const sy = tier === 2 ? ['✨', '⭐', '👑', '💛'] : ['✨', '💎', '💙'], n = tier === 2 ? 18 : 9;
+  for (let i = 0; i < n; i++) {
+    const e = mk('span', 'spk', sy[i % sy.length]);
+    e.style.cssText = 'left:' + (30 + Math.random() * 40) + '%;top:' + (18 + Math.random() * 10) + '%;--dx:' + ((Math.random() - .5) * 260) + 'px;--dy:' + (Math.random() * 140 - 20) + 'px;animation-delay:' + Math.random() * .5 + 's';
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 2700);
+  }
+  haptic(tier === 2 ? 'win' : 'medium');
+  setTimeout(() => d.remove(), 2800);
+}
+
+/* اتاق انتظار */
+let lobT = null, lobSel = 'xo';
+function openLobby() {
+  openScreen('lobby', () => { clearInterval(lobT); });
+  $('#lobBody').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+  startBanners('lobby', 'adtopLobby', 'adbar2');
+  lobLoad();
+  lobT = setInterval(lobLoad, 4000);
+}
+function lobLoad() { api('/lobby/list', {}).then(d => { if (d && !d.error) lobRender(d); }).catch(() => {}); }
+function lobRender(d) {
+  const b = $('#lobBody');
+  if (!b) return;
+  b.innerHTML = '';
+  mk('div', 'hk', '🟢 آنلاین الان: ' + d.count + ' نفر', b);
+  // خودم منتظر می‌شم
+  const mine = d.waiting.find(w => w.mine);
+  const hostRow = mk('div', 'chatin', '', b), sel = mk('select', 'sel2', '', hostRow);
+  games.filter(g => g.mp && !CONFIG.disabled.includes(g.id)).forEach(g => { const o = mk('option', '', '', sel); o.value = g.id; o.textContent = g.emoji + ' ' + g.name; if (g.id === lobSel) o.selected = true; });
+  sel.onchange = () => { lobSel = sel.value; };
+  const hb = mk('button', 'btn', '⏳ من منتظر حریفم', hostRow);
+  hb.onclick = () => { haptic('light'); api('/lobby/host', {game: lobSel}).then(gotRoom).catch(() => apiErr()); };
+  if (mine) mk('div', 'hk', 'اتاق خودت هنوز منتظره، از لیست پایین واردش شو', b);
+  mk('div', 'sec', '🎮 منتظر حریف', b);
+  if (!d.waiting.length) mk('div', 'empty', 'الان کسی منتظر نیست. «من منتظر حریفم» رو بزن تا بقیه ببینن.', b);
+  d.waiting.forEach(w => {
+    const r = mk('div', 'lrow', '', b);
+    mk('div', 'nm2 ' + tcls(w.tier), esc(gname(w.game)) + ' — ' + esc(w.host) + bdg(w.tier) + ' <span class="dot2"></span>', r);
+    mk('span', 'hk', w.players + '/' + w.max, r);
+    const bt = mk('button', 'btn', w.mine ? 'ورود' : 'بپیوند', r);
+    bt.onclick = () => { haptic('light'); api('/room/join', {code: w.code}).then(gotRoom).catch(() => apiErr()); };
+  });
+  mk('div', 'sec', '👥 آنلاین‌ها', b);
+  d.online.forEach(u => {
+    const r = mk('div', 'lrow click', '<span class="dot2"></span><div class="nm2 ' + tcls(u.tier) + '">' + esc(u.name) + bdg(u.tier) + '</div>', b);
+    r.onclick = () => openProfile(u.id);
+  });
+}
+
+/* چت عمومی و خصوصی */
+let chT = null, chRoom = 'public', chAfter = 0;
+function chatTabs(body) {
+  const tabs = mk('div', 'tabs', '', body);
+  const a = mk('button', chRoom === 'public' ? 'on' : '', '🌍 عمومی', tabs), c = mk('button', chRoom !== 'public' ? 'on' : '', '🔒 خصوصی' + (ME && ME.tier ? '' : ' (پریمیوم)'), tabs);
+  a.onclick = () => openChat('public'); c.onclick = openInbox;
+}
+function openChat(room, title) {
+  chRoom = room || 'public'; chAfter = 0;
+  openScreen('chat', () => { clearInterval(chT); });
+  const body = $('#chatBody');
+  body.innerHTML = '';
+  chatTabs(body);
+  if (chRoom !== 'public') { const h = mk('div', 'hk', '💬 ' + esc(title || 'گفتگو'), body); const bk = mk('button', 'back', '← صندوق پیام‌ها', body); bk.onclick = openInbox; }
+  const box = mk('div', 'chatbox', '', body);
+  box.id = 'cbox';
+  const row = mk('div', 'chatin', '<input id="cin" class="inp" maxlength="300" placeholder="پیام..." style="width:auto;flex:1;text-align:right;direction:rtl;font-size:15px"><button class="btn" id="csend">ارسال</button>', body);
+  const send = () => {
+    const i = $('#cin'), text = i.value.trim();
+    if (!text) return;
+    i.value = '';
+    api('/chat/send', {room: chRoom, text, after: chAfter}).then(d => { if (d.error) { toast(d.error); i.value = text; return; } chAdd(d.msgs, d.me, true); haptic('light'); }).catch(() => apiErr());
+  };
+  $('#csend').onclick = send;
+  $('#cin').onkeydown = e => { if (e.key === 'Enter') send(); };
+  api(chRoom === 'public' ? '/chat/join' : '/chat/list', {room: chRoom, after: 0}).then(d => {
+    if (d.error) { toast(d.error); return; }
+    chAdd(d.msgs, d.me, false);
+    if (chRoom === 'public' && ME && ME.tier) entrance(ME.display || ME.name, ME.tier);
+  }).catch(() => apiErr());
+  chT = setInterval(() => { api('/chat/list', {room: chRoom, after: chAfter}).then(d => { if (d && d.msgs) chAdd(d.msgs, d.me, true); }).catch(() => {}); }, 3000);
+}
+function chAdd(msgs, myId, live) {
+  const box = $('#cbox');
+  if (!box) return;
+  const near = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+  msgs.forEach(m => {
+    if (m.id <= chAfter) return;
+    chAfter = m.id;
+    if (m.kind === 1) {
+      mk('div', 'cj ' + tcls(m.tier), (m.tier === 2 ? '👑 ' : '💎 ') + esc(m.name) + ' وارد چت شد', box);
+      if (live && m.uid !== myId) entrance(m.name, m.tier);
+      return;
+    }
+    const e = mk('div', 'cm ' + tcls(m.tier) + (m.uid === myId ? ' me' : ''), '', box);
+    const n = mk('div', 'cn ' + tcls(m.tier), esc(m.name) + bdg(m.tier), e);
+    n.onclick = () => openProfile(m.uid);
+    mk('div', 'ct', '', e).textContent = m.text;
+  });
+  if (near || !live) box.scrollTop = box.scrollHeight;
+}
+function openInbox() {
+  chRoom = 'inbox';
+  openScreen('chat', () => { clearInterval(chT); });
+  const body = $('#chatBody');
+  body.innerHTML = '';
+  chatTabs(body);
+  if (!(ME && ME.tier)) mk('div', 'ann', 'شروع پیام خصوصی مخصوص 💎 پریمیوم و 👑 VIP هست. ولی جواب دادن به پیام‌هایی که برات میاد رایگانه.', body);
+  const list = mk('div', '', '<div class="empty">در حال بارگذاری...</div>', body);
+  api('/chat/inbox', {}).then(d => {
+    list.innerHTML = '';
+    if (!d.inbox || !d.inbox.length) { mk('div', 'empty', 'هنوز گفتگوی خصوصی نداری. از پروفایل یه نفر «پیام خصوصی» رو بزن.', list); return; }
+    d.inbox.forEach(x => {
+      const r = mk('div', 'lrow click', '<div class="nm2 ' + tcls(x.tier) + '">' + esc(x.name) + bdg(x.tier) + '<div class="hk" style="text-align:right"></div></div>' + (x.unread ? '<span class="dot2"></span>' : ''), list);
+      r.querySelector('.hk').textContent = (x.mine ? 'تو: ' : '') + x.text.slice(0, 40);
+      r.onclick = () => openChat('dm:' + x.peer, x.name);
+    });
+  }).catch(() => apiErr());
+}
+
+/* ---------- موجودی عمومی گیمیتور و شارژ با Telegram Stars ---------- */
+function openWallet() {
+  if (!getTelegramInitData()) return toast('شارژ موجودی فقط داخل تلگرام در دسترس است');
+  if (clean) clean(); clean = null;
+  hideAll(); $('#wallet').classList.remove('hide'); enter($('#wallet'));
+  if (tg) tg.BackButton.show();
+  $('#walletBody').innerHTML = '<div class="empty">در حال دریافت اطلاعات موجودی...</div>';
+  loadWallet();
+}
+function loadWallet() {
+  return api('/wallet/state', {}).then(d => {
+    if (d.error) { $('#walletBody').innerHTML = '<div class="empty">' + esc(d.error) + '</div>'; return; }
+    renderWallet(d);
+  }).catch(() => apiErr());
+}
+function renderWallet(d) {
+  const body = $('#walletBody'); body.innerHTML = '';
+  $('#walletBalance').textContent = 'موجودی: ' + Number(d.balance || 0).toLocaleString('fa-IR');
+  const add = (tag, cls, html, parent) => { const e=document.createElement(tag); if(cls)e.className=cls; if(html)e.innerHTML=html; (parent||body).appendChild(e); return e; };
+  add('div','sec','افزایش موجودی با Telegram Stars');
+  add('div','hk','موجودی شارژشده در حساب گیمیتور ثبت می‌شود و برای قابلیت‌ها و بازی‌های پشتیبانی‌شده قابل استفاده است.');
+  const grid=add('div','items');
+  (d.packages||[]).forEach(pack => {
+    const card=add('div','item','<b>'+esc(pack.name)+'</b><div class="hk">'+Number(pack.amount).toLocaleString('fa-IR')+' موجودی</div><div class="hk">⭐ '+Number(pack.stars).toLocaleString('fa-IR')+' استارز</div>',grid);
+    const btn=add('button','btn','خرید بسته',card);
+    btn.onclick=()=>buyWalletPackage(pack.id,btn);
+  });
+  add('div','sec','🧾 سوابق شارژ');
+  if (!d.transactions || !d.transactions.length) add('div','empty','هنوز تراکنشی ثبت نشده است.');
+  else d.transactions.forEach(t=>add('div','kv','<span>+'+Number(t.amount).toLocaleString('fa-IR')+' موجودی</span><span>⭐ '+Number(t.stars).toLocaleString('fa-IR')+' · '+new Date(t.created_at*1000).toLocaleDateString('fa-IR')+'</span>'));
+}
+function buyWalletPackage(id, btn) {
+  if (btn) btn.disabled=true;
+  api('/wallet/buy',{package:id}).then(d=>{
+    if (d.error) { toast(d.error); if(btn)btn.disabled=false; return; }
+    if (!(tg && tg.openInvoice)) { toast('پرداخت فقط داخل تلگرام ممکن است'); if(btn)btn.disabled=false; return; }
+    tg.openInvoice(d.link, status=>{
+      if(status==='paid') { haptic('win'); celebrate(); setTimeout(loadWallet,1200); setTimeout(()=>{loadWallet();loadMe();},4000); }
+      else if(btn) btn.disabled=false;
+    });
+  }).catch(()=>{if(btn)btn.disabled=false;apiErr();});
+}
+$('#walletBack').onclick=()=>openProfile();
+
+/* پروفایل */
+const initial = n => (String(n || '?').trim()[0] || '?').toUpperCase();
+function openProfile(id) {
+  openScreen('profile', null);
+  const body = $('#profBody');
+  body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+  if (!id || (ME && id === ME.id)) api('/profile/me', {}).then(d => { if (d.error) return toast(d.error); ME = d; drawMe(body, d); }).catch(() => apiErr());
+  else api('/profile/view', {id}).then(d => { if (d.error) return toast(d.error); drawOther(body, d); }).catch(() => apiErr());
+}
+function statsBox(body, d) {
+  mk('div', 'sec', '🏅 بردهای آنلاین (' + (d.total || 0) + ')', body);
+  const ks = Object.keys(d.wins || {});
+  if (!ks.length) mk('div', 'hk', 'هنوز بردی ثبت نشده', body);
+  ks.forEach(k => mk('div', 'kv', '<span>' + esc(gname(k)) + '</span><span>' + d.wins[k] + '</span>', body));
+}
+function drawMe(body, d) {
+  body.innerHTML = '';
+  const c = mk('div', 'pcard', '', body);
+  mk('div', 'avatar ' + tcls(d.tier), esc(initial(d.display)), c);
+  mk('div', tcls(d.tier), '<b>' + esc(d.display) + bdg(d.tier) + '</b>', c);
+  mk('div', 'hk', 'آیدی تلگرام: <span style="user-select:text">' + d.id + '</span>', c);
+  mk('div', 'hk', d.tier === 2 ? '👑 VIP تا ' + new Date(d.vipUntil * 1000).toLocaleDateString('fa-IR') : d.tier === 1 ? '💎 پریمیوم تا ' + new Date(d.premiumUntil * 1000).toLocaleDateString('fa-IR') : 'حساب عادی', c);
+  mk('div', 'kv', '<span>موجودی</span><span>🪙 ' + Number(d.coins || 0).toLocaleString('fa-IR') + '</span>', c);
+  mk('div', 'kv', '<span>دوستای دعوت‌شده</span><span>' + d.refs + '</span>', c);
+  mk('div', 'kv', '<span>عضویت از</span><span>' + new Date(d.joined * 1000).toLocaleDateString('fa-IR') + '</span>', c);
+  mk('div', 'sec', '✏️ نیک‌نیم', body);
+  const f = mk('div', 'fld', '<input id="nk" class="inp" maxlength="16" placeholder="۳ تا ۱۶ حرف، بدون فاصله"><button class="btn" id="nks">ذخیره</button>', body);
+  $('#nk').value = d.nick || '';
+  mk('div', 'hk', d.nick && d.nickWait > 0 ? 'برای تغییر بعدی ' + Math.ceil(d.nickWait / 86400) + ' روز دیگه صبر کن' : 'هر ۷ روز یه‌بار می‌تونی نیک‌نیم رو عوض کنی. نیک‌نیم یکتاست.', body);
+  $('#nks').onclick = () => api('/profile/nick', {nick: $('#nk').value.trim()}).then(r => { if (r.error) return toast(r.error); haptic('win'); loadMe(() => openProfile()); }).catch(() => apiErr());
+  statsBox(body, d);
+  const a = mk('div', 'acts', '', body);
+  mk('button', 'btn', '💳 شارژ حساب کاربری', a).onclick = openWallet;
+  mk('button', 'btn', '🛍 فروشگاه و پریمیوم', a).onclick = openShop;
+  mk('button', 'btn', '🔒 پیام‌های خصوصی', a).onclick = openInbox;
+  if (d.admin) mk('button', 'btn', '⚙️ پنل مدیریت', a).onclick = () => openAdmin('stats');
+}
+function drawOther(body, d) {
+  body.innerHTML = '';
+  const c = mk('div', 'pcard', '', body);
+  mk('div', 'avatar ' + tcls(d.tier), esc(initial(d.name)), c);
+  mk('div', tcls(d.tier), '<b>' + esc(d.name) + bdg(d.tier) + '</b>', c);
+  mk('div', 'hk', '<span class="dot2' + (d.online ? '' : ' off') + '"></span>' + (d.online ? 'آنلاین' : 'آفلاین'), c);
+  mk('div', 'kv', '<span>عضویت از</span><span>' + new Date((d.joined || 0) * 1000).toLocaleDateString('fa-IR') + '</span>', c);
+  statsBox(body, d);
+  const a = mk('div', 'acts', '', body);
+  mk('button', 'btn', '💬 پیام خصوصی', a).onclick = () => openChat('dm:' + d.id, d.name);
+  const bl = mk('button', 'btn', d.blocked ? '✅ رفع مسدودی' : '🚫 مسدود کردن', a);
+  bl.onclick = () => api('/profile/block', {id: d.id, on: !d.blocked}).then(() => openProfile(d.id)).catch(() => apiErr());
+  mk('button', 'btn', '🚩 گزارش', a).onclick = () => api('/profile/report', {id: d.id, reason: 'گزارش از داخل برنامه'}).then(() => toast('گزارش ثبت شد، ممنون')).catch(() => apiErr());
+}
+
+/* پنل مدیریت */
+let admTab = 'stats';
+const ask = (msg, fn) => { if (tg && tg.showConfirm) tg.showConfirm(msg, ok => { if (ok) fn(); }); else if (typeof confirm === 'function' ? confirm(msg) : true) fn(); };
+const adm = (p, b) => api('/admin/' + p, b || {});
+const fdate = t => t ? new Date(t * 1000).toLocaleString('fa-IR') : '-';
+function openAdmin(tab) {
+  openScreen('admin', null);
+  admTab = tab || admTab;
+  const tabs = $('#admTabs');
+  tabs.innerHTML = '';
+  const TABS = [['stats', '📊 آمار'], ['users', '👥 کاربران'], ['rooms', '🎮 بازی‌ها'], ['banners', '🖼 بنرها'], ['chat', '💬 چت'], ['settings', '⚙️ تنظیمات']];
+  if (ME && (ME.role === 'owner' || ME.role === 'super')) TABS.push(['wallet', '💳 مدیریت موجودی'], ['gamechips', '🪙 بسته‌های چیپ بازی‌ها'], ['staff', '👮 مدیران']);
+  TABS.forEach(([id, n]) => {
+    mk('button', id === admTab ? 'on' : '', n, tabs).onclick = () => openAdmin(id);
+  });
+  const body = $('#admBody');
+  body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+  ({stats: admStats, users: admUsers, rooms: admRooms, banners: admBanners, chat: admChat, settings: admSettings, wallet: admWallet, gamechips: admGameChips, staff: admStaff})[admTab](body);
+}
+function admStats(body) {
+  adm('stats').then(d => {
+    if (d.error) return toast(d.error);
+    body.innerHTML = '';
+    [['کاربران', d.users], ['جدید ۲۴ ساعت', d.new24], ['آنلاین الان', d.online], ['فعال ۲۴ ساعت', d.active24], ['پریمیوم', d.premium], ['VIP', d.vip], ['بازی در جریان', d.playing], ['منتظر حریف', d.waiting],
+      ['درآمد Stars', d.stars], ['پیام ۲۴ ساعت', d.msgs24], ['بردهای ۷ روز', d.wins7], ['گزارش‌های باز', d.reports]].forEach(([k, v]) => mk('div', 'kv', '<span>' + k + '</span><b>' + v + '</b>', body));
+  }).catch(() => apiErr());
+}
+function admStaff(body) {
+  adm('staff').then(d => {
+    body.innerHTML = '';
+    if (d.error) { mk('div', 'ann', esc(d.error), body); return; }
+    const RN = {owner: '👑 مالک', super: '⭐ سوپر ادمین', admin: '🛡 ادمین'};
+    const setRole = (id, role, name) => ask((role === 'none' ? 'نقش «' : 'نقش «' + (role === 'super' ? 'سوپر ادمین' : 'ادمین') + '» به «') + name + (role === 'none' ? '» حذف بشه؟' : '» داده بشه؟'),
+      () => adm('staffset', {id, role}).then(r => { if (r.error) toast(r.error); else { toast('انجام شد'); openAdmin('staff'); loadMe(); } }).catch(() => apiErr()));
+    mk('div', 'sec', '👮 مدیران فعلی', body);
+    d.staff.forEach(x => {
+      const row = mk('div', 'lrow', '<div class="nm2">' + esc(x.name) + '<div class="hk" style="text-align:right">' + RN[x.role] + ' · ' + x.id + '</div></div>', body);
+      if (x.role !== 'owner' && (d.me === 'owner' || x.role === 'admin')) {
+        if (x.role === 'admin' && d.canSuper) mk('button', 'btn', '⬆ سوپر', row).onclick = () => setRole(x.id, 'super', x.name);
+        mk('button', 'btn', 'حذف', row).onclick = () => setRole(x.id, 'none', x.name);
+      }
+    });
+    mk('div', 'hk', d.canSuper ? 'تو مالکی: هم ادمین و هم سوپر ادمین می‌تونی تعیین کنی.' : 'تو سوپر ادمینی: فقط می‌تونی ادمین معمولی اضافه یا حذف کنی. سوپر ادمین رو فقط مالک تعیین می‌کنه.', body);
+    mk('div', 'sec', '➕ افزودن مدیر', body);
+    mk('div', 'fld', '<input id="sq" class="inp" placeholder="نام، نیک‌نیم یا آیدی تلگرام"><button class="btn" id="sgo">جستجو</button>', body);
+    const res = mk('div', '', '', body);
+    $('#sgo').onclick = () => adm('users', {q: $('#sq').value}).then(r => {
+      res.innerHTML = '';
+      (r.users || []).forEach(u => {
+        const row = mk('div', 'lrow', '<div class="nm2">' + esc(u.name) + '<div class="hk" style="text-align:right">' + u.id + '</div></div>', res);
+        mk('button', 'btn', 'ادمین', row).onclick = () => setRole(u.id, 'admin', u.name);
+        if (d.canSuper) mk('button', 'btn', 'سوپر ادمین', row).onclick = () => setRole(u.id, 'super', u.name);
+      });
+    }).catch(() => apiErr());
+    mk('div', 'sec', '📜 آخرین تغییرات', body);
+    (d.log || []).forEach(l => mk('div', 'kv', '<span>' + esc(l.fn || l.uid) + ' ← ' + esc(l.action) + (l.target ? ' (' + l.target + ')' : '') + '</span><span>' + fdate(l.ts) + '</span>', body));
+  }).catch(() => apiErr());
+}
+function admUsers(body) {
+  body.innerHTML = '';
+  mk('div', 'fld', '<input id="aq" class="inp" placeholder="نام، نیک‌نیم یا آیدی"><button class="btn" id="ago">جستجو</button>', body);
+  const list = mk('div', '', '', body);
+  const load = () => adm('users', {q: $('#aq').value}).then(d => {
+    list.innerHTML = '';
+    (d.users || []).forEach(u => {
+      const r = mk('div', 'lrow click', '<span class="dot2' + (u.online ? '' : ' off') + '"></span><div class="nm2 ' + tcls(u.tier) + '">' + esc(u.name) + bdg(u.tier) + (u.banned ? ' 🚫' : '') + (u.muted ? ' 🔇' : '') + '<div class="hk" style="text-align:right">' + u.id + ' · موجودی: ' + Number(u.coins || 0).toLocaleString('fa-IR') + '</div></div>', list);
+      r.onclick = () => admUser(u.id);
+    });
+  }).catch(() => apiErr());
+  $('#ago').onclick = load;
+  load();
+}
+function admUser(id) {
+  const body = $('#admBody');
+  body.innerHTML = '';
+  adm('user', {id}).then(d => {
+    if (d.error) return toast(d.error);
+    const u = d.user;
+    mk('button', 'back', '← فهرست کاربران', body).onclick = () => openAdmin('users');
+    mk('div', 'sec', esc(u.nick || u.first_name || '') + ' <small>(' + u.id + (u.username ? ' @' + esc(u.username) : '') + ')</small>', body);
+    const tier = u.vip_until > Date.now() / 1000 ? 2 : u.premium_until > Date.now() / 1000 ? 1 : 0;
+    [['موجودی', u.coins || 0], ['سطح', tier === 2 ? 'VIP' : tier === 1 ? 'پریمیوم' : 'عادی'], ['عضویت', fdate(u.created_at)], ['آخرین حضور', fdate(u.last_seen)], ['وضعیت', (u.banned ? 'مسدود ' : '') + (u.muted_until > Date.now() / 1000 ? 'ساکت' : (u.banned ? '' : 'عادی'))], ['دعوت‌ها', u.refs || 0]]
+      .forEach(([k, v]) => mk('div', 'kv', '<span>' + k + '</span><span>' + esc(v) + '</span>', body));
+    const act = (label, path, extra, parent) => { const b = mk('button', 'btn', label, parent || acts); b.onclick = () => adm(path, Object.assign({id}, extra)).then(r => { if (r.error) toast(r.error); else admUser(id); }).catch(() => apiErr()); };
+    const acts = mk('div', 'acts', '', body);
+    act('💎 +30 روز', 'grant', {tier: 'premium', days: 30}); act('لغو پریمیوم', 'grant', {tier: 'premium', days: 0});
+    act('👑 +30 روز', 'grant', {tier: 'vip', days: 30}); act('لغو VIP', 'grant', {tier: 'vip', days: 0});
+    act('🔇 ۱ ساعت', 'mute', {hours: 1}); act('🔇 ۲۴ ساعت', 'mute', {hours: 24}); act('رفع سکوت', 'mute', {hours: 0});
+    act(u.banned ? '✅ رفع مسدودی' : '🚫 مسدود', 'ban', {on: !u.banned});
+    const cf = mk('div', 'fld', '<label>موجودی</label><input id="cd" class="inp" type="number" placeholder="مثلاً 100 یا -50"><button class="btn" id="cdb">اعمال</button>', body);
+    $('#cdb').onclick = () => adm('coins', {id, delta: +$('#cd').value}).then(r => { if (r.error) toast(r.error); else admUser(id); });
+    mk('div', 'fld', '<label>نیک‌نیم</label><input id="cn2" class="inp" placeholder="خالی = حذف"><button class="btn" id="cnb">اعمال</button>', body);
+    $('#cn2').value = u.nick || '';
+    $('#cnb').onclick = () => adm('nick', {id, nick: $('#cn2').value}).then(r => { if (r.error) toast(r.error); else admUser(id); });
+    mk('div', 'sec', '🏅 بردها', body);
+    (d.wins || []).forEach(w => mk('div', 'kv', '<span>' + esc(gname(w.game)) + '</span><span>' + w.n + '</span>', body));
+    mk('div', 'sec', '🏆 رکوردها', body);
+    (d.scores || []).forEach(w => mk('div', 'kv', '<span>' + esc(gname(w.game)) + '</span><span>' + w.best + '</span>', body));
+    mk('div', 'sec', '⭐ خریدها', body);
+    (d.payments || []).forEach(w => mk('div', 'kv', '<span>' + esc(w.item) + ' (' + w.stars + '⭐)</span><span>' + fdate(w.created_at) + '</span>', body));
+    mk('div', 'sec', '🎮 بازی‌های اخیر', body);
+    (d.rooms || []).forEach(w => mk('div', 'kv', '<span>' + esc(gname(w.game)) + ' · ' + esc(w.status) + '</span><span>' + fdate(w.updated_at) + '</span>', body));
+  }).catch(() => apiErr());
+}
+function admRooms(body) {
+  Promise.all([adm('rooms'), adm('settings')]).then(([r, st]) => {
+    body.innerHTML = '';
+    mk('div', 'sec', '🎮 بازی‌های زنده', body);
+    if (!(r.rooms || []).length) mk('div', 'empty', 'اتاق فعالی نیست', body);
+    (r.rooms || []).forEach(x => {
+      const row = mk('div', 'lrow', '<div class="nm2">' + esc(gname(x.game)) + ' · ' + esc(x.status) + '<div class="hk" style="text-align:right">' + x.players.map(esc).join('، ') + ' · ' + esc(x.code) + '</div></div>', body);
+      mk('button', 'btn', 'بستن', row).onclick = () => adm('closeroom', {code: x.code}).then(() => openAdmin('rooms'));
+    });
+    mk('div', 'sec', '🔌 فعال/غیرفعال کردن بازی‌ها', body);
+    const off = new Set(String(st.settings.disabled || '').split(',').map(x => x.trim()).filter(Boolean));
+    games.filter(g => !g.soon).forEach(g => {
+      const row = mk('label', 'lrow', '<input type="checkbox" ' + (off.has(g.id) ? '' : 'checked') + '><div class="nm2">' + g.emoji + ' ' + esc(g.name) + '</div>', body);
+      row.querySelector('input').onchange = e => { if (e.target.checked) off.delete(g.id); else off.add(g.id); adm('setting', {key: 'disabled', value: [...off].join(',')}).then(() => { loadConfig(); }); };
+    });
+  }).catch(() => apiErr());
+}
+function admBanners(body) {
+  adm('banners').then(d => {
+    body.innerHTML = '';
+    const form = mk('div', 'pcard', '', body);
+    form.innerHTML = '<b>بنر جدید / ویرایش</b>';
+    const F = {};
+    const addField = (key, label, type = 'text') => {
+      const row = mk('div', 'fld', '<label>' + label + '</label><input class="inp">', form);
+      F[key] = row.querySelector('input');
+      F[key].type = type;
+      return row;
+    };
+    addField('title', 'متن یا عنوان تبلیغ');
+    addField('sub', 'زیرعنوان (اختیاری)');
+    const imageRow = addField('img', 'انتخاب تصویر از دستگاه (اختیاری)', 'file');
+    F.img.accept = 'image/png,image/jpeg,image/webp,image/gif';
+    const imageHint = mk('div', 'hk', 'حداکثر حجم ۵ مگابایت؛ برای تبلیغ متنی نیازی به انتخاب تصویر نیست.', imageRow);
+    const imageCurrent = mk('div', 'hk', '', imageRow);
+    addField('link', 'لینک مقصد (اختیاری، https://)');
+    addField('games', 'شناسه بازی‌ها (برای همه بازی‌ها: *)');
+    addField('color', 'رنگ متن/پس‌زمینه (#112233)');
+    addField('days', 'مدت نمایش به روز (۰ = نامحدود)');
+
+    const slotRow = mk('div', 'fld', '<label>محل نمایش (امکان انتخاب هم‌زمان چند مورد)</label>', form);
+    const slotChecks = {};
+    [['top', 'بالای صفحه'], ['bottom', 'پایین صفحه']].forEach(([value, label]) => {
+      const line = mk('label', 'hk', '<input type="checkbox"> ' + label, slotRow);
+      slotChecks[value] = line.querySelector('input');
+    });
+
+    F.games.value = '*'; F.color.value = '#2b1d55'; F.days.value = '30';
+    slotChecks.top.checked = true; slotChecks.bottom.checked = true;
+    let editing = 0, currentImg = '';
+    const reset = mk('button', 'btn', 'فرم جدید', form);
+    reset.onclick = () => {
+      editing = 0; currentImg = ''; F.title.value = ''; F.sub.value = ''; F.img.value = '';
+      F.link.value = ''; F.games.value = '*'; F.color.value = '#2b1d55'; F.days.value = '30';
+      slotChecks.top.checked = true; slotChecks.bottom.checked = true; imageCurrent.textContent = '';
+    };
+    const save = mk('button', 'btn', 'ذخیره تبلیغ', form);
+    save.onclick = async () => {
+      save.disabled = true;
+      try {
+        let img = currentImg;
+        const file = F.img.files && F.img.files[0];
+        if (file) {
+          if (file.size > 5 * 1024 * 1024) { toast('حجم تصویر نباید بیشتر از ۵ مگابایت باشد'); return; }
+          const fd = new FormData(); fd.append('initData', getTelegramInitData()); fd.append('file', file);
+          const response = await fetch(API + '/admin/banner/upload', {method: 'POST', body: fd});
+          const uploaded = await response.json();
+          if (!response.ok || uploaded.error || !uploaded.url) { toast(uploaded.error || 'بارگذاری تصویر انجام نشد'); return; }
+          img = uploaded.url;
+        }
+        const slots = Object.keys(slotChecks).filter(k => slotChecks[k].checked);
+        if (!slots.length) { toast('حداقل یک محل نمایش انتخاب کن'); return; }
+        const result = await adm('banner', {
+          bid: editing, title: F.title.value, sub: F.sub.value, img, link: F.link.value,
+          games: F.games.value || '*', color: F.color.value, days: +F.days.value, slots
+        });
+        if (result.error) { toast(result.error); return; }
+        await loadBanners();
+        openAdmin('banners');
+        toast('تبلیغ ذخیره شد');
+      } catch (e) { toast('خطا در ذخیره تبلیغ؛ اتصال را بررسی کن'); }
+      finally { save.disabled = false; }
+    };
+    mk('div', 'sec', 'تبلیغ‌های ثبت‌شده', body);
+    const slotName = value => {
+      const values = String(value || 'both').split(',');
+      if (values.includes('both') || (values.includes('top') && values.includes('bottom'))) return 'بالا و پایین';
+      return values.map(x => x === 'top' ? 'بالا' : x === 'bottom' ? 'پایین' : x).join(' و ');
+    };
+    (d.banners || []).forEach(b => {
+      const row = mk('div', 'lrow', '<div class="nm2">' + esc(b.title || '(تصویر)') + (b.active ? '' : ' ⏸') + '<div class="hk" style="text-align:right">' + esc(b.games || '*') + ' · ' + esc(slotName(b.slot)) + ' · 👁 ' + b.views + ' · 👆 ' + b.clicks + (b.ends ? ' · تا ' + fdate(b.ends) : '') + '</div></div>', body);
+      mk('button', 'btn', 'ویرایش', row).onclick = () => {
+        editing = b.id; currentImg = b.img || '';
+        F.title.value = b.title || ''; F.sub.value = b.sub || ''; F.img.value = '';
+        F.link.value = b.link || ''; F.games.value = b.games || '*'; F.color.value = b.color || '#2b1d55'; F.days.value = b.ends ? String(Math.max(1, Math.ceil((b.ends - Date.now() / 1000) / 86400))) : '0';
+        const slots = String(b.slot || 'both').split(',');
+        slotChecks.top.checked = slots.includes('both') || slots.includes('top');
+        slotChecks.bottom.checked = slots.includes('both') || slots.includes('bottom');
+        imageCurrent.textContent = currentImg ? 'تصویر فعلی حفظ می‌شود؛ برای جایگزینی فایل جدید انتخاب کن.' : 'تصویر فعلی ندارد.';
+        toast('اطلاعات تبلیغ بالا بارگذاری شد؛ تغییر بده و ذخیره بزن');
+      };
+      mk('button', 'btn', 'حذف', row).onclick = () => ask('این تبلیغ حذف شود؟', () => adm('bannerdel', {bid: b.id}).then(() => { loadBanners(); openAdmin('banners'); }));
+    });
+  }).catch(() => apiErr());
+}
+function admChat(body) {
+  Promise.all([adm('chat'), adm('reports')]).then(([c, r]) => {
+    body.innerHTML = '';
+    mk('div', 'sec', '🚩 گزارش‌های باز', body);
+    if (!(r.reports || []).length) mk('div', 'hk', 'گزارشی نیست', body);
+    (r.reports || []).forEach(x => {
+      const row = mk('div', 'lrow', '<div class="nm2">' + esc(x.tnick || x.tn || x.target) + '<div class="hk" style="text-align:right">' + esc(x.reason || '') + '</div></div>', body);
+      mk('button', 'btn', 'کاربر', row).onclick = () => { openAdmin('users'); setTimeout(() => admUser(x.target), 50); };
+      mk('button', 'btn', 'حل شد', row).onclick = () => adm('resolve', {rid: x.id}).then(() => openAdmin('chat'));
+    });
+    mk('div', 'sec', '💬 آخرین پیام‌های چت عمومی', body);
+    const msgs = (c.msgs || []).filter(m => m.kind === 0), sel = new Set(), boxes = [];
+    const bar = mk('div', 'fld', '<label style="min-width:auto"><input type="checkbox" id="selall"> انتخاب همه</label><button class="btn" id="delsel" disabled>🗑 حذف انتخاب‌شده‌ها (0)</button>', body);
+    const upd = () => { const b = bar.querySelector('#delsel'); b.textContent = '🗑 حذف انتخاب‌شده‌ها (' + sel.size + ')'; b.disabled = !sel.size; };
+    msgs.forEach(m => {
+      const row = mk('label', 'lrow', '<input type="checkbox"><div class="nm2 ' + tcls(m.tier) + '">' + esc(m.name) + '<div class="hk" style="text-align:right;white-space:normal"></div></div>', body);
+      row.querySelector('.hk').textContent = m.text;
+      const cb = row.querySelector('input');
+      cb.onchange = () => { if (cb.checked) sel.add(m.id); else sel.delete(m.id); upd(); };
+      boxes.push([cb, m.id]);
+      mk('button', 'btn', 'کاربر', row).onclick = e => { e.preventDefault(); openAdmin('users'); setTimeout(() => admUser(m.uid), 50); };
+    });
+    bar.querySelector('#selall').onchange = e => { boxes.forEach(([cb, id]) => { cb.checked = e.target.checked; if (e.target.checked) sel.add(id); else sel.delete(id); }); upd(); };
+    bar.querySelector('#delsel').onclick = () => ask('«' + sel.size + '» پیام پاک بشه؟', () => adm('delmsgs', {ids: [...sel]}).then(x => { if (x.error) toast(x.error); else { toast(x.n + ' پیام پاک شد'); openAdmin('chat'); } }).catch(() => apiErr()));
+  }).catch(() => apiErr());
+}function admWallet(body) {
+  if (!ME || (ME.role !== 'owner' && ME.role !== 'super')) { body.innerHTML='<div class="empty">دسترسی مجاز نیست.</div>'; return; }
+  adm('wallet').then(d=>{
+    if(d.error){body.innerHTML='<div class="empty">'+esc(d.error)+'</div>';return;}
+    body.innerHTML=''; mk('div','hk','تغییر این مقادیر بلافاصله اعمال می‌شود و نیازی به انتشار دوباره Worker ندارد.');
+    const rows=[];
+    (d.packages||[]).forEach((p,i)=>{
+      const row=mk('div','item','',body);
+      row.innerHTML='<b>'+esc(p.name)+'</b><div class="fld"><label>عنوان</label><input class="inp pname"></div><div class="fld"><label>مقدار موجودی</label><input class="inp pamount" type="number" min="1"></div><div class="fld"><label>قیمت Stars</label><input class="inp pstars" type="number" min="1"></div><label class="kv"><span>فعال باشد</span><input class="penabled" type="checkbox"></label>';
+      row.querySelector('.pname').value=p.name; row.querySelector('.pamount').value=p.amount; row.querySelector('.pstars').value=p.stars; row.querySelector('.penabled').checked=!!p.enabled;
+      rows.push({id:p.id,row});
+    });
+    mk('button','btn wide','💾 ذخیره بسته‌های شارژ',body).onclick=()=>{
+      const packages=rows.map(x=>({id:x.id,name:x.row.querySelector('.pname').value,amount:Number(x.row.querySelector('.pamount').value),stars:Number(x.row.querySelector('.pstars').value),enabled:x.row.querySelector('.penabled').checked}));
+      adm('wallet/save',{packages}).then(r=>{if(r.error)toast(r.error);else{toast('بسته‌های شارژ ذخیره شد');admWallet(body);}}).catch(()=>apiErr());
+    };
+  }).catch(()=>apiErr());
+}
+
+function admGameChips(body) {
+  if (!ME || (ME.role !== 'owner' && ME.role !== 'super')) { body.innerHTML='<div class="empty">دسترسی مجاز نیست.</div>'; return; }
+  adm('game-chips').then(d=>{
+    if(d.error){body.innerHTML='<div class="empty">'+esc(d.error)+'</div>';return;}
+    body.innerHTML='';
+    mk('div','hk','برای هر بازی یک شناسهٔ مستقل تعریف کن؛ game id باید با شناسهٔ بازی در کد یکسان باشد. قیمت از موجودی اصلی و مقدار چیپ به کیف پول همان بازی اضافه می‌شود.',body);
+    const list=mk('div','items','',body), rows=[];
+    function addRow(p){
+      const row=mk('div','item','',list);
+      row.innerHTML='<div class="fld"><label>شناسه بسته</label><input class="inp pid" maxlength="40" placeholder="bj_500"></div><div class="fld"><label>شناسه بازی</label><input class="inp pgame" maxlength="24" placeholder="bj"></div><div class="fld"><label>عنوان بسته</label><input class="inp pname" maxlength="24"></div><div class="fld"><label>مقدار چیپ</label><input class="inp pchips" type="number" min="1"></div><div class="fld"><label>قیمت از موجودی اصلی</label><input class="inp pprice" type="number" min="1"></div><label class="kv"><span>فعال باشد</span><input class="penabled" type="checkbox"></label><button type="button" class="btn danger pdelete">حذف بسته</button>';
+      row.querySelector('.pid').value=p.id||''; row.querySelector('.pgame').value=p.game||'bj'; row.querySelector('.pname').value=p.name||'';
+      row.querySelector('.pchips').value=p.chips||500; row.querySelector('.pprice').value=p.price||500; row.querySelector('.penabled').checked=p.enabled!==false;
+      row.querySelector('.pdelete').onclick=()=>{rows.splice(rows.findIndex(x=>x.row===row),1);row.remove();};
+      rows.push({row});
+    }
+    (d.packages||[]).forEach(addRow);
+    mk('button','btn wide','＋ افزودن بسته چیپ',body).onclick=()=>addRow({id:'bj_new_'+Date.now(),game:'bj',name:'بسته جدید',chips:500,price:500,enabled:true});
+    mk('button','btn wide','💾 ذخیره بسته‌های چیپ بازی‌ها',body).onclick=()=>{
+      const packages=rows.map(x=>({id:x.row.querySelector('.pid').value.trim(),game:x.row.querySelector('.pgame').value.trim(),name:x.row.querySelector('.pname').value.trim(),chips:Number(x.row.querySelector('.pchips').value),price:Number(x.row.querySelector('.pprice').value),enabled:x.row.querySelector('.penabled').checked}));
+      adm('game-chips/save',{packages}).then(r=>{if(r.error)toast(r.error);else{toast('بسته‌های چیپ ذخیره شدند');admGameChips(body);}}).catch(()=>apiErr());
+    };
+  }).catch(()=>apiErr());
+}
+
+function admSettings(body) {
+  adm('settings').then(d => {
+    body.innerHTML = '';
+    const labels = {daily: 'جایزه‌ی روزانه (موجودی)', dailyPremium: 'جایزه‌ی روزانه‌ی پریمیوم', dailyVip: 'جایزه‌ی روزانه‌ی VIP', adReward: 'جایزه‌ی هر تبلیغ (موجودی)', refReward: 'جایزه‌ی دعوت دوست (موجودی)',
+      premiumStars: 'قیمت پریمیوم ماهانه (Stars)', vipStars: 'قیمت VIP ماهانه (Stars)', announce: 'اعلان صفحه‌ی اصلی (خالی = بدون اعلان)', maintenance: 'پیام تعمیر (پر باشه، بازی جدید شروع نمی‌شه)'};
+    Object.keys(labels).forEach(k => {
+      const row = mk('div', 'fld', '<label style="min-width:110px">' + labels[k] + '</label><input class="inp"><button class="btn">ذخیره</button>', body);
+      const inp = row.querySelector('input');
+      inp.value = d.settings[k];
+      row.querySelector('button').onclick = () => adm('setting', {key: k, value: inp.value}).then(r => { if (r.error) toast(r.error); else { toast('ذخیره شد'); loadConfig(); } });
+    });
+  }).catch(() => apiErr());
+}
+
+$('#lobBtn').onclick = openLobby;
+$('#chatBtn').onclick = () => openChat('public');
+$('#admBtn').onclick = () => openAdmin('stats');
+['lobBack', 'chatBack', 'profBack', 'admBack'].forEach(x => { $('#' + x).onclick = home; });
+loadConfig(); renderChip();
+waitForTelegramInitData(3000).then(auth => { if (!auth) { console.warn('[Gamitor] Telegram initData unavailable; authenticated features remain disabled until opened from Telegram.'); return; } loadMe(); loadShop(); loadBanners(); setInterval(() => api('/presence', {}).catch(() => {}), 60000); }).catch(error => console.warn('[Gamitor] Telegram session initialization failed:', error));
+
+$('#jb').onclick = () => { const c = $('#jc').value.trim().toUpperCase(); if (c) joinRoom(c); };
+// ورود با لینک دعوت
+const startParam = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+if (startParam) {
+  if (startParam.startsWith('ref_')) api('/ref', {inviter: +startParam.slice(4)}).catch(() => {});
+  else joinRoom(startParam);
+}
+waitForTelegramInitData(3000).then(auth => { if (auth) setTimeout(() => loadShop(renderEvent), 600); }).catch(() => {});
+
+
+Core.GameRegistry.register({
+  id: 'bj',
+  name: 'بلک‌جک',
+  description: 'میز چندنفره بلک‌جک با دیلر و پنج جایگاه بازیکن',
+  emoji: '🃏',
+  category: 'multi',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'multi',
+  entry: 'games/blackjack/index.js',
+  enabled: true,
+  capabilities: {multiplayer: true, bots: false, onlineRooms: true},
+  metadata: {emoji: '🃏', color: 'var(--c4)', styles: ['games/blackjack/style.css']}
+});
+
+</script>
+</body>
+</html>
