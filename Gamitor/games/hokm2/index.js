@@ -451,18 +451,60 @@ export async function mount(context, container) {
     }
     center.append(trickGrid);
     if (trick.length === 2) center.append(node('div', 'hk2-trick-note', collectWinner === null ? 'دست کامل شد' : `دست برای ${collectWinner === me ? 'تو' : opponentName} جمع می‌شود`));
-    if (s.last?.w !== undefined && !trick.length) {
-      center.append(node('div', 'hk2-last-winner', `برنده دست قبل: ${Number(s.last.w) === me ? 'تو' : opponentName}`));
-    }
-    if (s.res && s.phase === 'trump') {
-      center.append(node('div', 'hk2-round-result', `${s.res.kot ? 'کُت! ' : 'دست تمام شد · '}${s.res.points || s.res.pts || 1} امتیاز برای ${Number(s.res.team) === me ? 'تو' : opponentName}`));
-    }
-    table.append(center);
 
-    const action = node('div', 'hk2-action');
-    if (finished) {
-      action.append(node('div', 'hk2-result-banner', s.w === 1 ? '🎉 تو برنده شدی!' : 'این بازی به پایان رسید'));
-      action.append(button('بازگشت به منو', () => leave(true), 'hk2-btn hk2-primary'));
+    } else if (s.phase === 'draw') {
+      action.append(node(
+        'div',
+        'hk2-action-title',
+        myTurn
+          ? 'یکی از دو کارت زیر رو انتخاب کن؛ کارت دیگه سوخته می‌شه'
+          : 'حریف در حال انتخاب یکی از دو کارت انبار است…'
+      ));
+
+      const options = Array.isArray(s.drawOptions) ? s.drawOptions : [];
+
+      if (myTurn && options.length === 2) {
+        const choices = node('div', 'hk2-draw-choices');
+
+        options.forEach((value, index) => {
+          const keepTop = index === 0;
+          const choice = makeCard(
+            Number(value),
+            'hk2-peek-card hk2-draw-option',
+            'button'
+          );
+
+          choice.disabled = busy;
+          choice.setAttribute(
+            'aria-label',
+            `نگه‌داشتن کارت ${cardText(value)}`
+          );
+          choice.title = 'برای نگه‌داشتن این کارت لمس کن';
+
+          choice.addEventListener('click', () => {
+            if (!busy) move({ keep: keepTop });
+          });
+
+          const label = node(
+            'span',
+            'hk2-draw-label',
+            keepTop ? 'کارت بالایی' : 'کارت بعدی'
+          );
+
+          const option = node('div', 'hk2-draw-option-wrap');
+          option.append(choice, label);
+          choices.append(option);
+        });
+
+        action.append(choices);
+      } else if (myTurn) {
+        action.append(node(
+          'small',
+          'hk2-draw-wait',
+          'در انتظار دریافت کارت‌های انبار…'
+        ));
+      }
+
     } else if (s.phase === 'trump') {
       action.append(node('div', 'hk2-action-title', s.hakem === me ? 'حاکمی؛ خال حکم رو انتخاب کن 👑' : 'منتظر انتخاب حکم توسط حریف هستیم…'));
       if (s.hakem === me) {
