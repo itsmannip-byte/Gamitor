@@ -755,17 +755,6 @@ body.game-screen-active #play>#stage .game-hud#dl{font-size:clamp(10px,2.9vw,13p
 }
 
 
-/* شلم: فقط دو نشانگر امتیاز جاری در دو گوشه پایین میز */
-#stage .game-hud#info{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;}
-#stage .game-hud#info .hud-score{width:auto;font-size:12px;font-weight:800;}
-#stage .game-hud#info .hud-detail{font-size:12px;}
-.sh-live-score{position:absolute;z-index:5;bottom:7px;width:clamp(76px,23%,104px);min-height:36px;padding:4px 6px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(8,24,27,.88);color:#eaf6f1;box-shadow:0 2px 8px #0005;pointer-events:none;direction:rtl;}
-.sh-live-score.mine{left:8px;border-color:rgba(88,210,155,.55);}
-.sh-live-score.enemy{right:8px;border-color:rgba(255,190,120,.48);}
-.sh-live-score .team{font-size:9px;line-height:1.2;opacity:.85;white-space:nowrap;}
-.sh-live-score strong{font-size:clamp(17px,4.5vw,22px);line-height:1.05;font-weight:950;font-variant-numeric:tabular-nums;}
-@media(max-width:380px){.sh-live-score{bottom:5px;width:74px;min-height:32px;padding:3px 4px}.sh-live-score .team{font-size:8px}.sh-live-score strong{font-size:17px}}
-
 
 /* پاسور ۱۱تایی: کارت‌های دست بازیکن خواناتر و کارت پشتِ دسته‌های گرفته‌شده کوچک‌تر */
 body.card-game-active #stage #hd .hc{
@@ -1064,13 +1053,13 @@ const games = [
   {id:'guess', name:'حدس عدد', desc:'با کمترین حدس پیداش کن', emoji:'🔮', color:'var(--c7)', start:guess, low:true},
   {id:'bj',    name:'۲۱',    desc:'میز چندنفره بلک‌جک',     emoji:'🃏', color:'var(--c2)'},
   {id:'hokm',  name:'حکم ۴ نفره', desc:'تیمی، با دوست یا ربات', emoji:'♠️', color:'var(--c5)', noLb:true},
-  {id:'sholam',name:'شلم ۴ نفره',desc:'مزایده، حکم و بازی تیمی',emoji:'🃏',color:'var(--c4)',noLb:true},
+  {id:'shelem',name:'شلم ۴ نفره',desc:'مزایده، حکم و بازی تیمی',emoji:'🃏',color:'var(--c4)',noLb:true},
   {id:'pasur', name:'پاسور ۱۱ تایی', desc:'جمع ۱۱ و سور', emoji:'🂡', color:'var(--c6)', noLb:true},
   {id:'hokm2',  name:'حکم دونفره', desc:'یک‌به‌یک با حاکم', emoji:'♥️', color:'var(--c5)', noLb:true},
   {id:'nard',  name:'تخته نرد', desc:'با ربات بازی کن', emoji:'🎲', color:'var(--c7)', start:nard},
   {id:'dom',   name:'دومینو', desc:'کشیدنی، ۲ نفره', emoji:'🁣', color:'var(--c7)', noLb:true}
 ];
-const CAT = {xo:'multi', mem:'multi', guess:'multi', rps:'multi', bj:'multi', tap:'multi', hokm:'multi', sholam:'multi', hokm2:'multi', pasur:'multi', nard:'multi', dom:'multi', snake:'single', g2048:'single'};
+const CAT = {xo:'multi', mem:'multi', guess:'multi', rps:'multi', bj:'multi', tap:'multi', hokm:'multi', shelem:'multi', hokm2:'multi', pasur:'multi', nard:'multi', dom:'multi', snake:'single', g2048:'single'};
 games.forEach(g => g.cat = CAT[g.id]);
 const cats = [{id:'all', name:'همه'}, {id:'multi', name:'👥 چندنفره'}, {id:'single', name:'🧍 تک‌نفره'}];
 let curCat = 'all';
@@ -1380,7 +1369,41 @@ function launchHokm2Module(g, roomView) {
   });
 }
 
+
+/* Shelem is an isolated GameLoader module; backend rules and bots stay unchanged. */
+function launchShelemModule(g, roomView) {
+  if (clean) clean();
+  document.documentElement.classList.remove('xo-game-active');
+  document.body.classList.remove('xo-game-active');
+  document.body.classList.add('game-screen-active', 'card-game-active');
+  syncAppViewport();
+  cur = g; curMode = 'online';
+  hideAll();
+  $('#home').classList.add('hide');
+  $('#play').classList.remove('hide'); enter($('#play'));
+  $('#title').textContent = 'شلم چهار نفره';
+  $('#score').textContent = '-'; $('#best').textContent = '-';
+  $('#globalHud').classList.add('hide');
+  const stage = $('#stage'); stage.innerHTML = ''; $('#onl').textContent = '';
+  startBanner($('#adtop'), 'sholam', 'top');
+  if (tg) tg.BackButton.hide();
+  const token = {cancelled:false};
+  clean = () => {
+    token.cancelled = true;
+    Core.GameLoader.unload(stage, 'navigation').catch(error => console.warn('[Gamitor] Shelem unload:', error));
+  };
+  Core.GameLoader.load('shelem', stage, {
+    room: roomView || undefined,
+    hostOptions: {store, haptic, celebrate, report, navigate: destination => { if (destination === 'home') home(); }}
+  }).catch(error => {
+    if (token.cancelled) return;
+    console.error('[Gamitor] Shelem module failed to load:', error);
+    stage.innerHTML = '<div class="msg">بازی شلم بارگذاری نشد. فایل‌های games/shelem را بررسی کن.</div>';
+  });
+}
+
 function launch(g, mode) {
+  if (g && g.id === 'shelem') return launchShelemModule(g, null);
   if (g && g.id === 'hokm') return launchHokmModule(g, null);
   if (g && g.id === 'hokm2') return launchHokm2Module(g, null);
   if (g && g.id === 'bj') return launchBlackjackModule(g, null);
@@ -1393,7 +1416,7 @@ function launch(g, mode) {
   document.body.classList.remove('xo-game-active');
   if (clean) clean();
   document.body.classList.add('game-screen-active');
-  document.body.classList.toggle('card-game-active', ['hokm', 'sholam', 'hokm2', 'pasur', 'dom'].includes(g.id));
+  document.body.classList.toggle('card-game-active', ['hokm', 'shelem', 'hokm2', 'pasur', 'dom'].includes(g.id));
   syncAppViewport();
   cur = g;
   $('#home').classList.add('hide');
@@ -1852,6 +1875,7 @@ function launchBlackjackModule(g, roomView) {
 }
 
 function openRoom(v) {
+  if (v && v.game === 'sholam') return launchShelemModule(games.find(x => x.id === 'shelem'), v);
   if (v && v.game === 'hokm') return launchHokmModule(games.find(x => x.id === 'hokm'), v);
   if (v && v.game === 'hokm2') return launchHokm2Module(games.find(x => x.id === 'hokm2'), v);
   if (v && v.game === 'bj') return launchBlackjackModule(games.find(x => x.id === 'bj'), v);
@@ -1868,7 +1892,7 @@ function openRoom(v) {
   if (clean) clean();
   const g = games.find(x => x.id === v.game);
   document.body.classList.add('game-screen-active');
-  document.body.classList.toggle('card-game-active', !!g && ['hokm', 'sholam', 'hokm2', 'pasur', 'dom'].includes(g.id));
+  document.body.classList.toggle('card-game-active', !!g && ['hokm', 'shelem', 'hokm2', 'pasur', 'dom'].includes(g.id));
   syncAppViewport();
   const st = $('#stage'), ctx = {};
   cur = g; curMode = 'online';
@@ -2113,81 +2137,7 @@ const hokmMp = {bots: true, render(st, v, send, again, ctx) {
 }};
 
 
-/* ---------- شلم چهار نفره ---------- */
-const sholamMp={bots:true,render(st,v,send,again,ctx){
-  const s=v.state,me=v.you,mt=me%2,N=v.players.map(esc),rel=x=>(x-me+4)%4;
-  st.innerHTML='<div class="game-hud" id="info"></div><div class="msg" id="m"></div><div class="felt tall" id="ft"></div><div class="row" id="actions"></div><div class="hand hk2" id="hd"></div><button class="btn hide" id="ag">بازی جدید</button><div class="hk">شلم چهار نفره · دو تیم دونفره</div>';
-  const q=x=>st.querySelector(x),ft=q('#ft'),act=q('#actions'),hand=sortHandCards(s.hand);
-  const turnLabel=s.phase==='over'?'پایان بازی':s.trick.length===4?'پایان دست':s.phase==='trump'?(s.turn===me?'انتخاب حکم با تو':'انتخاب حکم با '+N[s.turn]):s.turn===me?'نوبت تو 🎴':'نوبت '+N[s.turn];
-  const previousWinner=s.trick.length===4?hTrickWinnerClient(s.trick,s.trump):(s.last?s.last.w:null);
-  q('#info').innerHTML='<span class="hud-score">امتیاز کل بازی: <b>'+s.score[mt]+'</b> ـ حریف: <b>'+s.score[1-mt]+'</b></span>'+
-    '<span class="hud-turn">'+turnLabel+'</span>'+
-    '<span class="hud-detail">دست‌ها: '+s.tricks[mt]+' ـ '+s.tricks[1-mt]+' | حکم: <b>'+ (s.trump===null?'؟':HS[s.trump])+'</b></span>'+
-    '<span class="hud-winner">'+(previousWinner===null||previousWinner===undefined?'برنده دست قبل: —':'برنده دست قبل: '+N[previousWinner])+'</span>';
-  ctx.livePts=s.points.slice();
-  let msg='';
-  if(s.phase==='auction')msg=s.turn===me?'مزایده: پیشنهاد فعلی '+(s.highBid<100?'۱۰۰':s.highBid+5)+' یا پاس بده':'در انتظار پیشنهاد '+N[s.turn]+' · بالاترین پیشنهاد: '+(s.highBid<100?'—':s.highBid);
-  if(s.phase==='discard')msg=s.turn===me?'چهار کارت برای کنار گذاشتن انتخاب کن':'برنده مزایده در حال انتخاب چهار کارت است';
-  if(s.phase==='trump')msg=s.turn===me?'حکم را انتخاب کن':'در انتظار انتخاب حکم توسط '+N[s.turn];
-  if(s.phase==='play')msg=s.trick.length===4?'دست کامل شد...':s.turn===me?'نوبت توئه؛ کارت بازی کن':'نوبت '+N[s.turn];
-  if(s.phase==='over')msg=s.w===1?'تیم تو برنده شد! 🎉':'تیم حریف برنده شد';
-  if(s.res&&s.phase==='auction')msg='دور قبل: '+(s.res.made?'قرارداد انجام شد':'قرارداد شکست خورد')+' · پیشنهاد '+s.res.bid+' · امتیاز تیم‌ها '+s.res.points.join(' - ');
-  q('#m').textContent=msg;q('#m').classList.toggle('hide',!msg);
-  const SB=[],fresh=ctx.rd!==s.round+s.phase;
-  for(let x=0;x<4;x++){
-    const r=rel(x),box=document.createElement('div');
-    box.className='sb r'+r+(s.turn===x&&s.phase!=='over'?' act':'');
-    const nm=document.createElement('div');nm.className='nmx2';
-    nm.textContent=(x===s.dealer?'🃏 ':'')+(x===me?'تو':v.players[x])+(x%2===mt&&x!==me?' 🤝':'');
-    box.appendChild(nm);
-    const cnt=s.phase==='trump'?12:s.counts[x];
-    if(r!==0&&cnt)box.appendChild(backs(cnt,r%2===1));
-    ft.appendChild(box);SB[r]=box;
-  }
-  const myScore=document.createElement('div');myScore.className='sh-live-score mine';myScore.innerHTML='<span class="team">امتیاز جاری تیم تو</span><strong>'+s.points[mt]+'</strong>';ft.appendChild(myScore);
-  const oppScore=document.createElement('div');oppScore.className='sh-live-score enemy';oppScore.innerHTML='<span class="team">امتیاز جاری حریف</span><strong>'+s.points[1-mt]+'</strong>';ft.appendChild(oppScore);
-  const prevTk=ctx.tk||new Set(),cardEls=[];
-  const win=s.trick.length===4?hTrickWinnerClient(s.trick,s.trump):-1;
-  s.trick.forEach(t=>{
-    const sp=document.createElement('div'),e=hCard(t.c,t.seat===win?'hl':'');
-    sp.className='sp s'+rel(t.seat);sp.appendChild(e);ft.appendChild(sp);
-    cardEls.push([e,t.seat,!prevTk.has(t.c)]);
-  });
-  if(s.phase==='auction'&&s.turn===me){
-    if(s.highBid<165){const b=document.createElement('button');b.className='btn';b.textContent=(s.highBid<100?'پیشنهاد ۱۰۰':'پیشنهاد '+(s.highBid+5));b.onclick=()=>send({bid:s.highBid<100?100:s.highBid+5});act.appendChild(b);}
-    const p=document.createElement('button');p.className='btn';p.textContent='پاس';p.onclick=()=>send({pass:true});act.appendChild(p);
-  }
-  if(s.phase==='trump'&&s.turn===me){
-    HS.forEach((sy,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=sy;if(i===1||i===2)b.style.color='#d64545';b.onclick=()=>send({trump:i});act.appendChild(b);});
-  }
-  const selected=new Set(ctx.discard||[]),myTurn=s.turn===me&&s.phase==='play';
-  if(myTurn&&!ctx.mt)haptic('light');ctx.mt=myTurn;
-  const legal=myTurn?shLegalClient(hand,s.trick):[];
-  hand.forEach((c,i)=>{
-    const d=hCard(c,'hc'+(s.phase==='discard'&&s.turn===me?(selected.has(c)?' ok':''):myTurn?(legal.includes(c)?' ok':' no'):''));
-    if(s.phase==='discard'&&s.turn===me){
-      d.onclick=()=>{const a=new Set(ctx.discard||[]);if(a.has(c))a.delete(c);else if(a.size<4)a.add(c);ctx.discard=[...a];d.classList.toggle('ok',a.has(c));const db=q('#discardConfirm');if(db){db.textContent='کنار گذاشتن چهار کارت ('+a.size+'/4)';db.disabled=a.size!==4;}};
-    }else if(myTurn&&legal.includes(c))d.onclick=()=>{haptic('light');send({c});};
-    q('#hd').appendChild(d);
-    if(fresh)flyIn(d,ft,{delay:i*65,ms:460,rot:-8});
-  });
-  if(s.phase==='discard'&&s.turn===me){
-    const b=document.createElement('button');b.id='discardConfirm';b.className='btn';b.textContent='کنار گذاشتن چهار کارت ('+selected.size+'/4)';b.disabled=selected.size!==4;
-    b.onclick=()=>{const a=ctx.discard.slice();ctx.discard=[];send({discard:a});};act.appendChild(b);
-  }else if(s.phase!=='discard')ctx.discard=[];
-  if(ctx.gh&&s.trick.length<4&&s.last)sweepTo(ctx.gh,SB[rel(s.last.w)]);
-  ctx.gh=s.trick.length===4?ghosts(cardEls.map(c=>c[0])):null;
-  cardEls.forEach(([e,seat,isNew])=>{if(isNew)flyIn(e,seat===me?q('#hd'):SB[rel(seat)],{ms:520});});
-  if(fresh)SB.forEach(b=>{if(b)b.querySelectorAll('.pc').forEach((e,i)=>flyIn(e,ft,{delay:i*45,ms:420,rot:0}));});
-  ctx.tk=new Set(s.trick.map(t=>t.c));ctx.rd=s.round+s.phase;
-  endFx(ctx,s.w);
-  if(s.phase==='over'){q('#ag').classList.remove('hide');q('#ag').onclick=again;}
-}};
-function hTrickWinnerClient(trick,trump){
-  const lead=hs(trick[0].c),power=t=>hs(t.c)===trump?100+hr(t.c):hs(t.c)===lead?hr(t.c):0;
-  let best=trick[0];trick.forEach(t=>{if(power(t)>power(best))best=t;});return best.seat;
-}
-function shLegalClient(hand,trick){if(!trick.length)return hand;const suit=hs(trick[0].c),same=hand.filter(c=>hs(c)===suit);return same.length?same:hand;}
+/* Shelem UI is now owned by games/shelem/index.js. */
 
 /* ---------- سنگ‌کاغذقیچی (آنلاین) ---------- */
 const rpsMp = {render(st, v, send, again, ctx) {
@@ -2456,7 +2406,6 @@ window.pasurMp = {bots: true, render(st, v, send, again, ctx) {
 
 games.find(g => g.id === 'nard').mp = nardMp;
 games.find(g => g.id === 'hokm').mp = true;
-games.find(g => g.id === 'sholam').mp = sholamMp;
 games.find(g => g.id === 'dom').mp = domMp;
 games.find(g => g.id === 'hokm2').mp = true;
 games.find(g => g.id === 'pasur').mp = window.pasurMp;
@@ -2465,7 +2414,7 @@ games.find(g => g.id === 'guess').mp = guessMp;
 games.find(g => g.id === 'tap').mp = tapMp;
 
 // Register all remaining games through the legacy adapter. XO is deliberately excluded.
-Core.GameBootstrap.initializeLegacy(games.filter(g => g.id !== 'xo' && g.id !== 'mem' && g.id !== 'snake' && g.id !== 'g2048' && g.id !== 'rps' && g.id !== 'bj' && g.id !== 'hokm' && g.id !== 'hokm2'));
+Core.GameBootstrap.initializeLegacy(games.filter(g => g.id !== 'xo' && g.id !== 'mem' && g.id !== 'snake' && g.id !== 'g2048' && g.id !== 'rps' && g.id !== 'bj' && g.id !== 'hokm' && g.id !== 'hokm2' && g.id !== 'shelem'));
 games.find(g => g.id === 'mem').mp = true;
 Core.GameRegistry.register({
   id: 'hokm',
@@ -2478,6 +2427,20 @@ Core.GameRegistry.register({
   enabled: true,
   capabilities: {multiplayer: true, bots: true, onlineRooms: true},
   metadata: {styles: ['games/hokm/style.css']}
+});
+
+
+Core.GameRegistry.register({
+  id: 'shelem',
+  name: 'شلم چهار نفره',
+  description: 'بازی تیمی چهار نفره با مزایده، حکم و ربات',
+  version: '1.0.0',
+  type: 'module',
+  mode: 'multi',
+  entry: 'games/shelem/index.js',
+  enabled: true,
+  capabilities: {multiplayer: true, bots: true, onlineRooms: true},
+  metadata: {styles: ['games/shelem/style.css']}
 });
 
 
