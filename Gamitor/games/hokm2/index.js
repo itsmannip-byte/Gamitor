@@ -451,7 +451,38 @@ export async function mount(context, container) {
     }
     center.append(trickGrid);
     if (trick.length === 2) center.append(node('div', 'hk2-trick-note', collectWinner === null ? 'دست کامل شد' : `دست برای ${collectWinner === me ? 'تو' : opponentName} جمع می‌شود`));
+    if (s.last?.w !== undefined && !trick.length) {
+      center.append(node('div', 'hk2-last-winner', `برنده دست قبل: ${Number(s.last.w) === me ? 'تو' : opponentName}`));
+    }
+    if (s.res && s.phase === 'trump') {
+      center.append(node('div', 'hk2-round-result', `${s.res.kot ? 'کُت! ' : 'دست تمام شد · '}${s.res.points || s.res.pts || 1} امتیاز برای ${Number(s.res.team) === me ? 'تو' : opponentName}`));
+    }
+    table.append(center);
 
+    const action = node('div', 'hk2-action');
+    if (finished) {
+      action.append(node('div', 'hk2-result-banner', s.w === 1 ? '🎉 تو برنده شدی!' : 'این بازی به پایان رسید'));
+      action.append(button('بازگشت به منو', () => leave(true), 'hk2-btn hk2-primary'));
+    } else if (s.phase === 'trump') {
+      action.append(node('div', 'hk2-action-title', s.hakem === me ? 'حاکمی؛ خال حکم رو انتخاب کن 👑' : 'منتظر انتخاب حکم توسط حریف هستیم…'));
+      if (s.hakem === me) {
+        const choices = node('div', 'hk2-suit-choices');
+        SUITS.forEach((suit, index) => choices.append(button(`${suit.symbol} ${suit.name}`, () => move({ trump: index }), 'hk2-suit' + (suit.red ? ' red' : ''))));
+        action.append(choices);
+      }
+    } else if (s.phase === 'discard') {
+      const need = Number(s.dc) === 0 ? 3 : 2;
+      action.append(node('div', 'hk2-action-title', myTurn ? `دقیقاً ${need} کارت برای دورریختن انتخاب کن (${selectedDiscard.length}/${need})` : `منتظر دورریختن ${need} کارت توسط حریف…`));
+      if (myTurn) {
+        const discard = button(`تأیید دورریختن (${selectedDiscard.length}/${need})`, () => {
+          if (selectedDiscard.length !== need) return;
+          const cards = selectedDiscard.slice();
+          selectedDiscard = [];
+          move({ discard: cards });
+        }, 'hk2-btn hk2-primary');
+        discard.disabled = selectedDiscard.length !== need || busy;
+        action.append(discard);
+      }
     } else if (s.phase === 'draw') {
       action.append(node(
         'div',
@@ -461,6 +492,8 @@ export async function mount(context, container) {
           : 'حریف در حال انتخاب یکی از دو کارت انبار است…'
       ));
 
+      // Backend exposes the two actual candidates only to the active player.
+      // Index 0 is the top card (keep: true); index 1 is the next card (keep: false).
       const options = Array.isArray(s.drawOptions) ? s.drawOptions : [];
 
       if (myTurn && options.length === 2) {
@@ -475,10 +508,7 @@ export async function mount(context, container) {
           );
 
           choice.disabled = busy;
-          choice.setAttribute(
-            'aria-label',
-            `نگه‌داشتن کارت ${cardText(value)}`
-          );
+          choice.setAttribute('aria-label', `نگه‌داشتن کارت ${cardText(value)}`);
           choice.title = 'برای نگه‌داشتن این کارت لمس کن';
 
           choice.addEventListener('click', () => {
@@ -503,39 +533,6 @@ export async function mount(context, container) {
           'hk2-draw-wait',
           'در انتظار دریافت کارت‌های انبار…'
         ));
-      }
-
-    } else if (s.phase === 'trump') {
-      action.append(node('div', 'hk2-action-title', s.hakem === me ? 'حاکمی؛ خال حکم رو انتخاب کن 👑' : 'منتظر انتخاب حکم توسط حریف هستیم…'));
-      if (s.hakem === me) {
-        const choices = node('div', 'hk2-suit-choices');
-        SUITS.forEach((suit, index) => choices.append(button(`${suit.symbol} ${suit.name}`, () => move({ trump: index }), 'hk2-suit' + (suit.red ? ' red' : ''))));
-        action.append(choices);
-      }
-    } else if (s.phase === 'discard') {
-      const need = Number(s.dc) === 0 ? 3 : 2;
-      action.append(node('div', 'hk2-action-title', myTurn ? `دقیقاً ${need} کارت برای دورریختن انتخاب کن (${selectedDiscard.length}/${need})` : `منتظر دورریختن ${need} کارت توسط حریف…`));
-      if (myTurn) {
-        const discard = button(`تأیید دورریختن (${selectedDiscard.length}/${need})`, () => {
-          if (selectedDiscard.length !== need) return;
-          const cards = selectedDiscard.slice();
-          selectedDiscard = [];
-          move({ discard: cards });
-        }, 'hk2-btn hk2-primary');
-        discard.disabled = selectedDiscard.length !== need || busy;
-        action.append(discard);
-      }
-    } else if (s.phase === 'draw') {
-      action.append(node('div', 'hk2-action-title', myTurn ? 'کارت بالای انبار رو ببین؛ یکی از دو کارت رو انتخاب کن' : 'حریف در حال برداشتن دو کارت از انبار است…'));
-      if (myTurn && s.peek !== null && s.peek !== undefined) {
-        const preview = makeCard(Number(s.peek), 'hk2-peek-card');
-        action.append(preview);
-        const choices = node('div', 'hk2-draw-choices');
-        choices.append(
-          button('✅ این کارت رو می‌خوام', () => move({ keep: true }), 'hk2-btn hk2-primary'),
-          button('↪️ کارت بعدی رو می‌خوام', () => move({ keep: false }), 'hk2-btn')
-        );
-        action.append(choices);
       }
     } else if (s.phase === 'play') {
       action.append(node('div', 'hk2-action-title', myTurn ? 'نوبت توئه؛ کارت انتخاب‌شده رو دوباره لمس کن تا بازی بشه' : `نوبت ${opponentName} است`));
